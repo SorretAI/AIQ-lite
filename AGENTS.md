@@ -1,0 +1,19 @@
+# AIQ-Lite · Builder entry
+
+AIQ-Lite is the public, Android-first AIQ workspace. **MyTake** introduces people to AIQ-Lite through a story they want to share. Start with one row.
+
+| Task | Open |
+|---|---|
+| Find the next decision or resume work | [MyTake dossier](agents/builder/outputs/orchestration/takemix/CONTEXT.md) |
+| Read the product proposal | [Blueprint](agents/builder/outputs/orchestration/takemix/01_init/takemix-blueprint.md) and [spec](agents/builder/outputs/orchestration/takemix/01_init/takemix-tool-spec.md) |
+| Review the build | [Contract](agents/builder/outputs/orchestration/takemix/02_contract/takemix-contract.md) and [one assignment at a time](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md) |
+| Work as Builder | [Active Builder](agents/builder/AGENTS.md) |
+| Follow a story across roles | [Master](aiq/master/CONTEXT.md) and [specialists](aiq/agents/CONTEXT.md) |
+| Plan a reel, refine motion or remember style choices | [MyTake OpenReel skill](.agents/skills/mytake-openreel/SKILL.md) |
+| Change the structure | [Workspace conventions](CONTEXT.md) |
+
+Read the selected folder's `CONTEXT.md` and named inputs only. Master coordinates. One writer returns evidence for one assignment. The human can approve, revise or hold. A draft, file, passing check or silence never advances a gate.
+
+Keep only fictional examples and sanitized evidence here. Never inspect, hash, copy, print or infer secrets, credentials, `.env*`, `env.*`, `*.secret` or `*.key`. Keep private operations outside the release. Require separate authority for hardware, recording, external requests, publishing, spending or promotion.
+
+Use Jujutsu over the existing Git checkout where colocated. Inspect with `jj --ignore-working-copy status` and `git --no-optional-locks status --short` before snapshotting. Check scope and exclusions first. Respect existing work and the host's instruction and delegation rules.

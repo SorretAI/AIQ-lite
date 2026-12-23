@@ -1,0 +1,8 @@
+# Local delegation notes and browser planning stay outside the public package.
+/operator/
+
+# Keep private service settings and keys out of Git and Jujutsu snapshots.
+.env*
+env.*
+*.secret
+*.key

@@ -1,0 +1,13 @@
+---
+type: stage
+stage: 04_execute
+---
+# Implement one accepted slice
+
+**Inputs** — `../03_resolve/mytake-plan.md`, [contract](../02_contract/takemix-contract.md) and one approved [work order](../02_contract/work-orders.md). Follow the [global stage](../../../../04_execute/CONTEXT.md).
+
+**Process** — Change only the approved candidate paths, add scoped tests and preserve the previous revision.
+
+**Outputs** — `mytake/` for the candidate and `<card>-review.md` here for evidence.
+
+**Human check** — Compare the diff with the assigned row and inspect the negative case. Accept each slice before the next. [Return to the dossier](../CONTEXT.md).
