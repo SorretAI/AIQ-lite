@@ -1,24 +1,26 @@
 # Review queue · MyTake
 
-**Current work · 01_init, revision 6 proposed.** Start with 00.1. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) remains pending. The [review desk](../../CONTEXT.md) owns status.
+**Current work · 01_init, revision 6 proposed.** Discuss [00.2](#seven-days-of-setup-help) next. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) remains pending. The [review desk](../../CONTEXT.md) owns status.
 
 ## 00.1 · Public self-service and private operations
 
-**Direction from Luisfe.** Give away as much as people can use independently. Make the full AIQ suite's pre-alpha status clear. Keep the waitlist voluntary.
+**[Approved direction · v6 00.1](../../02_contract/02_decisions/v6-00-1.md).** Someone working independently should be able to reproduce the entire fictional campaign and adapt it for their own business. Keep all five phone formats free. The optional waitlist introduces the pre-alpha AIQ suite after a useful result.
 
-**Recommendation for review.** Include an adaptable campaign example, design Markdown, templates and reproducible instructions in Lite. Keep each operator's live accounts, private records and funded operations under their control. Visitors get free troubleshooting from the start and can join the free waitlist after a useful result. The proposed paid offer covers human assistance.
+Include the design Markdown, editable brief, scene descriptions, reusable assets, templates, production instructions and troubleshooting. Each operator controls their accounts, private records, publishing and costs. See the [proposed independent rehearsal](../mytake-walkthrough-r2.md#rebuild-the-campaign-from-public-files).
 
-**Alternative.** Start with the five phone formats and a read-only campaign demonstration. That reduces initial packaging work but makes it harder for a capable user to reproduce the campaign. Keep any unavailable piece clearly labeled.
+**Alternative considered.** A read-only campaign demonstration would take less work to package but leave people without editable inputs.
 
-**Review one boundary.** Can someone use the [public materials](../mytake-blueprint-v6.md) without joining, while a campaign operator keeps control of private data and costs? Follow the [workstation example](../mytake-walkthrough-r2.md) and decline every connection. Return the first missing public input or private dependency. Luisfe decides on this boundary before 00.2.
+## Seven days of setup help
+
+**00.2 · Pending.** After a useful result and a voluntary join, what can $1 buy for seven days if every step remains documented and usable for free? Compare [the offer](../mytake-blueprint-v6.md#how-people-discover-aiq-lite) with [the skip and expiry paths](../mytake-walkthrough-r2.md#b--one-campaign-two-facebook-placements). Bring one concrete support request and show how someone could solve it alone.
 
 ## Proposed order inside Init
 
-These rows are discussion prompts within Builder's first stage. They carry no approval. Prefix review records with v6 to keep them distinct from the [historical decisions](../../02_contract/02_decisions/CONTEXT.md). Preserve prior decisions by revision.
+These rows list the review order. Only linked decisions record approval. Prefix review records with v6 to keep them distinct from the [historical decisions](../../02_contract/02_decisions/CONTEXT.md). Preserve prior decisions by revision.
 
 | Review | One decision | Input to inspect |
 |---|---|---|
-| 00.1 | Where does public self-service end? | [Product boundary](../mytake-blueprint-v6.md) |
+| [00.1](../../02_contract/02_decisions/v6-00-1.md) | Where does public self-service end? | [Product boundary](../mytake-blueprint-v6.md) |
 | 00.2 | What can the optional seven-day service offer while every free capability remains usable? | [Offer and skip paths](../mytake-walkthrough-r2.md) |
 | 00.3 | Who owns and independently reviews each handoff? | [Roles](../mytake-tool-spec-v6.md#4-references-and-ownership) |
 | 00.4 | Which design choices should carry across productions? | [Creative inputs](../mytake-tool-spec-v6.md#keep-three-inputs-distinct) |
