@@ -1,6 +1,6 @@
 # Card 02 · Decision notes
 
-**23 December 2026 UTC.** Scope v5 `298bfcf6` and trace r1 `866d6c20` are approved. Directions 02.1–02.4 are selected. The parent contract remains pending. These notes map behavior and regressions for code review. Tests are proposed and unrun.
+**23 December 2026 UTC.** Scope v5 `298bfcf6` and trace r1 `866d6c20` are approved. Directions 02.1–02.5 are selected. The parent contract remains pending. These notes map behavior and regressions for code review. Tests are proposed and unrun.
 
 ## 00 Scope decisions
 
@@ -34,6 +34,7 @@
 - [02.2 · Back after an edit](02-02.md)
 - [02.3 · Draft saving](02-03.md)
 - [02.4 · Style memory](02-04.md)
+- [02.5 · When to suggest a style](02-05.md)
 
 See [work orders](../work-orders.md), [acceptance matrix](../acceptance.md) and [editable review map](../01_review/CONTEXT.md).
 
