@@ -63,6 +63,16 @@ Review seven days of setup and automation help for $1. Decline and see no extras
 
 **Refusal.** A campaign click cannot enroll anyone. Do not send the visitor's story, placement code or click history into the waitlist. Without comparable evidence, leave the campaign-to-payment rate unknown.
 
+### Rebuild the campaign from public files
+
+**Paper check for 00.1.** Start with a clean public copy and local tools on a workstation. Decline signup, AI, phone pairing, paid help, hosting and measurement. Follow the English or Spanish guide. Locate the library brief, design Markdown, templates, scene descriptions, credited art, fonts and reuse terms. Use the local recipe to reproduce all four outputs in the table. Read the post, check the three cards in order, open the page offline and play the captioned 12-second VSL against its transcript.
+
+**Adapt it.** A fictional bike shop wants to show three steps for booking a tune-up. Replace the library brief, artwork and CTA. Use one card each for choosing a service, picking a time and confirming the booking. Point “See the three steps” to a local sample page. Rebuild all four outputs. Check the order, invitation and captions. Verify that no old library wording or links remain. Keep the original campaign intact.
+
+**After help expires.** In a separate paper run, imagine the shop used the proposed seven days of help. Repeat the exercise on day eight. Use only the public guide and the shop’s own files. If a private support message supplies a required step, flag the missing public instruction. The four outputs must remain reproducible.
+
+**Refusal.** Give the shop a font with unclear reuse rights. Hold the affected outputs and name the font. Substitute a cleared local typeface, then recheck text fit and captions before review. If a required input has no local substitute, keep the draft editable and report what is missing. Do not upload, purchase or publish anything.
+
 ## C · Optional workstation
 
 Choose the public sample and preview the selected text and artwork before transfer. Reuse the same clock geometry, palette and type hierarchy for the first card and the moving VSL opening. Compare the still and motion versions side by side. The public recipe explains how to reproduce both.
