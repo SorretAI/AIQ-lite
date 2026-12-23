@@ -26,7 +26,7 @@ To revise a step, update its row, follow the related sheets and recheck affected
 
 ## Current focus
 
-[02 · Back after an edit](02-write-and-review.md#back-after-an-edit), [02.3 · Draft saving](01-start-and-source.md#draft-saving) and [02.4 · Style memory](03-visuals-and-page.md#style-memory) record selected directions. [02.5 · When to suggest a style](03-visuals-and-page.md#when-to-suggest-a-style) remains open. Also review [optional history review](04-destinations-and-history.md#optional-history-review).
+[02 · Back after an edit](02-write-and-review.md#back-after-an-edit), [02.3 · Draft saving](01-start-and-source.md#draft-saving), [02.4 · Style memory](03-visuals-and-page.md#style-memory) and [02.5 · When to suggest a style](03-visuals-and-page.md#when-to-suggest-a-style) record selected directions. Also review [optional history review](04-destinations-and-history.md#optional-history-review).
 
 **Cross-cutting check** T01 and T17–T18 apply across the sheets. [Blank review record](../../../../../../../_templates/review.md)
 
