@@ -11,6 +11,7 @@ AIQ-Lite is the public, Android-first AIQ workspace. **MyTake** introduces peopl
 | Follow a story across roles | [Master](aiq/master/CONTEXT.md) and [specialists](aiq/agents/CONTEXT.md) |
 | Plan a reel, refine motion or remember style choices | [MyTake OpenReel skill](.agents/skills/mytake-openreel/SKILL.md) |
 | Change the structure | [Workspace conventions](CONTEXT.md) |
+| Verify the public entry documents | [GitHub Actions workflow](.github/workflows/ci.yml) |
 
 Read the selected folder's `CONTEXT.md` and named inputs only. Master coordinates. One writer returns evidence for one assignment. The human can approve, revise or hold. A draft, file, passing check or silence never advances a gate.
 
