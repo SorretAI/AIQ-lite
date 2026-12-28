@@ -1,6 +1,6 @@
 # Review queue · MyTake
 
-**Current work · 02-contract, stage 1.** On 28 December 2026 Luisfe approved [scope v7](../mytake-scope-v7.md). Review the [stage 1 contract](../../02_contract/mytake-stage-1-contract.md), whose decision is pending. The sections below are the earlier record. The v6 approvals ([scope v6](../../02_contract/02_decisions/v6-00-scope.md), [walkthrough r2](../../02_contract/02_decisions/v6-01-trace.md)) are replaced by scope v7 and kept for history. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) describes v5. The [review desk](../../CONTEXT.md) owns status.
+**Current work · 02-contract.** Nothing to run in this repository now. The full version is built first in private code ([build order](../../02_contract/02_decisions/v7-01-build-order.md)). The next public step is the free app export. The [stage 1 contract](../../02_contract/mytake-stage-1-contract.md) is replaced. The sections below are the earlier record. The v6 approvals ([scope v6](../../02_contract/02_decisions/v6-00-scope.md), [walkthrough r2](../../02_contract/02_decisions/v6-01-trace.md)) are replaced by scope v7 and kept for history. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) describes v5. The [review desk](../../CONTEXT.md) owns status.
 
 ## 00.1 · Public self-service and private operations
 
@@ -69,6 +69,6 @@ The table preserves earlier dependencies. It does not assign the work below.
 | [06 · Run](06-run.md) | Which device and service claims were observed? | Authorized phone rehearsal and separate [service gates](../../02_contract/work-orders.md#service-work-separate-from-the-public-candidate) |
 | [07 · Return](07-return.md) | Which candidate, if any, is ready? | Final report, rollback and recommendation |
 
-**Follow-up** — [08 · Play testing](08-play.md) opens planning at first visitors. It has its own review and gives no permission to invite testers or submit to a store.
+**Follow-up.** [08 · Play testing](08-play.md) opens planning at first visitors. It has its own review and gives no permission to invite testers or submit to a store.
 
 For v6 use the [v6 work orders](../../02_contract/mytake-work-orders-v6.md). The [v5 table](../../02_contract/work-orders.md) is reference. It gives the earlier candidate paths, scripts, test IDs and results. Each 04c substep is a separate assignment even though they share annexes. A service rehearsal cannot ride on the phone approval.

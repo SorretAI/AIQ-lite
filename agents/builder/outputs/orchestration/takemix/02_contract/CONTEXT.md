@@ -4,13 +4,13 @@ stage: 02_contract
 ---
 # Bind the behavior
 
-**28 December 2026.** Luisfe approved [scope v7](../01_init/mytake-scope-v7.md). Each build stage gets its own short contract, starting with stage 1.
+**28 December 2026.** Luisfe approved [scope v7](../01_init/mytake-scope-v7.md), then changed its build order. Nothing to run in this repository now. The full version is built first in private code ([build order](02_decisions/v7-01-build-order.md)). The next public step is the free app export.
 
 **Inputs.** [Scope v7](../01_init/mytake-scope-v7.md), its [decision note](02_decisions/v7-00-scope.md) and the [global contract](../../../../02_contract/CONTEXT.md).
 
 **Process.** Check one allowed action and one refusal. See the [checkpoint](STATE_02.md).
 
-**Outputs.** The [stage 1 contract](mytake-stage-1-contract.md), pending. It also serves as the Resolve plan for stage 1.
+**Outputs.** None here now. The [stage 1 contract](mytake-stage-1-contract.md) is replaced and kept for the later free app.
 
 **Replaced by scope v7, kept for history.** Revision 6, in this order.
 
@@ -22,4 +22,4 @@ stage: 02_contract
 | Reference | [v5 contract](takemix-contract.md), [first visit and offer](access-and-offer.md), [media](media.md), [page and measurement](page-and-placement.md), [v5 work orders](work-orders.md), [v5 acceptance](acceptance.md) | Binding only where v6 links to them |
 | Reference | [Five-stage review sheets](01_review/CONTEXT.md) | v5 material |
 
-**Human check.** Approve, revise or hold the [stage 1 contract](mytake-stage-1-contract.md). Approval allows one run of the [OpenCode prompt](../03_resolve/mytake-stage-1-opencode-prompt.md) and opening its pull request.
+**Human check.** None pending here. Do not run the [OpenCode prompt](../03_resolve/mytake-stage-1-opencode-prompt.md).

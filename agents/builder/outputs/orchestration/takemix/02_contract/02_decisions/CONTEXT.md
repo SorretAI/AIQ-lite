@@ -4,7 +4,8 @@
 
 ## Revision 7
 
-- [v7 00 · Scope v7](v7-00-scope.md) · Approved on 28 December 2026. The [stage 1 contract](../mytake-stage-1-contract.md) is pending.
+- [v7 00 · Scope v7](v7-00-scope.md) · Approved on 28 December 2026. The [stage 1 contract](../mytake-stage-1-contract.md) is replaced.
+- [v7 01 · Build order](v7-01-build-order.md) · Chosen on 28 December 2026. Full version first, free app after.
 
 ## Init revision 6, replaced by scope v7
 

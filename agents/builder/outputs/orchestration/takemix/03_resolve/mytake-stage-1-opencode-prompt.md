@@ -1,4 +1,9 @@
+---
+decision: replaced
+---
 # MyTake stage 1 · OpenCode prompt
+
+**Replaced on 28 December 2026 by the private full build contract. Do not run.** The text is kept for the later free app.
 
 ## For Luisfe
 

@@ -7,6 +7,8 @@ approved: 2026-12-28
 ---
 # MyTake · Scope v7
 
+**Changed 28 December 2026.** After approving this scope, Luisfe asked for the full version first, for Luisfe's own use. The free app is cut from it after debugging. See [Build order](#build-order) and the [decision note](../02_contract/02_decisions/v7-01-build-order.md).
+
 Approved on 28 December 2026. Earlier that day you chose "Revise or hold" on the v6 contract, and this short scope says what changes. The older specification, walkthrough and contract are replaced by it and kept for history. Nothing has been built. See the [decision note](../02_contract/02_decisions/v7-00-scope.md).
 
 ## The product in a few sentences
@@ -23,7 +25,7 @@ You see the original page and its original thumbnail (small preview picture), th
 | Device sync | None. A second device is optional and only for people who want to run Postiz, a separate scheduler, themselves |
 | Free use | You add your own take, change the picture and use a starter set of looks and moving images. The original source stays |
 | Editing and own pages | Editing the source, and making and steering your own pages, needs the $1 seven-day pass, a later paid level or a short trial |
-| Payment | Whop, a service that sells access to digital products, handles payment. It is connected in stage 6 of the build |
+| Payment | Whop, a service that sells access to digital products, handles payment. It is tested in a sandbox (a practice area with no real money), then goes live |
 
 ## Levels
 
@@ -32,9 +34,9 @@ The split between the paid levels was approved with this scope.
 | Level | How they get in | What they can do |
 |---|---|---|
 | Free | No account | Add their own take, a new picture, and a look and moving image from the starter set. Share in all four formats, get a hosted page that keeps the original source, and delete that page from the same phone. Get the right size for each platform (recommended) |
-| Pass ($1, seven days) | Sign in through Whop | Everything on the phone: the page editor (edit the source block, create own pages, choose layout and order), all looks, the platform voices and sending approved drafts to Postiz once that is built |
+| Pass ($1, seven days) | Sign in through Whop | Everything on the phone: the page editor (edit the source block, create own pages, choose layout and order), all looks and the platform voices. Postiz sending comes with a customer's own installation, not this pass (proposed) |
 | Member | Sign in through Whop | The same as Pass, continuing after the week |
-| Builder | Sign in through Whop | Member, plus help setting up a second device and its Postiz connection, private code access under written terms, and the right to book hourly coaching. On sale only after the Postiz setup works, so after stage 7 |
+| Builder | Sign in through Whop | Member, plus help setting up a second device and its Postiz connection, private code access under written terms, and the right to book hourly coaching. On sale only after the Postiz setup works |
 | Owner (you) | Recognized by the server | Everything, without paying, plus taking pages down |
 
 Coaching is optional and charged separately. Publishing your own additions to the code, and a market for add-ons, come after the first release. People who do not pay get something real to enjoy and share, but not much of the code.
@@ -105,11 +107,11 @@ There are three paid levels: Pass, Member and Builder. Coaching is separate and 
 
 | Part | Where the code lives | What it does |
 |---|---|---|
-| Free app, starter looks and guides | Public repository | Drafts, take, pictures, four formats and sharing |
+| Free app, starter looks and guides | Public repository, after export from the full version | Drafts, take, pictures, four formats and sharing |
 | Hosted service | Separate private code | Pages, the pass check and the Whop connection |
 | Page editor, Postiz connection, full looks, offers and owner tools | Separate private code | The paid parts and your full version |
 
-The server decides who may edit, because anyone can change code that runs on their own phone. The public code uses the Apache-2.0 license, which lets anyone reuse it, even in a product they sell. So the paid parts stay out of the public repository. Builder members get access to the private code under terms still to be written. Selling add-ons needs its own later design, covering review of strangers' code, payouts and licenses. Drafts stay on the phone. Only what you approve is published. A free page is removed with a private key kept on that phone. Losing the phone loses that key, and then removal is by request.
+The server decides who may edit, because anyone can change code that runs on their own phone. Luisfe chose to move the public code from the Apache-2.0 license to AGPL-3.0, with a paid commercial option. AGPL-3.0 requires people who change the code and offer it to others to share their changes. The license files change in a separate pull request. The paid parts stay out of the public repository. Builder members get access to the private code under terms still to be written. Selling add-ons needs its own later design, covering review of strangers' code, payouts and licenses. Drafts stay on the phone. Only what you approve is published. A free page is removed with a private key kept on that phone. Losing the phone loses that key, and then removal is by request.
 
 ## Rules for a page
 
@@ -141,17 +143,12 @@ For hosting, Cloudflare is proposed. Vercel's free Hobby plan is for personal or
 
 ## Build order
 
-Each stage ends in something usable and needs its own approval. Each stage gets its own short contract and its own OpenCode prompt, starting with stage 1.
+Changed 28 December 2026. This replaces the earlier stage table.
 
-| Stage | What you can use at the end |
-|---|---|
-| 1 | Share app on the phone with the original preview, your own take, still pictures and starter looks |
-| 2 | Hosted page with report and take-down, and a chosen home for the private code |
-| 3 | Moving images and a short reel |
-| 4 | Versions and voices for the seven platforms, shared through the phone's share menu |
-| 5 | Page editor and pass, tested with a pretend pass |
-| 6 | Whop connection: a sandbox first, then the $1 week, then the other levels except Builder, then live, plus the Upwork onboarding listing |
-| 7 | Your full version, sending approved drafts to Postiz. Builder goes on sale after this |
+1. **Full version first.** It is built and tested in separate private code, in small stages. Luisfe is the only alpha user.
+2. **Ready for a customer.** It is prepared so it can be set up for a customer who picks help with setup.
+3. **Payments.** They are tested in a sandbox, then go live.
+4. **Free app.** After the bugs are fixed, the free app is exported to this public repository. Then others are invited.
 
 How the server recognizes you as owner will be set in the specification.
 
@@ -182,7 +179,7 @@ Each 00 number is one of your earlier choices, listed in the [v6 recommendations
 
 ## Assumptions, approved 28 December 2026
 
-Luisfe chose "Yes to all", which covers every row.
+Luisfe chose "Yes to all", which covered every row. A row about the order of two build stages was removed when the build order changed.
 
 | Assumption | Approved answer |
 |---|---|
@@ -194,6 +191,5 @@ Luisfe chose "Yes to all", which covers every row.
 | The campaign is paused | Yes |
 | The waitlist is dropped | Yes |
 | The $1 pass ends by itself, while longer plans renew until canceled | Yes |
-| We sell the $1 week before building the Postiz connection (stages 6 and 7 swap) | Yes. It earns sooner, and Postiz can be used by hand meanwhile. This moves charging ahead of your full version, and Builder goes on sale only after the Postiz setup works |
 
-This approval lets us rewrite the specification, walkthrough and contract, and write the [stage 1 contract](../02_contract/mytake-stage-1-contract.md) and its OpenCode prompt. It does not authorize building, hosting, spending or a live Whop connection.
+This approval let us write the [stage 1 contract](../02_contract/mytake-stage-1-contract.md) and its OpenCode prompt, which are now replaced. It does not authorize building, hosting, spending or a live Whop connection.

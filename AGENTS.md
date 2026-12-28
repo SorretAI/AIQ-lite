@@ -5,8 +5,8 @@ AIQ-Lite is the public, Android-first AIQ workspace. **MyTake** introduces peopl
 | Task | Open |
 |---|---|
 | Find the next decision or resume work | [MyTake dossier](agents/builder/outputs/orchestration/takemix/CONTEXT.md) |
-| Review the next decision | [Stage 1 contract](agents/builder/outputs/orchestration/takemix/02_contract/mytake-stage-1-contract.md), decision pending, and its [OpenCode prompt](agents/builder/outputs/orchestration/takemix/03_resolve/mytake-stage-1-opencode-prompt.md) |
-| Read the approved scope | [Scope v7](agents/builder/outputs/orchestration/takemix/01_init/mytake-scope-v7.md), approved 28 December 2026 |
+| Check what to run now | Nothing to run in this repository. [Build order](agents/builder/outputs/orchestration/takemix/02_contract/02_decisions/v7-01-build-order.md): full version first in private code. Next public step: the free app export |
+| Read the approved scope | [Scope v7](agents/builder/outputs/orchestration/takemix/01_init/mytake-scope-v7.md), approved and its build order changed 28 December 2026 |
 | Read the earlier design (replaced) | [Blueprint v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) and [spec v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-tool-spec-v6.md) |
 | Read the earlier build plan (replaced) | [Scope check](agents/builder/outputs/orchestration/takemix/02_contract/mytake-scope-check.md), [contract v6](agents/builder/outputs/orchestration/takemix/02_contract/mytake-contract-v6.md) and [review queue](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md) |
 | Work as Builder | [Active Builder](agents/builder/AGENTS.md) and [Agent Builder skill](.agents/skills/agent-builder/SKILL.md) |

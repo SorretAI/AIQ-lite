@@ -4,10 +4,10 @@ stage: 04_execute
 ---
 # Implement one accepted slice
 
-**Inputs.** The approved [stage 1 contract](../02_contract/mytake-stage-1-contract.md), still pending, and the [OpenCode prompt](../03_resolve/mytake-stage-1-opencode-prompt.md). Follow the [global stage](../../../../04_execute/CONTEXT.md).
+**Inputs.** None now. Nothing to run in this repository now. The full version is built first in private code ([build order](../02_contract/02_decisions/v7-01-build-order.md)). The next public step is the free app export. The [stage 1 contract](../02_contract/mytake-stage-1-contract.md) and [OpenCode prompt](../03_resolve/mytake-stage-1-opencode-prompt.md) are replaced. Follow the [global stage](../../../../04_execute/CONTEXT.md).
 
-**Process.** Build four slices in order, one commit each, inside the allowed paths, with tests first.
+**Process.** Build nothing here until the free app export has its own contract.
 
-**Outputs.** `mytake/` for the candidate and `stage-1-review.md` here for evidence.
+**Outputs.** None yet.
 
-**Human check.** Luisfe reads the pull request, inspects one refusal case and tries the app on a phone. [Return to the dossier](../CONTEXT.md).
+**Human check.** None pending here. [Return to the dossier](../CONTEXT.md).

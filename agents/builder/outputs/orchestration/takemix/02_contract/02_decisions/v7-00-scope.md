@@ -8,4 +8,4 @@
 
 **Regression to catch.** A later contract sells Builder before the Postiz setup works, or treats this approval as permission to build.
 
-**Impact.** The [stage 1 contract](../mytake-stage-1-contract.md) is pending. Its tests S1-01 to S1-14 are unrun. The v6 scope, walkthrough and contract are replaced by scope v7 and kept for history.
+**Impact.** The [stage 1 contract](../mytake-stage-1-contract.md) is replaced, see the [build order note](v7-01-build-order.md). Its tests S1-01 to S1-14 are unrun. The v6 scope, walkthrough and contract are replaced by scope v7 and kept for history.
