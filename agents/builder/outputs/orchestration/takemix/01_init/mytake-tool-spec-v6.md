@@ -6,7 +6,7 @@ status: proposed
 ---
 # MyTake · Architecture for review
 
-[Blueprint](mytake-blueprint-v6.md) · [Paper walkthrough](mytake-walkthrough-r2.md) · [v5 specification](takemix-tool-spec.md) · [Queue](01_pipeline/README.md)
+[Blueprint](mytake-blueprint-v6.md) · [Paper walkthrough](mytake-walkthrough-r2.md) · [v5 specification](takemix-tool-spec.md) · [Queue](01_pipeline/README.md) · [Stage checkpoint](STATE_01.md)
 
 This proposal keeps one public product and one Builder dossier. The [v5 contract](../02_contract/takemix-contract.md) remains pending against its original inputs. No implementation, schema, provider, service or commercial terms are approved here.
 
@@ -15,12 +15,73 @@ This proposal keeps one public product and one Builder dossier. The [v5 contract
 | Surface | Proposed responsibility | Evidence needed before choosing the delivery route |
 |---|---|---|
 | Android-first PWA | Accessible HTML controls, local drafts, paste, review, file export and manual sharing. Cache the public shell only. | Offline recovery after installation, inactive share worker safety, a real locally produced and played captioned reel |
-| Graphics and motion | Goose compiled to C owns geometry, time, easing and interpolation. Evaluate ThorVG through its C interface for drawing. | Compare the same approved scenes on phone and workstation for text fit, accents, paths, color, frame timing, memory, size, license and export fidelity |
-| Web delivery | Evaluate a browser build of the shared renderer via WebAssembly. Also evaluate templates prepared by Goose with local text and media slots. | Prove user-specific text, reflow, offline playback and export on Android. If neither route works, reopen the decision. No workstation requirement or second handwritten motion engine |
+| Studio (workstation) | [Lobster](lobster-STATE_01.md), a programming language, owns geometry, time, easing, interpolation and procedural art. It writes a scene package. | P1 and P5 below |
+| Player (phone and workstation) | A small C library reads the package and fits words and media into their slots. It draws with [ThorVG](c-STATE_01.md). The app runs it as WebAssembly (WASM, compiled code that runs in a browser). The workstation runs it natively. | P2 and P3 below |
+| Gate and packager | Rust code [checks untrusted input](#what-the-gate-accepts) and writes MP4 video. It runs natively on the workstation, where it offers a command line, and as WASM on the phone. | P4 below |
+| Browser | HTML, CSS and JavaScript hold controls, drafts, review, video encoding through WebCodecs (the browser's built-in encoder interface) and sharing. MP4 is preferred. WebM stays allowed through the browser recorder, as the [media annex](../02_contract/media.md) says. | Offline recovery after installation, inactive share worker safety, a locally produced and played captioned reel |
 | Page generation | Convert a restricted Markdown selection into semantic HTML with local CSS and approved media. | Inspect public fields and links. Open without scripts or a network. Reject raw HTML, remote embeds, unsafe URLs and missing assets |
 | Optional workstation | Generate procedural assets, produce variants and assemble longer VSLs. Use FFmpeg for encoding, ffprobe for inspection and OpenReel for optional editing. | Verify tool availability and rights separately. An editor connection or a workstation export cannot satisfy the phone test |
 
-The browser presents controls and handles storage, playback and encoding. Keep reusable motion equations in Goose. A proposed drawing backend must demonstrate its C interface against this workload before selection. Do not assume it provides the editable SVG export required by the [media annex](../02_contract/media.md).
+The progressive web app (PWA) is a website that can be installed and can work offline. Cache its public shell only. Threads in WASM stay off at first because they need security headers that can break popup windows.
+
+The phone runs no scene language. It plays sampled data, so the studio language can change without changing the app.
+
+### Scene package
+
+A scene package is the approved output of the studio. It is data only, with no executable code and no formulas.
+
+| Field | Content |
+|---|---|
+| Format version | Which player can read it |
+| Tracks | Approved positions and other values sampled at 30 frames per second. A 12-second scene has 360 samples per track |
+| Shapes and palette names | What is drawn and which named colors it uses |
+| Text slots and media slots | Named places with bounds for the author's words and pictures |
+| Reading order and reduced-motion variant | How it reads aloud and how it looks with little movement |
+| Fingerprint | A short value computed from the content, so a changed file can be detected |
+| Credits | Source and terms for each included asset |
+
+The player only looks up samples. It holds no easing equations. An author without Lobster can change words, palette and media in a published package. Changing motion or beat lengths needs Lobster.
+
+### What each language does
+
+| Part | Does | Does not |
+|---|---|---|
+| [Lobster](lobster-STATE_01.md) | Makes the motion and procedural art | Run on the phone |
+| [C](c-STATE_01.md) | Reads the package, fits text, draws with ThorVG | Define motion |
+| [Rust](rust-STATE_01.md) | Checks input and fingerprints, writes MP4, offers the command line | Draw anything in the product |
+| Browser | Controls, drafts, review, encoding, sharing | Hold a second motion engine |
+| [Python](genai-STATE_01.md) | Connects AI image and video tools and Blender on the workstation | Run in the phone app |
+| [Goose](goose-STATE_01.md) | Waits on the bench for heavy procedural work, writing the same package | Run on the phone |
+
+ThorVG is the only planned renderer. ThorVG is written in C++ inside, and we write no C++. If it fails on the phone, a small Canvas 2D drawer (the browser's own drawing surface) plays the same package. The studio stays the source either way.
+
+### What the gate accepts
+
+The gate is the same Rust code on the workstation and on the phone. SVG is a text format for vector pictures. The [media annex](../02_contract/media.md) limits still apply.
+
+- A person's picture is at most 5 MiB and 16 megapixels. Its metadata is removed. A corrupt image is refused.
+- People cannot supply their own SVG. SVG comes only from our own published packages, and the gate still checks it.
+- A corrupt or oversized package, a script and a remote reference are refused.
+
+### AI generation aid
+
+AI images and video are an aid on the workstation only. The studio may look at an AI image as a visual reference. A plate goes through the gate into a media slot of the player. Use AI for reference frames, textures, background plates, storyboard ideas and short background clips. Never use them for words, logos, source credit, claims, faces of real people or evidence about a news story. Our renderer draws text and brand shapes over the plate. The five free phone formats use no AI. Every campaign output has a route without AI, using procedural Lobster art.
+
+Each AI asset carries this provenance record: tool, model id, date, prompt, input images and their rights, terms link, cost, human edits, reviewer and an "AI-generated" label. Each operator approves their own paid runs with a spending cap. For our campaigns, Luisfe approves them. There is no automatic retry and no provider switch. Promise adopters no exclusive rights on raw AI output. [Candidates, prices and sources](genai-STATE_01.md) are recorded once.
+
+### Proofs before the renderer is accepted
+
+These are proposed tests for later stages. Each needs separate approval. None has been run. The targets are proposals for Luisfe, not measurements.
+
+| Proof | Must show |
+|---|---|
+| P1 | Lobster samples one clock scene without manual steps and writes a package. The same input gives the same fingerprint |
+| P2 | The C player draws that package natively and in WASM. Compare frames 0, 180 and 359 |
+| P3 | One real Android phone fits long Spanish text with accents, plays offline, exports a 1080 by 1920, 12-second MP4 and plays it back. Proposed targets: download under 1.5 MB compressed, export under 60 seconds |
+| P4 | Rust, natively and in WASM, refuses everything [the gate must refuse](#what-the-gate-accepts) |
+| P5 | A stranger rebuilds the package from public files on a clean workstation |
+
+If P2 or P3 fails, use the Canvas 2D fallback on the same package. If P1 fails, try the same scene in Goose, then Python. The package format does not change.
 
 ## 2. Single responsibility and transformation
 
@@ -32,9 +93,9 @@ Treat the graphics and motion foundation as a reusable Workbench responsibility 
 
 1. **Design Markdown** defines typography, palette, contrast, geometry, spacing, safe areas, composition, motion and reduced-motion alternatives. Reuse a named revision across productions. A change creates a new design revision.
 2. **Editorial source** holds one personal take or one separate campaign brief. For a campaign, include the supported claim, intended audience, CTA, approved variants, rights and experiment question. Preserve the original and selected wording. The public page receives only approved public fields.
-3. **Scene description** chooses assets, poses, beat lengths, captions and named motion with bounded parameters. For example, reveal a chair over three seconds and hold the invitation. Keep executable code, interpolation formulas and provider instructions out of the description.
+3. **Scene description** chooses assets, poses, beat lengths, captions and named motion with bounded parameters. For example, reveal a chair over three seconds and hold the invitation. Keep executable code, interpolation formulas and provider instructions out of the description. Lobster turns an approved description into the [scene package](#scene-package).
 
-The Markdown authoring layer does not replace the existing personal draft records. The page generator and graphics renderer consume the same selected content. A card and a vertical reel can use different layouts while preserving meaning. Cut the VSL from approved scenes and narration. Keep a readable transcript and a skippable player. Recheck claims and CTA when shortening copy.
+The Markdown authoring layer does not replace the existing personal draft records. The page generator and the player consume the same selected content. A card and a vertical reel can use different layouts while preserving meaning. Cut the VSL from approved scenes and narration. Keep a readable transcript and a skippable player. Recheck claims and CTA when shortening copy.
 
 ### Approval and recovery
 
@@ -44,11 +105,11 @@ A shared edit invalidates affected unsent derivatives. A local destination edit 
 
 **Public use.** Build from the public repository alone. An Android user can complete all five formats with no account, compiler, AI, contact details, desktop or payment. Include bilingual setup, manual alternatives, design sources and rights information.
 
-**Independent campaign.** On their own workstation, a person should be able to [rebuild and adapt all four outputs](mytake-walkthrough-r2.md#rebuild-the-campaign-from-public-files) for their own business. Supply the editable inputs, local production steps and reuse terms for each included asset. No private AIQ component, phone pairing, signup, paid provider or support session may be required. Publishing and measurement remain separate choices.
+**Independent campaign.** On their own workstation, a person should be able to [rebuild and adapt all four outputs](mytake-walkthrough-r2.md#rebuild-the-campaign-from-public-files) for their own business. Supply the editable inputs, local production steps and reuse terms for each included asset. Published packages are enough to change words, palette and media. Changing motion uses Lobster on their workstation. No private AIQ component, phone pairing, signup, paid provider or support session may be required. Publishing and measurement remain separate choices.
 
 **Optional connection.** Start with a manual, inspectable exchange. A person may select their own workstation over Tailscale or use a separately authorized ADB companion over USB. Show the target, exact selection and intended operation. Keep AI text exchange limited to selected wording, language and instruction. A render request needs its own approved asset selection. Never transfer draft history or style memory. Reject stale returns. Disconnection leaves the local version usable. A working terminal bridge alone establishes no MyTake integration.
 
-**Images and costs.** Prefer original procedural art or cleared local assets. Evaluate existing Image-AXI and Cloudflare for optional workstation generation. Compare fal.ai and other candidates using dated pricing, usage rights, total spend per usable output, latency and review quality. SearXNG-AXI and Sonar Pro are research candidates. Verify availability and primary pricing sources first. A visual reference grants no reuse rights. No hosted inference at launch, silent provider change, billable retry or cost without approval.
+**Images and costs.** Prefer original procedural art or cleared local assets, within the [AI generation aid](#ai-generation-aid) limits. Image-AXI is our earlier image tool. Restore and retest it before use. Then compare it with fal.ai and other candidates. Compare dated prices, usage rights, cost per usable picture, waiting time and review quality. SearXNG-AXI and Sonar Pro are research candidates. Check that they are available and read their own price pages first. A visual reference grants no reuse rights. At launch the product runs no AI model on a server for users. No provider changes silently, no paid request repeats by itself and nothing costs money without approval.
 
 **Distribution.** Start with human-reviewed Facebook posts and carousels. Keep personal Facebook sharing manual. Give each placement a separate history. Add channels only after checking format support and evidence for that destination. Hosting and aggregate link counts retain the separate [service reviews](../02_contract/work-orders.md#service-work-separate-from-the-public-candidate).
 
@@ -80,7 +141,7 @@ Use [prior behavior](../02_contract/work-orders.md) for intake, bilingual editin
 | Later payloads and implementation verification | Codex Astra |
 | Bounded execution or local review | OpenCode |
 
-Master assigns one writer at a time and obtains an independent check. Reconcile earlier Sol and Luna assignments before any future dispatch. No agent approves its own output.
+The table records earlier assignments. The recommended change is [00.3](#recommendations-awaiting-luisfe). Master assigns one writer at a time and obtains an independent check. Reconcile earlier Sol and Luna assignments before any future dispatch. No agent approves its own output.
 
 ## 5. Decisions for Master
 
@@ -92,5 +153,25 @@ Master assigns one writer at a time and obtains an independent check. Reconcile 
 | D4 | Keep voluntary membership after value and the proposed seven-day setup service. No automatic renewal or Premium entitlement. |
 | D7 | Keep all five free formats. Review renderer delivery and the separate campaign VSL. |
 | D8 | Keep basic history and optional counts. The [v5 limits](../02_contract/page-and-placement.md) exclude launch funnels and platform connections. Review campaign measurement and MoA separately before inclusion. |
+
+### Recommendations awaiting Luisfe
+
+Every row is recommended. None is approved.
+
+| Item | Recommended |
+|---|---|
+| 00.2 | $1 covers one setup problem handled by message plus one recheck within seven days. Every required step stays in the free guide |
+| 00.3 | Luisfe approves. Opus 5.6 is architect. Sonnet 5.6 subagents (helper AI sessions) do reads and writes, and a different subagent checks. Luisfe asked for this on 28 December 2026 for project threads. The earlier ChatGPT, Fable, Codex, gpt-6.2-sol and gpt-6-luna assignments need Luisfe's explicit retirement |
+| 00.4 | Carry type roles, two palettes, spacing, safe areas, named motions and reduced-motion variants across productions. Words, art, call to action and beat lengths belong to each production |
+| 00.5 | Accept the renderer only after [proofs P1 to P5](#proofs-before-the-renderer-is-accepted) |
+| 00.6 | One approved campaign brief yields exactly four outputs: post, carousel, landing page and 12-second VSL. A longer VSL comes later |
+| 00.7 | Only selected words, one instruction and approved media leave the phone, by manual exchange. Tailscale and ADB come later. AI generation starts from the workstation, never from the phone |
+| 00.8 | First experiment: Facebook text post against carousel. Primary measure: Try MyTake activations per 100 recorded loads. Hosting needs separate approval. The v5 interface counts [only source clicks](../02_contract/page-and-placement.md), so a Try MyTake activation needs a new event, reviewed separately |
+| 00.9 | Defer MoA and MAB until after the first release. Use manual aggregate numbers until then |
+| 00.10 | An independent reader checks consistency and records the result. No result is recorded here yet |
+| License | The repository is public and has no license. Use Apache-2.0 for code and CC BY 4.0 for design documents and original art. Third-party fonts and media keep their own terms |
+| Waitlist wording | The v6 proposal says the waitlist introduces the AIQ suite. The approved invitation offers help with rewrites. Keep the approved invitation. After someone joins, add the sentence that the suite is still before alpha, as [case B](mytake-walkthrough-r2.md#b--one-campaign-two-facebook-placements) does |
+| Scene language | Proposed: Luisfe is choosing now between Lobster, Goose and Python for scenes. Recommend [Lobster](lobster-STATE_01.md): easiest for Luisfe to edit, with 2D drawing, text and shaders built in. Goose stays on the bench |
+| SVG on the phone | Cards export PNG. The story page uses the SVG files already in the package |
 
 Full v5 evidence still requires the Android reel and a separately authorized two-link measurement rehearsal with withdrawal. [T01–T18](../02_contract/acceptance.md) remain unrun. Additional proposal checks belong in later review. The revised queue does not start Resolve.

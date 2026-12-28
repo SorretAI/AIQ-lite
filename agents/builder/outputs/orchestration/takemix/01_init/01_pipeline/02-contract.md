@@ -1,3 +1,5 @@
+**The v6 contract has not been written. It starts only after Init is approved; the text below describes the v5 contract, kept as a reference.**
+
 # 02 · Specify observable behavior
 
 **Owner** Architect, T3. **Inputs** Approved 00 and 01, [tool spec](../takemix-tool-spec.md). **Output** [MyTake contract](../../02_contract/takemix-contract.md) and [test matrix](../../02_contract/acceptance.md) for decision 02.

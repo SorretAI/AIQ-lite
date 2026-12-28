@@ -14,7 +14,7 @@ After a useful result, you could join a free waitlist to learn about AIQ. A clon
 
 ## Review the proposal
 
-1. [Read the v6 blueprint](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) and [walk through the examples](agents/builder/outputs/orchestration/takemix/01_init/mytake-walkthrough-r2.md). Compare a personal story, a commercial campaign and a disconnected workstation.
+1. [Read the v6 blueprint](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) and [walk through the examples](agents/builder/outputs/orchestration/takemix/01_init/mytake-walkthrough-r2.md). Compare a personal story, a commercial campaign, a disconnected workstation and making our own graphics.
 2. [Inspect the proposed tool specification](agents/builder/outputs/orchestration/takemix/01_init/mytake-tool-spec-v6.md). Check which actions require a device, an external service or separate approval.
 3. [Review one decision](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md). The [dossier](agents/builder/outputs/orchestration/takemix/CONTEXT.md) preserves the approved v5 scope and original walkthrough. Card 02 remains pending.
 
