@@ -25,3 +25,7 @@ There is nothing to decide or run here now. The [stage 1 contract](agents/builde
 ## Help shape the release
 
 Try reading the [three-stage example](aiq/master/CONTEXT.md) without the app. Suggest a clearer Spanish label, a missing recovery step or an iPhone sharing workflow. Describe what you expected and how to check it using a fictional link. Keep personal stories, account details and device logs out of public reports.
+
+## License
+
+Copyright (C) 2026 Luis Felipe Torres Parada. AIQ-Lite is free under the [GNU AGPL, version 3 only](LICENSE). A paid license for keeping changes private is planned. See the [license guide](LICENSE-GUIDE.md), [how to contribute](CONTRIBUTING.md) and [how to report a security problem](SECURITY.md).
