@@ -4,7 +4,7 @@
 
 **Behavior.** The full version is built and tested in separate private code, with Luisfe as the only alpha user. It is prepared so it can be set up for a customer. Payments are tested in a sandbox, then go live. The free app is exported to this public repository after debugging, and then others are invited.
 
-**Also chosen.** The public code moves from Apache-2.0 to AGPL-3.0 with a paid commercial option. The license files change in a separate pull request.
+**Also chosen.** The public code moves from Apache-2.0 to AGPL-3.0 with a paid commercial option. The license files change in a separate pull request. Future original artwork uses CC BY-SA 4.0, which asks for credit and for adapted art to be shared under the same terms. It replaces CC BY 4.0.
 
 **Proposed, not chosen.** Postiz sending comes with a customer's own installation, not the $1 pass.
 
