@@ -1,0 +1,35 @@
+# Contributing to AIQ-Lite
+
+Thanks for helping. AIQ-Lite is in the design stage: the repository is almost entirely Markdown, and there is no app to install yet. Clear reading and small corrections are the most useful contributions right now.
+
+## Good first contributions
+
+- Suggest a clearer Spanish or English label.
+- Point out a missing recovery step or a confusing instruction.
+- Describe how sharing should work on an iPhone.
+- Fix a broken link or a typo.
+
+Start with the [README](README.md), then the [walkthrough](agents/builder/outputs/orchestration/takemix/01_init/walkthrough.md). The [workspace conventions](CONTEXT.md) explain how folders are organized.
+
+## Report a problem or idea
+
+[Open an issue](https://github.com/SorretAI/AIQ-lite/issues/new). Say what you expected, what you found, and how to check it using a fictional link such as `https://example.org/library`. For a security problem, follow [SECURITY.md](SECURITY.md) instead.
+
+## Send a change
+
+1. Fork the repository and create a branch from `master`.
+2. Read the `CONTEXT.md` in the folder you are changing. Keep the pull request to one topic.
+3. Use relative links and lowercase kebab-case names for new files. Check that the links you touched still open.
+4. Open a pull request against `master`. Explain what changed, why, and how you checked it.
+
+For a structural change or a new feature, open an issue first. The design moves through [review cards](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md), and only the maintainer approves one. Please don't mark a card approved or edit a past decision in a pull request.
+
+AI-assisted changes are welcome. Point your agent to [AGENTS.md](AGENTS.md) and review its work before you submit it.
+
+## Keep it public-safe
+
+Use fictional examples only. Leave out personal stories, account details, device logs, private paths, passwords and keys. Add text, images or code only if you made them or their license allows it, and name the source and license in the pull request.
+
+## License
+
+Contributions are accepted under the repository's [Apache License 2.0](LICENSE). You keep the copyright to your work.
