@@ -8,11 +8,13 @@ status: proposed
 
 **Keep the source. Add your take. Share it your way.**
 
-[Review desk](../CONTEXT.md) · [Tool specification](mytake-tool-spec-v6.md) · [Paper walkthrough](mytake-walkthrough-r2.md) · [Approved scope v5](01_pipeline/00-scope.md)
+[Review desk](../CONTEXT.md) · [Tool specification](mytake-tool-spec-v6.md) · [Paper walkthrough](mytake-walkthrough-r2.md) · [Approved scope v5](01_pipeline/00-scope.md) · [Stage checkpoint](STATE_01.md)
 
 ## What we give away
 
 Make as much of AIQ-Lite as possible useful to someone working independently. If a person can make a post, adapt the design, run a campaign and learn from it on their own, the product has succeeded. Offer help where they want it. Keep the instructions that would let them do it themselves public.
+
+We also want a community around striking 3D graphics. Contributors can add scenes, Blender models (Blender is a free 3D graphics program), translations or fixes without knowing every language.
 
 **AIQ-Lite** is the free public workspace. **MyTake** gives people a first useful result and gives us a way to test how people discover and use Lite. **AIQ** is the wider suite under development, still before alpha. A free waitlist lets people express interest and discover the direction of the work. It grants no software access, release date, priority or paid entitlement.
 
@@ -48,7 +50,38 @@ Share the design rules and production tools. Never silently convert a personal s
 | Reusable rendering recipes and a campaign example people can adapt on their own workstation | Live hosting, provider spending, publishing and billing decisions |
 | Guidance for connecting one's own tools and interpreting aggregate results | Private deployments, support sessions and the unfinished AIQ suite |
 
-Separate the cost of a third-party service from the availability of the instructions. Keep a manual route. Defer any Premium feature list or pricing. Demonstrate the workstation's value by showing the same shapes and typography become a motion sequence, then letting someone reproduce the example.
+Separate the cost of a third-party service from the availability of the instructions. Keep a manual route. Defer any Premium feature list or pricing. Demonstrate the workstation's value by showing the same shapes and typography become a motion sequence, then letting someone reproduce the example. See [how we make our graphics](#how-we-make-our-graphics).
+
+## How we make our graphics
+
+We draw our own shapes, type, motion and 3D scenes. AI image and video models may help, but they are not the maker.
+
+- **The studio.** Lobster is a programming language with 2D drawing and text built in. It runs on a workstation, meaning a desktop or laptop computer. We use it to hand-edit motion, text and effects.
+- **The 3D studio.** Blender runs on the workstation. Scripts in the Python language read a scene file you can edit and render (compute the final pixels of) images and short clips. The phone needs no 3D engine. See [3D plates](mytake-tool-spec-v6.md#3d-plates).
+- **Desktop tools.** Goose, another programming language, is for native workstation programs such as a review window, and for optional heavy procedural work (art computed by code).
+- **The scene package.** Lobster saves the result as a scene package. This is a data file that lists the shapes and their positions 30 times a second. It has marked places for your words and pictures. It contains no program code.
+- **The player.** A small program written in the C language reads the package and draws it with ThorVG, an open-source drawing library. It runs on the phone and on the workstation.
+- **The gate.** A program written in the Rust language checks every file that arrives from outside, on the phone and on the workstation. It also wraps encoded video frames into an MP4 file. It draws nothing.
+- **The browser.** It shows the controls, keeps drafts, lets you review, encodes the video and opens sharing. MP4 is preferred, and its recorder may produce WebM instead.
+
+```text
+WORKSTATION                             PHONE OR WORKSTATION
+Lobster studio --> scene package ---+
+scene file --> Blender --> 3D plate +
+optional AI plate ------------------+--> Rust gate --> C player + ThorVG --> review
+your pictures and media ------------+                        ^
+your words, credit, brand shapes ----------------------------+
+
+Goose desktop tools: workstation only, exchange files.  Three.js on the phone: later.
+```
+
+A plate is a background picture or clip that sits behind the drawing. It is made on a workstation, by Blender, an AI model or other means, and fills a media slot. The studio may use an AI image only as a visual reference. AI never makes words, logos, source credit or claims, never shows the face of a real person and is never evidence about a news story. Our player always draws words, source credit and brand shapes over the plate. The five free phone formats use no AI, and every campaign output also has a route without AI.
+
+Without installing Lobster you can use the published packages and change the words, colors and media. Changing the motion or rebuilding a package needs Lobster on your own workstation. Published 3D plates work on the phone, and the five free phone formats never require Blender. The recipe is to be public. The phone never needs a compiler.
+
+None of this has been built or run. If the C player fails its phone test, a simpler browser drawing layer would play the same packages. The [tool specification](mytake-tool-spec-v6.md#proofs-before-the-renderer-is-accepted) names the tests.
+
+For comparison, film and game studios commonly pair C++ engines with Python scripting ([VFX Reference Platform](https://vfxplatform.com/), [OpenUSD](https://openusd.org/dev/usdfaq.html)).
 
 ## How people discover AIQ-Lite
 
@@ -66,4 +99,4 @@ The proposed optional MoA agent observes authorized results. MAB compares varian
 
 ## What a reviewer should be able to show
 
-Follow the [three paper cases](mytake-walkthrough-r2.md). Finish a free story with everything optional declined, derive a campaign from one brief, then lose workstation access without losing the phone draft. Identify where evidence ends and a business assumption begins. Review one [queue item](01_pipeline/README.md) at a time.
+Follow the [four paper cases](mytake-walkthrough-r2.md). Finish a free story with everything optional declined, derive a campaign from one brief, lose workstation access without losing the phone draft, then make one scene with our own graphics. Identify where evidence ends and a business assumption begins. Review one [queue item](01_pipeline/README.md) at a time.

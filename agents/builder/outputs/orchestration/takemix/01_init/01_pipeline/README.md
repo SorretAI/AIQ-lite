@@ -1,6 +1,6 @@
 # Review queue · MyTake
 
-**Current work · 01_init, revision 6 proposed.** Discuss [00.2](#seven-days-of-setup-help) next. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) remains pending. The [review desk](../../CONTEXT.md) owns status.
+**Current work · 01-init, one consolidated review of scope v6, then walkthrough r2.** Start at the [stage checkpoint](../STATE_01.md). There is no v6 contract. The v5 contract is a reference, and a new one is written only after Init is approved. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) remains pending. The [review desk](../../CONTEXT.md) owns status.
 
 ## 00.1 · Public self-service and private operations
 
@@ -12,11 +12,11 @@ Include the design Markdown, editable brief, scene descriptions, reusable assets
 
 ## Seven days of setup help
 
-**00.2 · Pending.** After a useful result and a voluntary join, what can $1 buy for seven days if every step remains documented and usable for free? Compare [the offer](../mytake-blueprint-v6.md#how-people-discover-aiq-lite) with [the skip and expiry paths](../mytake-walkthrough-r2.md#b--one-campaign-two-facebook-placements). Bring one concrete support request and show how someone could solve it alone.
+**00.2 · Recommended, awaiting Luisfe.** See the [recommendation](../mytake-tool-spec-v6.md#recommendations-awaiting-luisfe). After a useful result and a voluntary join, what can $1 buy for seven days if every step remains documented and usable for free? Compare [the offer](../mytake-blueprint-v6.md#how-people-discover-aiq-lite) with [the skip and expiry paths](../mytake-walkthrough-r2.md#b--one-campaign-two-facebook-placements). Bring one concrete support request and show how someone could solve it alone.
 
 ## Proposed order inside Init
 
-These rows list the review order. Only linked decisions record approval. Prefix review records with v6 to keep them distinct from the [historical decisions](../../02_contract/02_decisions/CONTEXT.md). Preserve prior decisions by revision.
+These rows list the items inside the one consolidated review. Only 00.1 is approved. The [recommendations for 00.2 to 00.10, the license and the waitlist wording](../mytake-tool-spec-v6.md#recommendations-awaiting-luisfe) await Luisfe and are not approved. Only linked decisions record approval. Prefix review records with v6 to keep them distinct from the [historical decisions](../../02_contract/02_decisions/CONTEXT.md). Preserve prior decisions by revision.
 
 | Review | One decision | Input to inspect |
 |---|---|---|
@@ -24,7 +24,7 @@ These rows list the review order. Only linked decisions record approval. Prefix 
 | 00.2 | What can the optional seven-day service offer while every free capability remains usable? | [Offer and skip paths](../mytake-walkthrough-r2.md) |
 | 00.3 | Who owns and independently reviews each handoff? | [Roles](../mytake-tool-spec-v6.md#4-references-and-ownership) |
 | 00.4 | Which design choices should carry across productions? | [Creative inputs](../mytake-tool-spec-v6.md#keep-three-inputs-distinct) |
-| 00.5 | What must the shared renderer prove on the phone? | [Graphics and web delivery](../mytake-tool-spec-v6.md#1-runtime-and-toolchain) |
+| 00.5 | What must the shared renderer prove on the phone? | [Renderer proofs](../mytake-tool-spec-v6.md#proofs-before-the-renderer-is-accepted) |
 | 00.6 | What can one approved campaign safely generate? | [Campaign example](../mytake-walkthrough-r2.md) |
 | 00.7 | Which selected inputs may leave the phone for a workstation or provider? | [Integrations](../mytake-tool-spec-v6.md#3-deployment-and-integrations) |
 | 00.8 | Which first Facebook experiment and primary measure should we review? | [Measurement boundaries](../mytake-tool-spec-v6.md#measurement-boundaries) |
@@ -33,8 +33,9 @@ These rows list the review order. Only linked decisions record approval. Prefix 
 | 01A | Does the personal path survive every refusal? | [Trace r2, case A](../mytake-walkthrough-r2.md) |
 | 01B | Can a reviewer distinguish a visit, activation, join and payment? | [Trace r2, case B](../mytake-walkthrough-r2.md) |
 | 01C | Does a disconnected workstation leave the phone usable? | [Trace r2, case C](../mytake-walkthrough-r2.md) |
+| 01D | Can someone make a scene with their own graphics, with and without AI? | [Trace r2, case D](../mytake-walkthrough-r2.md#d--make-the-clock-scene) |
 
-Use one [assignment packet](handoff.md), one writer and one independent reader per item. Record the applicable revision, positive case, refusal and human decision. Review the consolidated scope and trace separately. A PR review or merge alone cannot advance a product gate.
+Use one [assignment packet](handoff.md), one writer and one independent reader per item. Record the applicable revision, positive case, refusal and human decision. Review the consolidated scope first and the trace second, as separate decisions. A PR review or merge alone cannot advance a product gate.
 
 ## Before returning to Card 02
 
