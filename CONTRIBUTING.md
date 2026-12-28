@@ -34,7 +34,7 @@ Use fictional examples only. Leave out personal stories, account details, device
 
 Your contribution is published under AGPL-3.0-only, or the license named in the folder you change. You keep your copyright.
 
-So that the project can also offer a paid license, you also give Luis Felipe Torres Parada, the maintainer, a perpetual, worldwide, non-exclusive, royalty-free, irrevocable permission to use, change, distribute, sublicense and relicense your contribution, including under paid commercial terms. The published version stays available under its open license.
+So that the project can also offer a paid license, you also give Luis Felipe Torres Parada, the maintainer, a perpetual, worldwide, non-exclusive, royalty-free, irrevocable permission to use, change, distribute, sublicense and relicense your contribution, including under paid commercial terms. This includes any patent rights you hold that your contribution needs. The published version stays available under its open license.
 
 You confirm that you wrote it or have the right to give these permissions, including from an employer. You are not paid for contributions, and you get no share of license sales.
 
