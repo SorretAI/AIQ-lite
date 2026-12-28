@@ -1,4 +1,4 @@
-**The [v6 contract](../../02_contract/mytake-contract-v6.md) is proposed and awaits decision 02. Read its [scope check](../../02_contract/mytake-scope-check.md) first. The text below describes the v5 contract, kept as a reference.**
+**The [v6 contract](../../02_contract/mytake-contract-v6.md) is held. [Scope v7](../mytake-scope-v7.md) comes first. Its [scope check](../../02_contract/mytake-scope-check.md) is held too. The text below describes the v5 contract, kept as a reference.**
 
 # 02 · Specify observable behavior
 

@@ -1,9 +1,11 @@
 ---
 type: contract-annex
 revision: 6
-decision: pending
+decision: revise
 ---
 # Read this first · MyTake scope check
+
+**Held since 28 December 2026.** Luisfe [asked for revision](02_decisions/v6-02-contract.md), so the v6 contract is held and [scope v7](../01_init/mytake-scope-v7.md) comes first.
 
 [Contract](mytake-contract-v6.md) · [Approval record](02_decisions/v6-00-scope.md) · [Specification v6](../01_init/mytake-tool-spec-v6.md)
 

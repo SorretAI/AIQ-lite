@@ -7,6 +7,8 @@ approved: 2026-12-28
 ---
 # AIQ-Lite by Luisfe · MyTake
 
+**Held on 28 December 2026.** [Scope v7](mytake-scope-v7.md) comes first.
+
 **Keep the source. Add your take. Share it your way.**
 
 [Review desk](../CONTEXT.md) · [Tool specification](mytake-tool-spec-v6.md) · [Paper walkthrough](mytake-walkthrough-r2.md) · [Approved scope v5](01_pipeline/00-scope.md) · [Stage checkpoint](STATE_01.md)

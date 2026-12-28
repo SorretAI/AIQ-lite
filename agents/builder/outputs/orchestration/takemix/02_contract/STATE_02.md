@@ -2,7 +2,7 @@
 
 Stage: Contract, checked 28 December 2026
 
-Status: contract revision 6 proposed, awaiting Luisfe
+Status: held. On 28 December 2026 Luisfe asked for revision, so the v6 contract is held and [scope v7](../01_init/mytake-scope-v7.md) comes first
 
 Nothing was built, run, called or paid for. This checkpoint approves nothing.
 
@@ -17,7 +17,7 @@ It records no approval and replaces none of the documents it links.
 ## Where things stand
 
 - Approved on 28 December 2026: [scope v6](02_decisions/v6-00-scope.md) and [walkthrough r2](02_decisions/v6-01-trace.md), without a full read. The contract review rechecks scope.
-- Proposed: the [scope check](mytake-scope-check.md), [contract](mytake-contract-v6.md), [scene package](mytake-scene-package-v6.md), [campaign and offer](mytake-campaign-and-offer-v6.md), [matrix](mytake-acceptance-v6.md) and [work orders](mytake-work-orders-v6.md).
+- Held: the [scope check](mytake-scope-check.md), [contract](mytake-contract-v6.md), [scene package](mytake-scene-package-v6.md), [campaign and offer](mytake-campaign-and-offer-v6.md), [matrix](mytake-acceptance-v6.md) and [work orders](mytake-work-orders-v6.md).
 - Reference: the [v5 contract](takemix-contract.md). It was never approved. Sections it shares with v6 bind only if v6 is approved.
 
 ## Not verified
@@ -33,4 +33,4 @@ It records no approval and replaces none of the documents it links.
 
 ## Next action
 
-Luisfe reviews the scope check, then the contract. Nothing else starts.
+Luisfe reviews [scope v7](../01_init/mytake-scope-v7.md). Nothing else starts.

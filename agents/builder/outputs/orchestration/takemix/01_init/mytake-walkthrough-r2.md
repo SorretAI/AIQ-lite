@@ -7,6 +7,8 @@ approved: 2026-12-28
 ---
 # MyTake · Four paper walkthroughs
 
+**Held on 28 December 2026.** [Scope v7](mytake-scope-v7.md) comes first.
+
 [Approved library trace r1](walkthrough.md) · [Proposed scope](mytake-blueprint-v6.md) · [Tool specification](mytake-tool-spec-v6.md) · [Review queue](01_pipeline/README.md) · [Stage checkpoint](STATE_01.md)
 
 The examples and numbers are fictional. Read one case at a time. Each case ends with a check and a refusal. No device, integration, post or payment was tested. Approved on 28 December 2026. The approved text is at commit `2e25a986`.

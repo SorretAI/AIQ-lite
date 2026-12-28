@@ -4,11 +4,13 @@ stage: 02_contract
 ---
 # Bind the behavior
 
-**Inputs.** Approved [blueprint v6](../01_init/mytake-blueprint-v6.md), [specification v6](../01_init/mytake-tool-spec-v6.md), [walkthrough r2](../01_init/mytake-walkthrough-r2.md), their [decision notes](02_decisions/CONTEXT.md) and the [global contract](../../../../02_contract/CONTEXT.md).
+**28 December 2026.** Luisfe asked for revision, so the v6 contract is held and [scope v7](../01_init/mytake-scope-v7.md) comes first.
+
+**Inputs.** Held: [blueprint v6](../01_init/mytake-blueprint-v6.md), [specification v6](../01_init/mytake-tool-spec-v6.md), [walkthrough r2](../01_init/mytake-walkthrough-r2.md), their [decision notes](02_decisions/CONTEXT.md) and the [global contract](../../../../02_contract/CONTEXT.md).
 
 **Process.** Recheck scope, then check one allowed action and one refusal. See the [checkpoint](STATE_02.md).
 
-**Outputs.** Revision 6, pending. Read in this order.
+**Outputs.** Revision 6, held. Read in this order.
 
 | Order | File | Holds |
 |---|---|---|
@@ -18,4 +20,4 @@ stage: 02_contract
 | Reference | [v5 contract](takemix-contract.md), [first visit and offer](access-and-offer.md), [media](media.md), [page and measurement](page-and-placement.md), [v5 work orders](work-orders.md), [v5 acceptance](acceptance.md) | Binding only where v6 links to them |
 | Reference | [Five-stage review sheets](01_review/CONTEXT.md) | v5 material |
 
-**Human check.** Approve, revise or hold revision 6. No contract approval or Resolve assignment exists. Approval allows only assigning the [Resolve plan](../03_resolve/CONTEXT.md).
+**Human check.** Revision 6 has a [revise decision](02_decisions/v6-02-contract.md). No contract approval or Resolve assignment exists. Approval allows only assigning the [Resolve plan](../03_resolve/CONTEXT.md).
