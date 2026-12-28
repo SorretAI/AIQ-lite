@@ -1,6 +1,6 @@
 # Review queue · MyTake
 
-**Current work · 01-init, review of scope v7.** On 28 December 2026 Luisfe asked for revision, so the v6 contract is held. Start with [scope v7](../mytake-scope-v7.md), whose decision is pending. The sections below are the earlier record. Init approvals from 28 December ([scope v6](../../02_contract/02_decisions/v6-00-scope.md), [walkthrough r2](../../02_contract/02_decisions/v6-01-trace.md)) are reopened. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) is held. The [review desk](../../CONTEXT.md) owns status.
+**Current work · 02-contract, stage 1.** On 28 December 2026 Luisfe approved [scope v7](../mytake-scope-v7.md). Review the [stage 1 contract](../../02_contract/mytake-stage-1-contract.md), whose decision is pending. The sections below are the earlier record. The v6 approvals ([scope v6](../../02_contract/02_decisions/v6-00-scope.md), [walkthrough r2](../../02_contract/02_decisions/v6-01-trace.md)) are replaced by scope v7 and kept for history. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) describes v5. The [review desk](../../CONTEXT.md) owns status.
 
 ## 00.1 · Public self-service and private operations
 

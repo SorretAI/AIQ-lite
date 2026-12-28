@@ -5,9 +5,10 @@ AIQ-Lite is the public, Android-first AIQ workspace. **MyTake** introduces peopl
 | Task | Open |
 |---|---|
 | Find the next decision or resume work | [MyTake dossier](agents/builder/outputs/orchestration/takemix/CONTEXT.md) |
-| Review the current proposal | [Scope v7](agents/builder/outputs/orchestration/takemix/01_init/mytake-scope-v7.md), decision pending |
-| Read the earlier design (held) | [Blueprint v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) and [spec v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-tool-spec-v6.md) |
-| Review the build (held) | [Scope check](agents/builder/outputs/orchestration/takemix/02_contract/mytake-scope-check.md), [contract v6](agents/builder/outputs/orchestration/takemix/02_contract/mytake-contract-v6.md) and [one assignment at a time](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md) |
+| Review the next decision | [Stage 1 contract](agents/builder/outputs/orchestration/takemix/02_contract/mytake-stage-1-contract.md), decision pending, and its [OpenCode prompt](agents/builder/outputs/orchestration/takemix/03_resolve/mytake-stage-1-opencode-prompt.md) |
+| Read the approved scope | [Scope v7](agents/builder/outputs/orchestration/takemix/01_init/mytake-scope-v7.md), approved 28 December 2026 |
+| Read the earlier design (replaced) | [Blueprint v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) and [spec v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-tool-spec-v6.md) |
+| Read the earlier build plan (replaced) | [Scope check](agents/builder/outputs/orchestration/takemix/02_contract/mytake-scope-check.md), [contract v6](agents/builder/outputs/orchestration/takemix/02_contract/mytake-contract-v6.md) and [review queue](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md) |
 | Work as Builder | [Active Builder](agents/builder/AGENTS.md) and [Agent Builder skill](.agents/skills/agent-builder/SKILL.md) |
 | Follow a story across roles | [Master](aiq/master/CONTEXT.md) and [specialists](aiq/agents/CONTEXT.md) |
 | Plan a reel, refine motion or remember style choices | [MyTake OpenReel skill](.agents/skills/mytake-openreel/SKILL.md) |

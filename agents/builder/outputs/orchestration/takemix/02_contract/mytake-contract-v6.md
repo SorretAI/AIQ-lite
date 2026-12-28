@@ -6,7 +6,7 @@ decision: revise
 ---
 # AIQ-Lite · MyTake build contract · Revision 6
 
-**Held since 28 December 2026.** Luisfe [asked for revision](02_decisions/v6-02-contract.md), so the v6 contract is held and [scope v7](../01_init/mytake-scope-v7.md) comes first.
+**Replaced by scope v7; kept for history.** Luisfe [asked for revision](02_decisions/v6-02-contract.md) on 28 December 2026 and then approved [scope v7](../01_init/mytake-scope-v7.md).
 
 **For human review.** Read the [scope check](mytake-scope-check.md) first. This contract states proposed behavior. Nothing has been built or run.
 

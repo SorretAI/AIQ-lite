@@ -1,4 +1,4 @@
-**The [v6 contract](../../02_contract/mytake-contract-v6.md) is held. [Scope v7](../mytake-scope-v7.md) comes first. Its [scope check](../../02_contract/mytake-scope-check.md) is held too. The text below describes the v5 contract, kept as a reference.**
+**The [v6 contract](../../02_contract/mytake-contract-v6.md) and its [scope check](../../02_contract/mytake-scope-check.md) are replaced by [scope v7](../mytake-scope-v7.md) and kept for history. The next contract is [stage 1](../../02_contract/mytake-stage-1-contract.md), pending. The text below describes the v5 contract, kept as a reference.**
 
 # 02 · Specify observable behavior
 

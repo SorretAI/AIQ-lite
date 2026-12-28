@@ -4,13 +4,15 @@ stage: 02_contract
 ---
 # Bind the behavior
 
-**28 December 2026.** Luisfe asked for revision, so the v6 contract is held and [scope v7](../01_init/mytake-scope-v7.md) comes first.
+**28 December 2026.** Luisfe approved [scope v7](../01_init/mytake-scope-v7.md). Each build stage gets its own short contract, starting with stage 1.
 
-**Inputs.** Held: [blueprint v6](../01_init/mytake-blueprint-v6.md), [specification v6](../01_init/mytake-tool-spec-v6.md), [walkthrough r2](../01_init/mytake-walkthrough-r2.md), their [decision notes](02_decisions/CONTEXT.md) and the [global contract](../../../../02_contract/CONTEXT.md).
+**Inputs.** [Scope v7](../01_init/mytake-scope-v7.md), its [decision note](02_decisions/v7-00-scope.md) and the [global contract](../../../../02_contract/CONTEXT.md).
 
-**Process.** Recheck scope, then check one allowed action and one refusal. See the [checkpoint](STATE_02.md).
+**Process.** Check one allowed action and one refusal. See the [checkpoint](STATE_02.md).
 
-**Outputs.** Revision 6, held. Read in this order.
+**Outputs.** The [stage 1 contract](mytake-stage-1-contract.md), pending. It also serves as the Resolve plan for stage 1.
+
+**Replaced by scope v7, kept for history.** Revision 6, in this order.
 
 | Order | File | Holds |
 |---|---|---|
@@ -20,4 +22,4 @@ stage: 02_contract
 | Reference | [v5 contract](takemix-contract.md), [first visit and offer](access-and-offer.md), [media](media.md), [page and measurement](page-and-placement.md), [v5 work orders](work-orders.md), [v5 acceptance](acceptance.md) | Binding only where v6 links to them |
 | Reference | [Five-stage review sheets](01_review/CONTEXT.md) | v5 material |
 
-**Human check.** Revision 6 has a [revise decision](02_decisions/v6-02-contract.md). No contract approval or Resolve assignment exists. Approval allows only assigning the [Resolve plan](../03_resolve/CONTEXT.md).
+**Human check.** Approve, revise or hold the [stage 1 contract](mytake-stage-1-contract.md). Approval allows one run of the [OpenCode prompt](../03_resolve/mytake-stage-1-opencode-prompt.md) and opening its pull request.

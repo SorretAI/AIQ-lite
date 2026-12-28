@@ -7,7 +7,7 @@ approved: 2026-12-28
 ---
 # MyTake · Four paper walkthroughs
 
-**Held on 28 December 2026.** [Scope v7](mytake-scope-v7.md) comes first.
+**Replaced by scope v7; kept for history.** See [scope v7](mytake-scope-v7.md).
 
 [Approved library trace r1](walkthrough.md) · [Proposed scope](mytake-blueprint-v6.md) · [Tool specification](mytake-tool-spec-v6.md) · [Review queue](01_pipeline/README.md) · [Stage checkpoint](STATE_01.md)
 

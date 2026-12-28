@@ -1,10 +1,14 @@
 # Card 02 · Decision notes
 
-**23 December 2026 UTC.** Scope v5 `298bfcf6` and trace r1 `866d6c20` are approved. Directions 02.1–02.5 are selected. Scope v6 and walkthrough r2 were approved on 28 December 2026. The parent contract, [revision 6](../mytake-contract-v6.md), is held for revision. These notes map behavior and regressions for code review. Tests are proposed and unrun.
+**23 December 2026 UTC.** Scope v5 `298bfcf6` and trace r1 `866d6c20` are approved. Directions 02.1 to 02.5 are selected. Scope v6 and walkthrough r2 were approved on 28 December 2026. [Scope v7](../../01_init/mytake-scope-v7.md) was approved the same day and replaces them and the [revision 6 contract](../mytake-contract-v6.md), which are kept for history. These notes map behavior and regressions for code review. Tests are proposed and unrun.
 
-## Init revision 6
+## Revision 7
 
-- [v6 00.1 · Public self-service and private operations](v6-00-1.md) · Direction approved. Scope v6 and walkthrough r2 were approved below and are now reopened.
+- [v7 00 · Scope v7](v7-00-scope.md) · Approved on 28 December 2026. The [stage 1 contract](../mytake-stage-1-contract.md) is pending.
+
+## Init revision 6, replaced by scope v7
+
+- [v6 00.1 · Public self-service and private operations](v6-00-1.md) · Direction approved. Scope v6 and walkthrough r2 were approved below and are now replaced.
 - [v6 00 · Scope v6](v6-00-scope.md) · Approved on 28 December 2026.
 - [v6 01 · Walkthrough r2](v6-01-trace.md) · Approved on 28 December 2026.
 - [v6 02 · Contract revision 6](v6-02-contract.md) · Revise, 28 December 2026. [Scope v7](../../01_init/mytake-scope-v7.md) comes first.

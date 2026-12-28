@@ -7,11 +7,11 @@ approved: 2026-12-28
 ---
 # MyTake · Architecture for review
 
-**Held on 28 December 2026.** [Scope v7](mytake-scope-v7.md) comes first.
+**Replaced by scope v7; kept for history.** See [scope v7](mytake-scope-v7.md).
 
 [Blueprint](mytake-blueprint-v6.md) · [Paper walkthrough](mytake-walkthrough-r2.md) · [v5 specification](takemix-tool-spec.md) · [Queue](01_pipeline/README.md) · [Stage checkpoint](STATE_01.md)
 
-This design, approved on 28 December 2026, keeps one public product and one Builder dossier. The [v6 contract](../02_contract/mytake-contract-v6.md) is held until [scope v7](mytake-scope-v7.md) is decided, and the [v5 contract](../02_contract/takemix-contract.md) is a reference. No implementation, schema, provider, service or commercial terms are approved here. The approved text is at commit `2e25a986`.
+This design, approved on 28 December 2026, keeps one public product and one Builder dossier. The [v6 contract](../02_contract/mytake-contract-v6.md) is replaced by [scope v7](mytake-scope-v7.md), and the [v5 contract](../02_contract/takemix-contract.md) is a reference. No implementation, schema, provider, service or commercial terms are approved here. The approved text is at commit `2e25a986`.
 
 ## 1. Runtime and toolchain
 

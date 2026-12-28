@@ -4,10 +4,10 @@ stage: 03_resolve
 ---
 # Resolve before writing code
 
-**Inputs.** The [v6 contract](../02_contract/mytake-contract-v6.md), once accepted. It is held, and [scope v7](../01_init/mytake-scope-v7.md) comes first. The [Sol handoff](sol-handoff.md) is retired v5 material. Follow the [global stage](../../../../03_resolve/CONTEXT.md).
+**Inputs.** The [stage 1 contract](../02_contract/mytake-stage-1-contract.md), once approved. The [Sol handoff](sol-handoff.md) is retired v5 material. Follow the [global stage](../../../../03_resolve/CONTEXT.md).
 
-**Process.** Map one minimal patch and test per [work order](../02_contract/mytake-work-orders-v6.md). Record unknowns and lifetimes.
+**Process.** For stage 1 the contract is also the plan. It names the paths, slices, tests and stop points, so no separate `mytake-plan.md` is written.
 
-**Outputs.** `mytake-plan.md` here, after assignment. No assignment exists.
+**Outputs.** The [stage 1 OpenCode prompt](mytake-stage-1-opencode-prompt.md). It runs only after the contract is approved and on master.
 
-**Human check.** Review permissions, file ownership and testability. Assign only 04a next. [Return to the dossier](../CONTEXT.md).
+**Human check.** Approval of the contract allows one run of the prompt and opening its pull request. [Return to the dossier](../CONTEXT.md).

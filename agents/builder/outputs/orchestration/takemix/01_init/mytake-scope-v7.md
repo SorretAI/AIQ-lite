@@ -2,11 +2,12 @@
 type: tool-scope
 tool: mytake
 revision: 7
-decision: pending
+decision: approved
+approved: 2026-12-28
 ---
-# MyTake · Scope v7 proposal
+# MyTake · Scope v7
 
-On 28 December 2026 you chose "Revise or hold" on the v6 contract. This short proposal says what changes. The older specification, walkthrough and contract are held until you decide. Nothing has been built.
+Approved on 28 December 2026. Earlier that day you chose "Revise or hold" on the v6 contract, and this short scope says what changes. The older specification, walkthrough and contract are replaced by it and kept for history. Nothing has been built. See the [decision note](../02_contract/02_decisions/v7-00-scope.md).
 
 ## The product in a few sentences
 
@@ -14,7 +15,7 @@ You see the original page and its original thumbnail (small preview picture), th
 
 ## What you asked for
 
-| Topic | What this proposal does |
+| Topic | What this scope does |
 |---|---|
 | Share formats | Message, image post, carousel and reel. All four lead to the hosted page (a web page we keep online) |
 | Platforms | X, Instagram, Facebook, YouTube, TikTok, LinkedIn and Threads first, each with its own size and voice. You pick which ones you use. Others later |
@@ -22,18 +23,18 @@ You see the original page and its original thumbnail (small preview picture), th
 | Device sync | None. A second device is optional and only for people who want to run Postiz, a separate scheduler, themselves |
 | Free use | You add your own take, change the picture and use a starter set of looks and moving images. The original source stays |
 | Editing and own pages | Editing the source, and making and steering your own pages, needs the $1 seven-day pass, a later paid level or a short trial |
-| Payment | Whop, a service that sells access to digital products, handles payment. It is connected in the last stage |
+| Payment | Whop, a service that sells access to digital products, handles payment. It is connected in stage 6 of the build |
 
 ## Levels
 
-The split between the paid levels is a recommendation.
+The split between the paid levels was approved with this scope.
 
 | Level | How they get in | What they can do |
 |---|---|---|
 | Free | No account | Add their own take, a new picture, and a look and moving image from the starter set. Share in all four formats, get a hosted page that keeps the original source, and delete that page from the same phone. Get the right size for each platform (recommended) |
 | Pass ($1, seven days) | Sign in through Whop | Everything on the phone: the page editor (edit the source block, create own pages, choose layout and order), all looks, the platform voices and sending approved drafts to Postiz once that is built |
 | Member | Sign in through Whop | The same as Pass, continuing after the week |
-| Builder | Sign in through Whop | Member, plus help setting up a second device and its Postiz connection, private code access under written terms, and the right to book hourly coaching |
+| Builder | Sign in through Whop | Member, plus help setting up a second device and its Postiz connection, private code access under written terms, and the right to book hourly coaching. On sale only after the Postiz setup works, so after stage 7 |
 | Owner (you) | Recognized by the server | Everything, without paying, plus taking pages down |
 
 Coaching is optional and charged separately. Publishing your own additions to the code, and a market for add-ons, come after the first release. People who do not pay get something real to enjoy and share, but not much of the code.
@@ -149,10 +150,10 @@ Each stage ends in something usable and needs its own approval. Each stage gets 
 | 3 | Moving images and a short reel |
 | 4 | Versions and voices for the seven platforms, shared through the phone's share menu |
 | 5 | Page editor and pass, tested with a pretend pass |
-| 6 | Your full version, sending approved drafts to Postiz |
-| 7 | Whop connection: a sandbox first, then the $1 week, then the other levels, then live, plus the Upwork onboarding listing |
+| 6 | Whop connection: a sandbox first, then the $1 week, then the other levels except Builder, then live, plus the Upwork onboarding listing |
+| 7 | Your full version, sending approved drafts to Postiz. Builder goes on sale after this |
 
-How the server recognizes you as owner before Whop is connected will be set in the specification.
+How the server recognizes you as owner will be set in the specification.
 
 **After the first release:** the C player, Rust gate, Goose, the add-on market, MoA (a helper for post results) and MAB (automatic comparison of versions). The v6 design for the drawing tools is kept.
 
@@ -179,11 +180,11 @@ Each 00 number is one of your earlier choices, listed in the [v6 recommendations
 | [D7 Creative formats](../02_contract/02_decisions/00-d7.md) | Message, card, carousel, reel and landing page become four formats (the card is the image post) plus the hosted page |
 | [Waitlist invitation](walkthrough.md#12--the-invitation) | Replaced by "make your own take" on the page. Waitlist dropped (recommended) |
 
-## Assumptions to check
+## Assumptions, approved 28 December 2026
 
-Reply "yes to all", or name the ones to change.
+Luisfe chose "Yes to all", which covers every row.
 
-| Assumption | Recommendation |
+| Assumption | Approved answer |
 |---|---|
 | After the week, pages stay online and editing locks | Yes |
 | In the first release, you supply the summary, not our service | Yes |
@@ -193,6 +194,6 @@ Reply "yes to all", or name the ones to change.
 | The campaign is paused | Yes |
 | The waitlist is dropped | Yes |
 | The $1 pass ends by itself, while longer plans renew until canceled | Yes |
-| We sell the $1 week before building the Postiz connection (stages 6 and 7 swap) | Yes. It earns sooner, and Postiz can be used by hand meanwhile. This moves charging ahead of your full version (if yes, stage 7 moves ahead of stage 6 in the table above, and Builder goes on sale only after Postiz setup works) |
+| We sell the $1 week before building the Postiz connection (stages 6 and 7 swap) | Yes. It earns sooner, and Postiz can be used by hand meanwhile. This moves charging ahead of your full version, and Builder goes on sale only after the Postiz setup works |
 
-Approving this lets us rewrite the specification, walkthrough and contract. It does not authorize building, spending or a live Whop connection.
+This approval lets us rewrite the specification, walkthrough and contract, and write the [stage 1 contract](../02_contract/mytake-stage-1-contract.md) and its OpenCode prompt. It does not authorize building, hosting, spending or a live Whop connection.
