@@ -28,8 +28,14 @@ AI-assisted changes are welcome. Point your agent to [AGENTS.md](AGENTS.md) and 
 
 ## Keep it public-safe
 
-Use fictional examples only. Leave out personal stories, account details, device logs, private paths, passwords and keys. Add text, images or code only if you made them or their license allows it, and name the source and license in the pull request.
+Use fictional examples only. Leave out personal stories, account details, device logs, private paths, passwords and keys. Add text, images or code only if you made them or their license allows it, and name the source and license in the pull request. Third-party material must be named there because the contributor permission below can't cover it.
 
-## License
+## License and your contribution
 
-Contributions are accepted under the repository's [Apache License 2.0](LICENSE). You keep the copyright to your work. See the [license guide](LICENSE-GUIDE.md) for what that means in plain language, including how you can earn from your work.
+Your contribution is published under AGPL-3.0-only, or the license named in the folder you change. You keep your copyright.
+
+So that the project can also offer a paid license, you also give Luis Felipe Torres Parada, the maintainer, a perpetual, worldwide, non-exclusive, royalty-free, irrevocable permission to use, change, distribute, sublicense and relicense your contribution, including under paid commercial terms. The published version stays available under its open license.
+
+You confirm that you wrote it or have the right to give these permissions, including from an employer. You are not paid for contributions, and you get no share of license sales.
+
+You agree by ticking the box in the pull request. Changes without it can't be merged. See the [license guide](LICENSE-GUIDE.md).
