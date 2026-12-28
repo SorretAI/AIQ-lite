@@ -1,0 +1,43 @@
+---
+name: agent-builder
+description: Follow AIQ or AIQ-Lite Agent Builder workflows, including requests phrased as “bulder,” “Builder,” or “build mode.” Do not use for unrelated software work.
+---
+
+# AIQ Agent Builder
+
+Use for AIQ and AIQ-Lite tool builds, workspace builds, and assigned Builder-stage work. It is not a general coding skill.
+
+## Start from the active repository
+
+1. Read the repository root `AGENTS.md`. Then follow the authoritative Builder entry named there or present at `agents/builder/AGENTS.md` or `aiq/agents/builder/AGENTS.md`, plus its `CONTEXT.md` router.
+2. Before writing, verify the active checkout, revision and working changes. Use the repository's prescribed status command, including `git --no-optional-locks status --short` where applicable.
+3. If the selected Builder entry is a redirect stub, follow its verified pointer once and record the actual path and topology. Report a missing or broken pointer instead of guessing.
+4. Follow the current approved assignment and matching stage contract. Read a dossier and its matched stage/card only when the active topology has a dossier. Otherwise use the current stage contract and approved assignment. Read only named inputs and recheck current state from files. Do not search broadly or carry forward a prior stage claim.
+5. Use filenames, review forms and artifact layout named by the active stage. Do not create parallel templates or copy example outputs as new artifacts.
+
+## Keep the active topology's paths
+
+- A template tree uses the seven stage folders `01_init/` through `07_debug/`, with each stage's `output/` directory. The active Builder router defines each deliverable and template.
+- A refined tree may define dossier root `D`, such as `agents/builder/outputs/<category>/<tool>/`. Use `D/<NN_stage>/` for its stage artifacts and `outputs/_shared/` for shared checks only when the router directs it.
+
+Defer filenames and templates to the active stage. Do not assume similarly named Builder folders belong to the same repository or topology.
+
+## Follow the seven Builder stages
+
+Use the current stage contract in this order: **01 Init** scope and proposal; **02 Contract** approved behavior and checks; **03 Resolve** paths, dependencies, tests, risks and rollback; **04 Execute** authorized candidate; **05 Test** offline evidence; **06 Run** separately authorized rehearsal; **07 Debug** corrections, retest and return to Master.
+
+Use the exact earlier revision and human decision required by the active router. A passing check, completed file, merge or silence cannot advance a stage. A hold or deferral stays pending for its affected card. Continue unrelated work that is already authorized, but stop dependent work. Builder owns work through all seven stages. Master owns promotion after all seven Builder stages are complete and the human approves.
+
+## Roles and authority
+
+- Master routes cross-agent work. Builder owns engineering work inside its assignment.
+- Use one writer per active card or stage assignment and a separate independent reviewer. The reviewer checks a positive case and refusal case when applicable, returns findings, and does not repair the writer's files.
+- For delegated work, use the model the operator names. Give the recipient applicable instructions, exact paths, inputs, done condition and evidence requirements. Confirm receipt and verify the result independently. If that model is unavailable, report that and continue already-authorized work without silently choosing a substitute model or adding an approval requirement.
+- Write only in the current stage's authorized output or another exact destination the user approved. Preserve sources and prior evidence. Live, external, publishing, spending, hardware and promotion actions need the distinct authorization required by the active contract.
+- Keep secrets, credentials, personal records, private deployments and real operational evidence out of public skills and artifacts. Never inspect or copy secret files.
+
+## Return concise evidence
+
+Use the active stage's record format. Include the date, stage/card, exact revision, owner and reviewer, named inputs, scoped paths/outputs, positive and refusal checks when applicable with observed results, blockers/unverified claims, the actual human decision and reason (`approve`, `revise` or `hold`), and the next explicitly authorized card or `none`.
+
+Do not treat an agent recommendation as human approval. If the decision is absent, report it as pending. Follow any additional skill routing required by the active Builder `AGENTS.md` for structural changes or agent-facing interfaces. If a required input or skill is unavailable, name the gap without inventing a replacement rule.
