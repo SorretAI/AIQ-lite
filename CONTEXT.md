@@ -16,4 +16,6 @@ Use the Interpretable Context Methodology (ICM). For structural changes load the
 
 Builder uses [tool-first outputs](agents/builder/outputs/CONTEXT.md). The teaching example follows Master’s three stage-local output directories. Phone drafts stay on the device. Builder's internal Cloud, Workbench and Guild never receive those drafts.
 
+Keep instructions in `AGENTS.md`. For Claude Code, every folder with an `AGENTS.md` also has a `CLAUDE.md` containing only `@AGENTS.md`. Add both together: by default, one `CLAUDE.md` in the working folder or above it stops Claude Code from reading any `AGENTS.md` that is not imported. Link each skill Claude Code should load from `.claude/skills/` to its folder in `.agents/skills/`.
+
 To check the map, open a stage cold, locate one input and one output, then explain who must check what. Treat a missing receipt as pending. Keep corrected versions and return dependent work for review. Before moving files, check incoming links, case collisions and outside consumers. Verify the copy before redirecting any old entry.
