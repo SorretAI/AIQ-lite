@@ -42,7 +42,9 @@ A shared edit invalidates affected unsent derivatives. A local destination edit 
 
 ## 3. Deployment and integrations
 
-**Public use.** Build from the public repository alone. An Android user can complete all five formats with no account, compiler, AI, contact details, desktop or payment. A workstation user should be able to reproduce a fictional campaign from the public kit. Include bilingual setup, manual alternatives, design sources and rights information.
+**Public use.** Build from the public repository alone. An Android user can complete all five formats with no account, compiler, AI, contact details, desktop or payment. Include bilingual setup, manual alternatives, design sources and rights information.
+
+**Independent campaign.** On their own workstation, a person should be able to [rebuild and adapt all four outputs](mytake-walkthrough-r2.md#rebuild-the-campaign-from-public-files) for their own business. Supply the editable inputs, local production steps and reuse terms for each included asset. No private AIQ component, phone pairing, signup, paid provider or support session may be required. Publishing and measurement remain separate choices.
 
 **Optional connection.** Start with a manual, inspectable exchange. A person may select their own workstation over Tailscale or use a separately authorized ADB companion over USB. Show the target, exact selection and intended operation. Keep AI text exchange limited to selected wording, language and instruction. A render request needs its own approved asset selection. Never transfer draft history or style memory. Reject stale returns. Disconnection leaves the local version usable. A working terminal bridge alone establishes no MyTake integration.
 

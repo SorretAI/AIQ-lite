@@ -7,7 +7,7 @@ decision: pending
 ---
 # AIQ-Lite by Luisfe · MyTake review desk
 
-**23 December 2026 · Architecture proposal.** Resume at [00.1 · Public self-service and private operations](01_init/01_pipeline/README.md). Luisfe wants as much as possible usable for free. The full AIQ suite is still being built, before alpha. The first review concerns the scope of the self-service campaign example.
+**23 December 2026 · Architecture proposal.** Luisfe approved [v6 00.1 · Public self-service](02_contract/02_decisions/v6-00-1.md). A person should be able to adapt the entire campaign for their own business with public materials and their own tools. The optional waitlist introduces the AIQ suite, still before alpha. Discuss [00.2 · Seven days of setup help](01_init/01_pipeline/README.md#seven-days-of-setup-help) next.
 
 [00 · Scope v5](01_init/01_pipeline/00-scope.md) was approved at `298bfcf6`. [01 · Trace r1](01_init/01_pipeline/01-trace.md) was approved at `866d6c20`. Their approvals cover those revisions only. [02.1–02.5](02_contract/02_decisions/CONTEXT.md) are selected directions. [Card 02](01_init/01_pipeline/02-contract.md) remains pending while we revisit Init.
 
