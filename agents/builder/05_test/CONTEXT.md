@@ -4,20 +4,54 @@ stage: 05_test
 ---
 # Test
 
-[Builder routing](../CONTEXT.md) defines `D` as the selected dossier.
+This stage checks offline, with someone other than the writer, that the candidate meets the contract.
 
-## Inputs
+[Builder routing](../CONTEXT.md) defines `D` as the selected dossier. Load [the rules](../rules.md).
 
-`D/04_execute/<tool>/`, `D/03_resolve/<tool>-plan.md` and the contract matrix.
+## Reads
 
-## Process
+- The candidate in `D/04_execute/<tool>/`
+- `D/03_resolve/<tool>-plan.md`
+- The test cases in `D/02_contract/<tool>-contract.md` and its annexes.
+- `D/STATUS.md`
 
-An independent reviewer uses isolated fixtures. Compare observed and expected effects. Separate failures, skips and mocks.
+## Steps
 
-## Outputs
+1. Check `D/STATUS.md`. Stop unless there is an approve line for `04_execute, whole candidate` at the exact revision.
+2. Confirm you are an independent reviewer, not the writer. Use isolated fixtures and no live services.
+3. Record the exact revision under test.
+4. Run the exact test command named in the plan.
+5. Check every contract row: normal, invalid input, edge and interruption. Compare observed and expected effects.
+6. Confirm that each refusal has no side effect.
+7. Run the lint and build checks the plan names.
+8. For AXI commands check that help and version work without dependencies, exit codes and output channels match, and a dry run writes nothing.
+9. Separate passes, failures, skips and mocks.
+10. Send each fault to the stage that caused it. Do not repair it here.
+11. Write the report.
+12. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop.
 
-`D/05_test/<tool>-test-report.md` with exact revision and commands.
+## Writes
 
-## Human check
+- `D/05_test/<tool>-test-report.md`: revision, commands, results per contract row, deviations, and what was mocked or not tested.
+- `D/STATUS.md`
 
-Reproduce a case and decide whether to authorize one named rehearsal.
+## Code goes here
+
+No new code. Read `D/04_execute/<tool>/` and change nothing.
+
+## Done when
+
+- [ ] The revision and exact commands are recorded.
+- [ ] Every contract row has a result or a stated reason it was not tested.
+- [ ] Refusals were checked for side effects.
+- [ ] Passes, failures, skips and mocks are separate.
+- [ ] Each fault names the stage that owns it.
+- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+
+## Your decision
+
+Reproduce one case. Decide whether to authorize one named rehearsal: its target, time and action. If the tool has no live action to rehearse, the owner can skip 06. To skip it, record approve for 06_run with `skipped, no live action` under "Reason, limits and next". A fault or blocker is recorded as revise or hold, and that column names it.
+
+Record approve, revise or hold in `D/STATUS.md`. No line means no approval.
+
+Next stage: [06 Run](../06_run/CONTEXT.md). If there are faults or a blocker, or 06 is skipped, go to [07 Debug](../07_debug/CONTEXT.md).

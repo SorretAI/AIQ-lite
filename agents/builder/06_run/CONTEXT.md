@@ -4,20 +4,51 @@ stage: 06_run
 ---
 # Run
 
-[Builder routing](../CONTEXT.md) defines `D` as the selected dossier.
+This stage does one separately authorized rehearsal and records what really happened.
 
-## Inputs
+[Builder routing](../CONTEXT.md) defines `D` as the selected dossier. Load [the rules](../rules.md).
 
-`D/05_test/<tool>-test-report.md`, exact candidate and separate target, time and action authorization.
+Passing tests do not authorize a live action.
 
-## Process
+## Reads
 
-Check scope before connection. Observe the approved action once, stop on uncertainty and reconcile before any retry.
+- `D/05_test/<tool>-test-report.md`
+- The exact candidate in `D/04_execute/<tool>/`
+- A separate authorization for target, time and action, recorded in `D/STATUS.md`.
 
-## Outputs
+## Steps
 
-`D/06_run/<tool>-live-report.md` with sanitized evidence and limitations.
+1. Check `D/STATUS.md`. Stop if 05 Test has no approve line for the exact revision.
+2. Confirm the authorization matches this candidate, target, time and action. If any part is missing or differs, stop.
+3. Check the scope before connecting. Check that the target is ready.
+4. Do the approved action once.
+5. If anything is uncertain, stop. Find out what really happened before any retry.
+6. Check the result: exit state, files or screens, and quality.
+7. Write sanitized evidence: no secrets, personal data or private paths.
+8. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop.
 
-## Human check
+## Writes
 
-Compare the receipt and the actual behavior for the approved target. Identify any missing proof.
+- `D/06_run/<tool>-live-report.md`: what was approved, what was done, what was observed, deviations, limits and missing proof.
+- `D/STATUS.md`
+
+## Code goes here
+
+No new code. Run from `D/04_execute/<tool>/` and change nothing.
+
+## Done when
+
+- [ ] The authorization matched the target, time and action.
+- [ ] The action ran once, or the report says why it did not.
+- [ ] Exit state, files or screens and quality were checked.
+- [ ] Evidence is sanitized.
+- [ ] Deviations, limits and missing proof are written.
+- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+
+## Your decision
+
+Compare the receipt with the actual behavior for the approved target. Identify any missing proof.
+
+Record approve, revise or hold in `D/STATUS.md`. No line means no approval.
+
+Next stage: [07 Debug](../07_debug/CONTEXT.md).

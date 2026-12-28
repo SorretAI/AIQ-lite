@@ -4,20 +4,52 @@ stage: 02_contract
 ---
 # Contract
 
-[Builder routing](../CONTEXT.md) defines `D` as the selected dossier.
+This stage says exactly what the tool does, what it refuses and how each claim is checked.
 
-## Inputs
+[Builder routing](../CONTEXT.md) defines `D` as the selected dossier. Load [the rules](../rules.md).
 
-`D/01_init/<tool>-blueprint.md`, `D/01_init/<tool>-tool-spec.md` and the reviewed trace.
+## Reads
 
-## Process
+- `D/01_init/<tool>-blueprint.md`
+- `D/01_init/<tool>-tool-spec.md`
+- The reviewed trace (the one example walked in Init).
+- `D/STATUS.md`
 
-Specify runtime, one responsibility, I/O with examples, interface and failures, edge cases, references and verification. For an AXI command include flags, output channels, exit codes, limits and effects.
+## Steps
 
-## Outputs
+1. Check `D/STATUS.md`. Stop if 01 Init has no approve line for the exact revision of these files.
+2. Copy [the contract template](../../../_templates/contract.md) to `D/02_contract/<tool>-contract.md`.
+3. Fill all seven sections: runtime; one responsibility; inputs and outputs; interface and failures; edge cases and limits; references; verification and done.
+4. For each behavior give an example input, the expected output and a test.
+5. For an AXI command (a command-line tool made for agents) add flags, output channels, exit codes, limits and effects.
+6. Write at least one refusal: what the tool must not do, and what the person sees instead.
+7. Mark open items as open. Do not guess. Questions that change scope go back to 01.
+8. Put long tables or formats in named annexes beside the contract, and link them from it.
+9. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop.
 
-`D/02_contract/<tool>-contract.md` and named annexes.
+## Writes
 
-## Human check
+- `D/02_contract/<tool>-contract.md`
+- Named annexes in `D/02_contract/`
+- `D/STATUS.md`
+
+## Code goes here
+
+No code in this stage.
+
+## Done when
+
+- [ ] All seven sections are filled or marked open.
+- [ ] Every behavior has an example input, an expected output and a test.
+- [ ] At least one refusal is written and testable.
+- [ ] For an AXI command, flags, output channels, exit codes, limits and effects are listed.
+- [ ] Annexes are named and linked.
+- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+
+## Your decision
 
 Pick one allowed action and one refusal. Check that both have an observable test and a bounded effect.
+
+Record approve, revise or hold in `D/STATUS.md`. No line means no approval.
+
+Next stage: [03 Resolve](../03_resolve/CONTEXT.md).
