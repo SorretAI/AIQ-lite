@@ -52,6 +52,8 @@ It covers only material the maintainer has the right to license that way. Script
 
 Everything in the repository is AGPL-3.0-only unless a file or folder says otherwise.
 
+Original artwork, once added, will use [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and be marked in its folder. Anyone may use it, including commercially, if they give credit and share adapted versions under the same license.
+
 Copies taken while it was under Apache 2.0 (28 December 2026) keep that license.
 
 ## Planned: the AIQ community
