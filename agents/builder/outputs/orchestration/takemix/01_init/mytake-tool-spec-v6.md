@@ -2,13 +2,14 @@
 type: tool-spec
 tool: mytake
 revision: 6
-status: proposed
+status: approved
+approved: 2026-12-28
 ---
 # MyTake · Architecture for review
 
 [Blueprint](mytake-blueprint-v6.md) · [Paper walkthrough](mytake-walkthrough-r2.md) · [v5 specification](takemix-tool-spec.md) · [Queue](01_pipeline/README.md) · [Stage checkpoint](STATE_01.md)
 
-This proposal keeps one public product and one Builder dossier. The [v5 contract](../02_contract/takemix-contract.md) remains pending against its original inputs. No implementation, schema, provider, service or commercial terms are approved here.
+This design, approved on 28 December 2026, keeps one public product and one Builder dossier. The [v6 contract](../02_contract/mytake-contract-v6.md) is proposed and the [v5 contract](../02_contract/takemix-contract.md) is a reference. No implementation, schema, provider, service or commercial terms are approved here. The approved text is at commit `2e25a986`.
 
 ## 1. Runtime and toolchain
 
@@ -168,7 +169,9 @@ Use [prior behavior](../02_contract/work-orders.md) for intake, bilingual editin
 | Later payloads and implementation verification | Codex Astra |
 | Bounded execution or local review | OpenCode |
 
-The table records earlier assignments. The recommended change is [00.3](#recommendations-awaiting-luisfe). Master assigns one writer at a time and obtains an independent check. Reconcile earlier Sol and Luna assignments before any future dispatch. No agent approves its own output.
+The table records earlier assignments. The recommended change is [00.3](#recommendations). Master assigns one writer at a time and obtains an independent check. Reconcile earlier Sol and Luna assignments before any future dispatch. No agent approves its own output.
+
+Since approval, 28 December 2026: 00.3 is approved and retires these assignments.
 
 ## 5. Decisions for Master
 
@@ -181,9 +184,9 @@ The table records earlier assignments. The recommended change is [00.3](#recomme
 | D7 | Keep all five free formats. Review renderer delivery and the separate campaign VSL. |
 | D8 | Keep basic history and optional counts. The [v5 limits](../02_contract/page-and-placement.md) exclude launch funnels and platform connections. Review campaign measurement and MoA separately before inclusion. |
 
-### Recommendations awaiting Luisfe
+### Recommendations
 
-Every row is recommended. None is approved. All of it is untested.
+Luisfe approved every row on 28 December 2026. All of it is untested.
 
 | Item | Recommended | What it means | Alternative |
 |---|---|---|---|
@@ -201,5 +204,7 @@ Every row is recommended. None is approved. All of it is untested.
 | Graphics tools | [Lobster](lobster-STATE_01.md) for motion, a [C player with ThorVG](c-STATE_01.md) for drawing, a [Rust gate](rust-STATE_01.md) for checking files, [Goose](goose-STATE_01.md) for desktop tools and [Blender](blender-STATE_01.md) for [3D plates](#3d-plates). | If the C player fails on the phone, the browser's Canvas drawer plays the same package. Three.js, for 3D on the phone, waits for a later release. | Start with the Canvas drawer alone. There are fewer parts, but drawing then needs a browser. |
 | Own 3D clips and AI clips | Allow them as plates only, through the gate, each with a rights record. Filmed footage stays out. | This changes the [v5 media annex](../02_contract/media.md), which leaves custom footage out of the first release. | Use still pictures only in the first release. |
 | Saving cards | On the phone, cards save as ordinary images (PNG). The editable drawing files (SVG) come with the public package. | This changes the [v5 media annex](../02_contract/media.md), which lists both. | Save both on the phone, as the annex says. It adds work and testing. |
+
+Since approval, 28 December 2026: the repository root now has an Apache-2.0 license file.
 
 Full v5 evidence still requires the Android reel and a separately authorized two-link measurement rehearsal with withdrawal. [T01–T18](../02_contract/acceptance.md) remain unrun. Additional proposal checks belong in later review. The revised queue does not start Resolve.

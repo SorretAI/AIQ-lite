@@ -2,9 +2,9 @@
 
 Stage: Init, checked 2026-12-28
 
-Status: proposed player for phone and workstation
+Status: approved at Init on 28 December 2026 as the proposed player for phone and workstation
 
-Nothing was built, run, called or paid for. No item here is approved.
+Nothing was built, run, called or paid for. Init is approved. Each test still needs separate approval.
 
 ## Role
 
@@ -45,4 +45,4 @@ Read in documentation on 2026-12-28.
 
 ## Next action
 
-Wait for the Init decision. P2 needs a package from P1 or a hand-written one, and separate approval.
+P2 needs a package from P1 or a hand-written one, and separate approval.

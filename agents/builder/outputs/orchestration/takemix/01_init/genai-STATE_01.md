@@ -2,9 +2,9 @@
 
 Stage: Init, checked 2026-12-28
 
-Status: proposed, workstation only
+Status: approved at Init on 28 December 2026, workstation only, untested
 
-Nothing was built, run, called or paid for. No item here is approved.
+Nothing was built, run, called or paid for. Init is approved. Each test still needs separate approval.
 
 ## Role
 
@@ -51,4 +51,4 @@ One plate with a full provenance record and a matching route without AI, as in [
 
 ## Next action
 
-Wait for the Init decision. Recheck prices and terms before asking for any spend.
+Recheck prices and terms before asking for any spend.

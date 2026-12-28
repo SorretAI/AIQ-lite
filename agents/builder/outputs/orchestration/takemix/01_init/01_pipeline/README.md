@@ -1,6 +1,6 @@
 # Review queue · MyTake
 
-**Current work · 01-init, one consolidated review of scope v6, then walkthrough r2.** Start at the [stage checkpoint](../STATE_01.md). There is no v6 contract. The v5 contract is a reference, and a new one is written only after Init is approved. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) remains pending. The [review desk](../../CONTEXT.md) owns status.
+**Current work · 02-contract, review of the v6 contract.** Init was approved on 28 December 2026 ([scope](../../02_contract/02_decisions/v6-00-scope.md), [walkthrough](../../02_contract/02_decisions/v6-01-trace.md)). Start at the [scope check](../../02_contract/mytake-scope-check.md). Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) is pending. The [review desk](../../CONTEXT.md) owns status.
 
 ## 00.1 · Public self-service and private operations
 
@@ -12,11 +12,11 @@ Include the design Markdown, editable brief, scene descriptions, reusable assets
 
 ## Seven days of setup help
 
-**00.2 · Recommended, awaiting Luisfe.** See the [recommendation](../mytake-tool-spec-v6.md#recommendations-awaiting-luisfe). After a useful result and a voluntary join, what can $1 buy for seven days if every step remains documented and usable for free? Compare [the offer](../mytake-blueprint-v6.md#how-people-discover-aiq-lite) with [the skip and expiry paths](../mytake-walkthrough-r2.md#b--one-campaign-two-facebook-placements). Bring one concrete support request and show how someone could solve it alone.
+**00.2 · Approved on 28 December 2026.** See the [recommendation](../mytake-tool-spec-v6.md#recommendations). After a useful result and a voluntary join, what can $1 buy for seven days if every step remains documented and usable for free? Compare [the offer](../mytake-blueprint-v6.md#how-people-discover-aiq-lite) with [the skip and expiry paths](../mytake-walkthrough-r2.md#b--one-campaign-two-facebook-placements). Bring one concrete support request and show how someone could solve it alone.
 
-## Proposed order inside Init
+## Items reviewed inside Init
 
-These rows list the items inside the one consolidated review. Only 00.1 is approved. The [recommendations for 00.2 to 00.10, the license and the waitlist wording](../mytake-tool-spec-v6.md#recommendations-awaiting-luisfe) await Luisfe and are not approved. Only linked decisions record approval. Prefix review records with v6 to keep them distinct from the [historical decisions](../../02_contract/02_decisions/CONTEXT.md). Preserve prior decisions by revision.
+These rows list the items of the consolidated review. 00.1 was approved on 23 December 2026. The [recommendations for 00.2 to 00.10, the license and the waitlist wording](../mytake-tool-spec-v6.md#recommendations), the rest of scope v6 and walkthrough r2 were approved on 28 December 2026. Only linked decisions record approval. Prefix review records with v6 to keep them distinct from the [historical decisions](../../02_contract/02_decisions/CONTEXT.md). Preserve prior decisions by revision.
 
 | Review | One decision | Input to inspect |
 |---|---|---|
@@ -35,9 +35,9 @@ These rows list the items inside the one consolidated review. Only 00.1 is appro
 | 01C | Does a disconnected workstation leave the phone usable? | [Trace r2, case C](../mytake-walkthrough-r2.md) |
 | 01D | Can someone make a scene with their own graphics, with and without AI? | [Trace r2, case D](../mytake-walkthrough-r2.md#d--make-the-clock-scene) |
 
-Use one [assignment packet](handoff.md), one writer and one independent reader per item. Record the applicable revision, positive case, refusal and human decision. Review the consolidated scope first and the trace second, as separate decisions. A PR review or merge alone cannot advance a product gate.
+For any later item use one [assignment packet](handoff.md), one writer and one independent reader. Record the applicable revision, positive case, refusal and human decision. A PR review or merge alone cannot advance a product gate.
 
-## Before returning to Card 02
+## Carried into Card 02
 
 - Preserve [02.1–02.5](../../02_contract/02_decisions/CONTEXT.md). Reconcile two editable suggestions, deliberate saves and style offers on the next matching reel with the older editing and [prediction](../../../../../../../.agents/skills/mytake-openreel/predict.md) guidance. The earlier vote threshold cannot delay an explicit choice.
 - Recheck library steps 7–12, both page orders, format delivery, per-destination decisions and the [approved invitation](../walkthrough.md#12--the-invitation). Keep the earlier generic [offer copy](../../02_contract/access-and-offer.md) as historical context.
@@ -71,4 +71,4 @@ The table preserves earlier dependencies. It does not assign the work below.
 
 **Follow-up** — [08 · Play testing](08-play.md) opens planning at first visitors. It has its own review and gives no permission to invite testers or submit to a store.
 
-Use the [work order table](../../02_contract/work-orders.md) for exact candidate paths, scripts, test IDs and results. Each 04c substep is a separate assignment even though they share annexes. A service rehearsal cannot ride on the phone approval.
+For v6 use the [v6 work orders](../../02_contract/mytake-work-orders-v6.md). The [v5 table](../../02_contract/work-orders.md) is reference. It gives the earlier candidate paths, scripts, test IDs and results. Each 04c substep is a separate assignment even though they share annexes. A service rehearsal cannot ride on the phone approval.

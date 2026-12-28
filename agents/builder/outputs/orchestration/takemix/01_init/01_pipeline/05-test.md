@@ -1,6 +1,6 @@
 # 05 · Check the candidate independently
 
-**Owner** Independent verifier, T2. **Inputs** Candidate from 04f and matrix from 03. **Output** Sanitized `05_test/mytake-test-report.md` for [T01–T18](../../02_contract/acceptance.md) tied to the exact revision. Keep raw observations private.
+**Owner** Independent verifier, T2. **Inputs** Candidate from 04f and matrix from 03. **Output** Sanitized `05_test/mytake-test-report.md` for [T01 to T31](../../02_contract/mytake-acceptance-v6.md) tied to the exact revision. Keep raw observations private.
 
 ## Do
 

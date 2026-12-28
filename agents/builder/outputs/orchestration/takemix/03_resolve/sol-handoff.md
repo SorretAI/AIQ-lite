@@ -5,6 +5,8 @@ authority: pending
 ---
 # First assignment for gpt-6.2-sol
 
+**Retired on 28 December 2026.** Luisfe retired this model assignment with [scope v6](../02_contract/02_decisions/v6-00-scope.md). Do not dispatch it. It is kept as v5 history.
+
 **Wait for the human's decision on 00, 01 and 02 and an explicit assignment of 03.** The architect retains orchestration and approval routing. The requested implementation lead is gpt-6.2-sol. Bounded file reading and documentation work can be assigned separately to gpt-6-luna by the architect. Never run concurrent writers. Verify the actual host and model when assigned. Report an unavailable route to the coordinator. Never silently substitute another worker or paid route.
 
 | Field | Single assignment |

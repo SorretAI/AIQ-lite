@@ -2,9 +2,9 @@
 
 Stage: Init, checked 2026-12-28
 
-Status: proposed desktop tools language
+Status: approved at Init on 28 December 2026 as the proposed desktop tools language
 
-Nothing was built, run, called or paid for. No item here is approved.
+Nothing was built, run, called or paid for. Init is approved. Each test still needs separate approval.
 
 ## Role
 
@@ -44,4 +44,4 @@ None is proposed for the desktop tools yet. Goose tries the [P1](mytake-tool-spe
 
 ## Next action
 
-Wait for the Init decision. Then choose one small desktop tool and ask for separate approval.
+Choose one small desktop tool and ask for separate approval.

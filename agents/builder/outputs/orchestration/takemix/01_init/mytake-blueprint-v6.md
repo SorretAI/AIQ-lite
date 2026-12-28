@@ -2,7 +2,8 @@
 type: blueprint
 tool: mytake
 revision: 6
-status: proposed
+status: approved
+approved: 2026-12-28
 ---
 # AIQ-Lite by Luisfe · MyTake
 
@@ -18,7 +19,7 @@ We also want a community around striking 3D graphics. Contributors can add scene
 
 **AIQ-Lite** is the free public workspace. **MyTake** gives people a first useful result and gives us a way to test how people discover and use Lite. **AIQ** is the wider suite under development, still before alpha. A free waitlist lets people express interest and discover the direction of the work. It grants no software access, release date, priority or paid entitlement.
 
-This is a design for review. There is no MyTake download, live waitlist, connected account or checkout in this proposal.
+This design was approved on 28 December 2026. There is no MyTake download, live waitlist, connected account or checkout. The approved text is at commit `2e25a986`.
 
 ## The first minute on Android
 

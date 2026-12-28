@@ -2,9 +2,9 @@
 
 Stage: Init, checked 2026-12-28
 
-Status: proposed studio language
+Status: approved at Init on 28 December 2026 as the proposed studio language
 
-Nothing was built, run, called or paid for. No item here is approved.
+Nothing was built, run, called or paid for. Init is approved. Each test still needs separate approval.
 
 ## Role
 
@@ -47,4 +47,4 @@ Read in documentation on 2026-12-28.
 
 ## Next action
 
-Wait for the Init decision. Then ask for separate approval to run P1.
+Ask for separate approval to run P1.

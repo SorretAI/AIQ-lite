@@ -1,10 +1,12 @@
 # Card 02 · Decision notes
 
-**23 December 2026 UTC.** Scope v5 `298bfcf6` and trace r1 `866d6c20` are approved. Directions 02.1–02.5 are selected. The parent contract remains pending. These notes map behavior and regressions for code review. Tests are proposed and unrun.
+**23 December 2026 UTC.** Scope v5 `298bfcf6` and trace r1 `866d6c20` are approved. Directions 02.1–02.5 are selected. Scope v6 and walkthrough r2 were approved on 28 December 2026. The parent contract, now [revision 6](../mytake-contract-v6.md), remains pending. These notes map behavior and regressions for code review. Tests are proposed and unrun.
 
 ## Init revision 6
 
-- [v6 00.1 · Public self-service and private operations](v6-00-1.md) · Direction approved. Revised scope, paper walkthrough and contract remain pending.
+- [v6 00.1 · Public self-service and private operations](v6-00-1.md) · Direction approved. Scope v6 and walkthrough r2 are approved below. The contract remains pending.
+- [v6 00 · Scope v6](v6-00-scope.md) · Approved on 28 December 2026.
+- [v6 01 · Walkthrough r2](v6-01-trace.md) · Approved on 28 December 2026.
 
 ## 00 Scope decisions
 
@@ -42,4 +44,4 @@
 
 See [work orders](../work-orders.md), [acceptance matrix](../acceptance.md) and [editable review map](../01_review/CONTEXT.md).
 
-For each future approved stage or substage and selected direction, Luna leaves one small Markdown note immediately and links it here for code review. Include ID, exact source and revision, behavior, regression to catch, planned or actual code paths and test IDs. Track pending parent status separately. Revisit notes when inputs change and retain prior revisions. Do not create notes or gates for undecided items.
+For each future approved stage or substage and selected direction, the assigned writer leaves one small Markdown note immediately and links it here for code review. Include ID, exact source and revision, behavior, regression to catch, planned or actual code paths and test IDs. Track pending parent status separately. Revisit notes when inputs change and retain prior revisions. Do not create notes or gates for undecided items.
