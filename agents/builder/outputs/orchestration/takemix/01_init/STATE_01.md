@@ -24,14 +24,15 @@ It records no approval and replaces none of the documents it links.
 ## Technical checkpoints
 
 - [Lobster studio](lobster-STATE_01.md)
-- [Goose, on the bench](goose-STATE_01.md)
+- [Goose desktop tools](goose-STATE_01.md)
+- [Blender 3D studio](blender-STATE_01.md)
 - [C player](c-STATE_01.md)
 - [Rust gate](rust-STATE_01.md)
 - [AI generation aid](genai-STATE_01.md)
 
 ## Not verified
 
-[Proofs P1 to P5](mytake-tool-spec-v6.md#proofs-before-the-renderer-is-accepted) have not been run.
+[Proofs P1 to P6](mytake-tool-spec-v6.md#proofs-before-the-renderer-is-accepted) have not been run.
 
 ## Open questions
 

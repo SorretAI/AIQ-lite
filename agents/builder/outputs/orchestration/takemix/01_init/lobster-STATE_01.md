@@ -8,7 +8,7 @@ Nothing was built, run, called or paid for. No item here is approved.
 
 ## Role
 
-Lobster is the studio on the workstation. It owns geometry, time, easing, interpolation and procedural art. It writes the [scene package](mytake-tool-spec-v6.md#scene-package).
+Lobster is the studio on the workstation for hand-edited motion, text and effects. It owns geometry, time, easing, interpolation and procedural art. It writes the [scene package](mytake-tool-spec-v6.md#scene-package).
 
 ## Must not
 
@@ -24,11 +24,14 @@ Read in documentation on 2026-12-28.
 - It [runs with a JIT](https://aardappel.github.io/lobster/command_line_usage.html) (compiles while running) or writes C++ output.
 - Its [engine](https://aardappel.github.io/lobster/engine.html) has OpenGL, SDL, FreeType, 2D primitives, text and GLSL shaders.
 - The [web route (C++ output and Emscripten) and Android](https://aardappel.github.io/lobster/implementation.html) are listed as least mature. We need no web route, because the package is data.
+- For 3D, the [engine](https://aardappel.github.io/lobster/engine.html) documents a camera, lights and GLSL shaders (small programs that run on the graphics processor).
+- [Voxile](https://news.ycombinator.com/item?id=47239042), a ray-traced game built from small cubes by the same author, was made with it.
 - The author calls it ["pleasant to use first, fast second"](https://news.ycombinator.com/item?id=50224100).
 
 ## Not verified
 
 - Headless rendering, meaning drawing with no window.
+- 3D model loading, realistic materials and shadows. All unknown. [Blender](blender-STATE_01.md) covers 3D.
 - Frame export.
 - Live reload.
 - The date of the last commit.

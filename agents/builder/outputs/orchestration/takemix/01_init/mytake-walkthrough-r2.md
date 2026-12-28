@@ -83,18 +83,22 @@ Choose the public sample and preview the selected text and artwork before transf
 
 ## D · Make the clock scene
 
-A fictional neighbor, working on their own workstation, wants the library clock to move behind their question. Lobster is installed. Nothing here has been built or run. The scene source file and its command: name chosen in Contract, not yet written.
+A fictional neighbor, working on their own workstation, wants the library clock to move behind their question. Lobster and Blender are installed. Nothing here has been built or run. Writing the scene source file and running its command are future steps, on paper only. Contract will choose their names.
 
 **Studio.** Describe a 12-second scene. The clock hand moves in the first three seconds, then the question appears and holds. Lobster writes the scene package. It includes a text slot for the question, a media slot for a background plate and a reduced-motion variant.
 
 **One AI plate.** Ask a model for a soft paper texture with no words, people or logos. Record the [provenance fields](mytake-tool-spec-v6.md#ai-generation-aid) and label it "AI-generated". A paid run needs [approval first](mytake-tool-spec-v6.md#ai-generation-aid). The plate goes through the gate into the media slot. The player draws the clock and the words over it.
 
+**One 3D plate.** As a choice for the same slot, edit the camera and colors in the 3D scene file. Blender renders a short clock clip from our own model. Keep its [credits record](mytake-tool-spec-v6.md#3d-plates). The clip goes through the gate, and the player draws the words over it.
+
 **Check.** The gate accepts the package. The preview shows the question with its accents, the clock in order and the same scene with reduced motion. A person reviews the plate and its record before export.
 
-**On the phone.** Open the published package. Edit the words, preview and export.
+**On the phone.** The neighbor moves the package and its plates from the workstation to the phone by manual file transfer. They open them in the app, edit the words, preview and export.
 
-**Without AI.** Decline the model. Lobster draws a procedural paper pattern for the same slot. Words, timing and outputs stay the same.
+**Without AI or 3D.** Decline the model and skip Blender. Lobster draws a procedural paper pattern for the same slot. Words, timing and outputs stay the same.
 
 **Refusal.** The neighbor finds a clock texture online, or gets a plate from a tool whose terms do not clearly allow reuse. Hold the affected outputs, name the asset and use the procedural pattern. Do not export or publish any output that uses it.
 
-**Refusal, broken package.** A package arrives corrupt. The gate rejects it and names the file and the reason. It keeps the draft and offers the last good package.
+**Refusal, 3D model.** A downloaded clock model has unclear terms. Hold the 3D plate, name the model and use our own model instead.
+
+**Refusal, broken package.** A package arrives corrupt. The gate rejects it and names the file and the reason. It keeps the draft and offers the last good package, if there is one.
