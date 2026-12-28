@@ -5,6 +5,8 @@ decision: pending
 ---
 # 02 · Write and review
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](../mytake-contract.md). Do not build from it.
+
 **Review notes for steps 4–6.** Return to the [review map](CONTEXT.md). The new bare-link direction is recorded separately from the approved [steps 4–6](../../01_init/walkthrough.md). Compare both with v5 [editing](../takemix-contract.md#editing). These notes do not bind the contract.
 
 | Step | Inherited direction |

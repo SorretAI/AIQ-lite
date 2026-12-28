@@ -10,7 +10,7 @@ decision: revise
 
 **For human review.** Read the [scope check](mytake-scope-check.md) first. This contract states proposed behavior. Nothing has been built or run.
 
-**Annexes, binding together with this file.** [Scene package](mytake-scene-package-v6.md), [campaign and offer](mytake-campaign-and-offer-v6.md), [verification matrix](mytake-acceptance-v6.md) and [work orders](mytake-work-orders-v6.md). Inputs are the approved [blueprint](../01_init/mytake-blueprint-v6.md), [specification](../01_init/mytake-tool-spec-v6.md) and [walkthrough](../01_init/mytake-walkthrough-r2.md).
+**Annexes, binding together with this file.** [Scene package](mytake-scene-package-v6.md), campaign and offer (kept privately), [verification matrix](mytake-acceptance-v6.md) and [work orders](mytake-work-orders-v6.md). Inputs are the approved [blueprint](../01_init/mytake-blueprint-v6.md), [specification](../01_init/mytake-tool-spec-v6.md) and [walkthrough](../01_init/mytake-walkthrough-r2.md).
 
 ## What carries over from v5
 
@@ -28,7 +28,7 @@ When v5 and v6 differ, v6 wins. Otherwise the [v5 contract](takemix-contract.md)
 | [Browser checks](../../../_shared/05_test/browser-checks.md) | Unchanged and binding |
 | [Runtime](takemix-contract.md#1-runtime-and-toolchain), [responsibility](takemix-contract.md#2-single-responsibility-and-transformation), [edge cases](takemix-contract.md#5-edge-cases-and-constraints) | Changed: sections 1, 2 and 5 below |
 | [Media](media.md): SVG export, clips, sound, renderer | Changed: [scene package](mytake-scene-package-v6.md) and section 3. Its other rules, such as margins, contrast and storyboard beats, still apply |
-| [Offer copy](access-and-offer.md) | Changed: [campaign and offer](mytake-campaign-and-offer-v6.md) |
+| [Offer copy](access-and-offer.md) | Changed: campaign and offer (kept privately) |
 | [Work orders](work-orders.md) | Changed: [v6 work orders](mytake-work-orders-v6.md) |
 | [Acceptance](acceptance.md) | Changed: [v6 matrix](mytake-acceptance-v6.md) |
 | [Reference implementation](takemix-contract.md#6-reference-implementation), [verification](takemix-contract.md#7-verification-and-definition-of-done) | Replaced: sections 6 and 7 below |

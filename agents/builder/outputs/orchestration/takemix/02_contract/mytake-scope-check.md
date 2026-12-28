@@ -45,7 +45,7 @@ These choices are new. You have not approved them.
 | N9 | If the file checker fails its test, you cannot add your own photos or open new packages. If a stranger cannot rebuild the campaign, we don't claim that they can | The approved text did not say. See the [proofs](mytake-scene-package-v6.md#proofs) |
 | N10 | Goose has no required job, except as the backup if Lobster fails test P1. One optional review window comes last and nothing waits for it | The architect's honest view: if five tools feel like too many, drop this one first |
 | N11 | The first release ships without counted links. Basic local history ships in the first release and only counted links wait. Private link counts and the two-link rehearsal (T10, T11b, T12 and T13) come after it. Specification v6 still asks for that rehearsal as full evidence later | They need hosting. The part of T11 that needs no hosting, T11a, is still tested in the first release |
-| N12 | The [campaign brief form](mytake-contract-v6.md#3-input-and-output-contract) and the [short $1 offer text](mytake-campaign-and-offer-v6.md#offer-text) are new | The approved text did not contain them |
+| N12 | The [campaign brief form](mytake-contract-v6.md#3-input-and-output-contract) and the short $1 offer text (kept privately) are new | The approved text did not contain them |
 | N13 | A package's fingerprint is shown beside it and not stored inside, although the specification listed it as part of the package | A file cannot hold its own fingerprint |
 
 ## Still open, and what each one blocks

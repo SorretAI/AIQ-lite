@@ -5,6 +5,8 @@ decision: pending
 ---
 # Work orders · v6
 
+**History.** Revision 6, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 [Contract](mytake-contract-v6.md) · [Matrix](mytake-acceptance-v6.md) · [v5 work orders](work-orders.md)
 
 These are future orders. Nothing is assigned now. `C` is `04_execute/mytake/` in the [dossier](../CONTEXT.md). All paths and names are proposed.

@@ -4,6 +4,8 @@ revision: 5
 ---
 # Acceptance matrix
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 [Contract](takemix-contract.md) · [Assignments](work-orders.md) · [Test stage](../05_test/CONTEXT.md)
 
 All cases are **unrun**. Use the [library fixture](../01_init/walkthrough.md), temporary storage and fake transports unless a row specifies a separately approved device or test host. Record revision, versions, inputs, procedure, expected and observed result, evidence and reviewer. A blocked case stays visible.

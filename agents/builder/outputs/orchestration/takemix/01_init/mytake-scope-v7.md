@@ -7,9 +7,9 @@ approved: 2026-12-28
 ---
 # MyTake · Scope v7
 
-**Changed 28 December 2026.** After approving this scope, Luisfe asked for the full version first, for Luisfe's own use. The free app is cut from it after debugging. See [Build order](#build-order) and the [decision note](../02_contract/02_decisions/v7-01-build-order.md).
+**Changed 28 December 2026.** After approving this scope, Luisfe asked for the full version first, for Luisfe's own use. Later that day Luisfe moved MyTake back into AIQ-Lite, where it is built in public. See [Build order](#build-order), the [decision record](../02_contract/02_decisions/decision-log.md) and the [status page](../STATUS.md).
 
-Approved on 28 December 2026. Earlier that day you chose "Revise or hold" on the v6 contract, and this short scope says what changes. The older specification, walkthrough and contract are replaced by it and kept for history. Nothing has been built. See the [decision note](../02_contract/02_decisions/v7-00-scope.md).
+Approved on 28 December 2026. Earlier that day you chose "Revise or hold" on the v6 contract, and this short scope says what changes. The older specification, walkthrough and contract are replaced by it and kept for history. Nothing had been built then. See the [decision note](../02_contract/02_decisions/v7-00-scope.md).
 
 ## The product in a few sentences
 
@@ -21,7 +21,7 @@ You see the original page and its original thumbnail (small preview picture), th
 |---|---|
 | Share formats | Message, image post, carousel and reel. All four lead to the hosted page (a web page we keep online) |
 | Platforms | X, Instagram, Facebook, YouTube, TikTok, LinkedIn and Threads first, each with its own size and voice. You pick which ones you use. Others later |
-| Phones first | The first sale is the $1 week. It works on the phone alone, with no server or second device |
+| Phones first | The $1 week works on the phone alone, with no server or second device |
 | Device sync | None. A second device is optional and only for people who want to run Postiz, a separate scheduler, themselves |
 | Free use | You add your own take, change the picture and use a starter set of looks and moving images. The original source stays |
 | Editing and own pages | Editing the source, and making and steering your own pages, needs the $1 seven-day pass, a later paid level or a short trial |
@@ -96,9 +96,9 @@ Nobody needs this to buy or use the $1 week.
 There are three paid levels: Pass, Member and Builder. Coaching is separate and optional. Amounts and sales steps are kept outside this public repository until launch.
 
 - The price, length and renewal are clear before payment. The $1 pass ends by itself. Longer plans can renew until canceled.
-- Each offer needs its own yes. A "no" is always visible. An accepted offer is charged at once, and a later "no" never cancels it.
+- Each offer needs its own yes. A "no" is always visible.
 - No screen shows more than two paid options.
-- Help with setup (onboarding) is sold through Whop or Upwork, a site for hiring freelancers. People who come to us on Upwork keep paying there.
+- Help with setup (onboarding) is paid. Where it is offered, and the rules for that, are kept outside this repository.
 - Canceling is online and easy. Nothing already published is lost.
 - US law requires clear terms, consent and a [simple way to stop recurring charges](https://uscode.house.gov/us/usc/119-162not155/t15/chapter110.html).
 - Whop documents [saved payment methods and later charges](https://docs.whop.com/developer/guides/save-payment-methods). Its ready-made follow-up offer with a "no" path is unconfirmed.
@@ -107,11 +107,12 @@ There are three paid levels: Pass, Member and Builder. Coaching is separate and 
 
 | Part | Where the code lives | What it does |
 |---|---|---|
-| Free app, starter looks and guides | Public repository, after export from the full version | Drafts, take, pictures, four formats and sharing |
-| Hosted service | Separate private code | Pages, the pass check and the Whop connection |
-| Page editor, Postiz connection, full looks, offers and owner tools | Separate private code | The paid parts and your full version |
+| App, starter looks and guides | This public repository, milestone 1 | Drafts, take, pictures, four formats and sharing |
+| Level checks and screens for paid levels built in milestone 1 | This public repository | The page editor, rendered looks and platform voices |
+| Hosted service and Postiz connection | Decided before milestone 2 | Pages online and drafts sent to Postiz |
+| Customer set-up, the pass check, payment and offers | Decided before milestone 2. Their step sheets are private for now | The paid parts |
 
-The server decides who may edit, because anyone can change code that runs on their own phone. Luisfe chose to move the public code from the Apache-2.0 license to AGPL-3.0, with a paid commercial option. AGPL-3.0 requires people who change the code and offer it to others to share their changes. The license files change in a separate pull request. The paid parts stay out of the public repository. Builder members get access to the private code under terms still to be written. Selling add-ons needs its own later design, covering review of strangers' code, payouts and licenses. Drafts stay on the phone. Only what you approve is published. A free page is removed with a private key kept on that phone. Losing the phone loses that key, and then removal is by request.
+The server decides who may edit, because anyone can change code that runs on their own phone. Luisfe chose to move the public code from the Apache-2.0 license to AGPL-3.0, with a paid commercial option. AGPL-3.0 requires people who change the code and offer it to others to share their changes. This approval expected the paid parts to stay in private code. The [move into AIQ-Lite](../02_contract/02_decisions/decision-log.md#open) builds milestone 1 in public and leaves the rest to be decided, including what private code access the Builder level would give. Selling add-ons needs its own later design, covering review of strangers' code, payouts and licenses. Drafts stay on the phone. Only what you approve is published. A free page is removed with a private key kept on that phone. Losing the phone loses that key, and then removal is by request.
 
 ## Rules for a page
 
@@ -143,14 +144,15 @@ For hosting, Cloudflare is proposed. Vercel's free Hobby plan is for personal or
 
 ## Build order
 
-Changed 28 December 2026. This replaces the earlier stage table.
+Changed twice on 28 December 2026. This replaces the earlier stage table. The steps are in the [plan](../03_resolve/mytake-plan.md#order-and-dependencies).
 
-1. **Full version first.** It is built and tested in separate private code, in small stages. Luisfe is the only alpha user.
-2. **Ready for a customer.** It is prepared so it can be set up for a customer who picks help with setup.
-3. **Payments.** They are tested in a sandbox, then go live.
-4. **Free app.** After the bugs are fixed, the free app is exported to this public repository. Then others are invited.
+1. **Milestone 1.** The app on your phone, built in this public repository in small steps. Luisfe is the only alpha user.
+2. **Milestone 2.** Online for Luisfe, with Postiz drafts. Whether this code may be public is decided first.
+3. **Milestone 3.** Ready for a customer who picks help with setup, payments tried with no real money and then live, and more people invited after debugging.
 
-How the server recognizes you as owner will be set in the specification.
+The earlier order built the full version in separate private code and exported a free app afterwards. The app is now built in public, so there is no export step.
+
+How the server recognizes you as owner is set in the [contract](../02_contract/mytake-contract.md).
 
 **After the first release:** the C player, Rust gate, Goose, the add-on market, MoA (a helper for post results) and MAB (automatic comparison of versions). The v6 design for the drawing tools is kept.
 
@@ -192,4 +194,4 @@ Luisfe chose "Yes to all", which covered every row. A row about the order of two
 | The waitlist is dropped | Yes |
 | The $1 pass ends by itself, while longer plans renew until canceled | Yes |
 
-This approval let us write the [stage 1 contract](../02_contract/mytake-stage-1-contract.md) and its OpenCode prompt, which are now replaced. It does not authorize building, hosting, spending or a live Whop connection.
+This approval let us write the [stage 1 contract](../02_contract/mytake-stage-1-contract.md) and its OpenCode prompt, which are now replaced by the [build contract](../02_contract/mytake-contract.md). It does not authorize building, hosting, spending or a live Whop connection.

@@ -4,8 +4,9 @@
 
 ## Revision 7
 
+- [Decision record](decision-log.md) · Every choice made so far, with its status and where it is applied. Start here.
 - [v7 00 · Scope v7](v7-00-scope.md) · Approved on 28 December 2026. The [stage 1 contract](../mytake-stage-1-contract.md) is replaced.
-- [v7 01 · Build order](v7-01-build-order.md) · Chosen on 28 December 2026. Full version first, free app after.
+- [v7 01 · Build order](v7-01-build-order.md) · Chosen on 28 December 2026, replaced the same day by the move into AIQ-Lite.
 
 ## Init revision 6, replaced by scope v7
 

@@ -7,7 +7,7 @@ decision: replaced
 ---
 # MyTake · Stage 1: the free share app
 
-**Replaced on 28 December 2026 by the private full build contract. Do not run.** The text is kept for the later free app.
+**Replaced on 28 December 2026 by the [build contract](mytake-contract.md). Do not run.** The text is kept as history.
 
 **For human review.** This follows [scope v7](../01_init/mytake-scope-v7.md). Nothing is built. It also serves as the Resolve plan for stage 1.
 

@@ -5,6 +5,8 @@ decision: pending
 ---
 # 03 · Visuals and page
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](../mytake-contract.md). Do not build from it.
+
 **Review notes for steps 7–9.** Return to the [review map](CONTEXT.md). Compare the approved [walkthrough](../../01_init/walkthrough.md) with v5 and its [media](../media.md) and [page](../page-and-placement.md) annexes. These notes do not bind the contract.
 
 | Step | Inherited direction |

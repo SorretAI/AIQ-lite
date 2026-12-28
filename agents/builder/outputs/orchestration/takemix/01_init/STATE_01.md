@@ -1,5 +1,7 @@
 # MyTake Init | STATE_01
 
+**History only. Current status is on the [status page](../STATUS.md).**
+
 Stage: Init, checked 2026-12-28
 
 Status: done for [scope v7](mytake-scope-v7.md), approved on 28 December 2026. The v6 documents are replaced by it and kept for history

@@ -5,6 +5,8 @@ decision: pending
 ---
 # 04 · Destinations and history
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](../mytake-contract.md). Do not build from it.
+
 **Review notes for steps 10–11.** Return to the [review map](CONTEXT.md). Compare the approved [walkthrough](../../01_init/walkthrough.md) with v5 and the [placement annex](../page-and-placement.md). These notes do not bind the contract.
 
 | Step | Inherited direction |

@@ -5,6 +5,8 @@ decision: pending
 ---
 # Scene package, player and proofs
 
+**History, for later.** The revision 6 scene package is not in the current build; the [build contract](mytake-contract.md) wins.
+
 [Contract](mytake-contract-v6.md) · [Work orders](mytake-work-orders-v6.md) · [Matrix](mytake-acceptance-v6.md)
 
 Everything here is proposed and untested.

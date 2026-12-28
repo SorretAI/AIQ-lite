@@ -5,6 +5,8 @@ decision: pending
 ---
 # Acceptance matrix · v6
 
+**History.** Revision 6, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 [Contract](mytake-contract-v6.md) · [Work orders](mytake-work-orders-v6.md) · [v5 matrix](acceptance.md)
 
 All cases are **unrun**. Use fictional fixtures, temporary storage and fake services unless a row says otherwise. Record revision, versions, inputs, procedure, expected and observed result, evidence and reviewer. A blocked case stays visible.
@@ -33,7 +35,7 @@ In the Needs column, "approval" means a separate human approval. "Human" means a
 | T13 | v5: unknown is not zero | v5 | none |
 | T14 | v5: own-AI text exchange | v5 | human |
 | T15 | v5: bilingual help and recovery | v5 | phone, install, human |
-| T16 | Rehearse every offer branch in EN and ES with a fake clock, orders and receipts | The narrowed offer of one problem by message plus one recheck, shown on the review screen before payment. The [data boundaries](mytake-campaign-and-offer-v6.md#data-boundaries) hold. No extras appear and the total stays $1. Decline starts nothing. Failed or uncertain payment activates nothing. No renewal. All formats survive expiry. Group-size cases are held | human |
+| T16 | Rehearse every offer branch in EN and ES with a fake clock, orders and receipts | The narrowed offer of one problem by message plus one recheck, shown on the review screen before payment. The data boundaries (kept privately) hold. No extras appear and the total stays $1. Decline starts nothing. Failed or uncertain payment activates nothing. No renewal. All formats survive expiry. Group-size cases are held | human |
 | T17 | v5: accessibility checks | v5 | phone, human |
 | T18 | From a clean public export, follow setup and a sample pull request. Inspect contents, licenses, credits, cache policy and requests | No private paths, data, secrets or operator tools. Each folder carries its stated license, third-party items keep their terms and every asset has a credit entry. The SVG card files exist, contain no script or remote reference and match the credits. Untested claims are named | network, human |
 

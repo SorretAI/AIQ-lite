@@ -1,0 +1,24 @@
+{
+  "name": "mytake",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "WRANGLER_SEND_METRICS=false CLOUDFLARE_CF_FETCH_ENABLED=false WRANGLER_HIDE_BANNER=true wrangler dev --port 8787 --ip 127.0.0.1",
+    "test": "WRANGLER_SEND_METRICS=false CLOUDFLARE_CF_FETCH_ENABLED=false vitest run && node --test scripts/*.test.mjs",
+    "check": "WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true wrangler types && tsc --noEmit",
+    "migrate": "CI=1 WRANGLER_SEND_METRICS=false WRANGLER_HIDE_BANNER=true wrangler d1 migrations apply DB --local",
+    "fixtures": "node scripts/fixtures-server.mjs",
+    "owner-key": "node scripts/owner-key.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "version": "0.1.0"
+}

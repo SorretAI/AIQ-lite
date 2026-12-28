@@ -6,6 +6,8 @@ decision: pending
 ---
 # Card 02 · Editable review stages
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](../mytake-contract.md). Do not build from it.
+
 **23 December 2026 UTC · Review notes only.** Based on contract v5, approved scope `298bfcf6` and approved trace revision 1 `866d6c20`. Card 02 remains pending. Sequential sheet numbers help locate earlier decisions. They are not extra gates, screens or sources of authority.
 
 | Sheet | Walkthrough steps | Tests |

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyTake</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="strings.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 data-string="title">MyTake</h1>
+    <p id="status" role="status"></p>
+    <form id="sign-in-form" hidden>
+      <label for="key" data-string="keyLabel">Sign-in key</label>
+      <input id="key" name="key" type="password" autocomplete="current-password" required>
+      <button type="submit" data-string="signIn">Sign in</button>
+    </form>
+    <button id="sign-out" type="button" hidden data-string="signOut">Sign out</button>
+  </main>
+</body>
+</html>

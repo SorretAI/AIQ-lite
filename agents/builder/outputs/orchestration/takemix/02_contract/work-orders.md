@@ -4,6 +4,8 @@ revision: 5
 ---
 # What gets built, in what order
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 [Review queue](../01_init/01_pipeline/README.md) · [Contract](takemix-contract.md) · [Test IDs](acceptance.md)
 
 These are future work orders. `D` is [the MyTake dossier](../CONTEXT.md). `C` is `D/04_execute/mytake/`. Paths below are relative to `C` unless prefixed with `D/`. Every script name in the first table is proposed. Resolve may propose smaller file groupings while keeping review boundaries. No script is delivered with this contract.

@@ -4,6 +4,8 @@ revision: 5
 ---
 # Generate a page and learn where a link traveled
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 [Parent contract](takemix-contract.md) · [Worked example](../01_init/walkthrough.md)
 
 ## 04c3 · Page generator

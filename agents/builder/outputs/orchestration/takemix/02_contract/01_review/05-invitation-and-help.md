@@ -5,6 +5,8 @@ decision: pending
 ---
 # 05 · Invitation and help
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](../mytake-contract.md). Do not build from it.
+
 **Review notes for step 12.** Return to the [review map](CONTEXT.md). Use the approved bilingual invitation as the copy source. Compare it with v5 and the [offer annex](../access-and-offer.md). The v5 annex has earlier generic copy that needs reconciliation. These notes do not bind the contract.
 
 | Step | Inherited direction |

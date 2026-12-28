@@ -1,0 +1,21 @@
+# MyTake · Bugs
+
+Luisfe writes a row on `master`. IDs are B001, B002 and so on. Status is `open`, `fixed` (the fix is in a branch; `fixed, awaiting merge` until Luisfe merges it) or `closed` (Luisfe merged it and checked it). Bugs found by a reviewer are written here too.
+
+| id | step | what I did | what happened | expected | status |
+|---|---|---|---|---|---|
+| B001 | 00 | Review of step 00: sent the path `//[` to the fixtures server | `new URL` throws and the server crashes | 404 and the server keeps running | fixed, awaiting merge (step 01, test S01-T17) |
+| B002 | 01 | Review of step 01: sent 30 wrong keys in parallel | All answered 401, none 429. The count is read and written in separate statements (`src/auth.ts` lines 44 and 58, `src/limits.ts` lines 16 to 21) | Five 401, then 429. Count in one SQL statement before comparing | open: step 02 fixes it first |
+| B003 | 01 | Review of step 01: measured the sign-in controls | 21 px high with 13 px text (`public/style.css`) | At least 44 px high with 16 px text | open: step 02 fixes it first |
+
+## To verify
+
+The limits tell callers apart by the `CF-Connecting-IP` header. Whether it can be trusted online is unverified until [step 10](../04_execute/steps/10-online.md) checks it.
+
+## Fix loop
+
+1. One bug at a time. Paste the bug prompt from the [OpenCode prompt file](../03_resolve/opencode-prompt.md#bug-prompt).
+2. The branch is `opencode/mytake-fix-<id>`, made from `origin/master`.
+3. Write a failing test first and show that it fails. Then fix the code. Then show that all tests pass.
+4. Never change an old test to hide the bug. If the old test is wrong, say so and stop.
+5. Set the row to `fixed`, commit, push the branch and stop. Claude opens the pull request. Luisfe checks it and merges.

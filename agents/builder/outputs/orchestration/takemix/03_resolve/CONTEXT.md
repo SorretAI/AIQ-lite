@@ -4,10 +4,10 @@ stage: 03_resolve
 ---
 # Resolve before writing code
 
-**Inputs.** None now. Nothing to run in this repository now. The full version is built first in private code ([build order](../02_contract/02_decisions/v7-01-build-order.md)). The next public step is the free app export. The [Sol handoff](sol-handoff.md) is retired v5 material. Follow the [global stage](../../../../03_resolve/CONTEXT.md).
+**Inputs.** The [build contract](../02_contract/mytake-contract.md) and its tests. Follow the [global stage](../../../../03_resolve/CONTEXT.md).
 
-**Process.** Wait for a contract for the free app export.
+**Process.** Check dependencies and rights, one file owner per change, tests and rollback. Escalate any contract change.
 
-**Outputs.** The [stage 1 OpenCode prompt](mytake-stage-1-opencode-prompt.md) is replaced. Do not run it.
+**Outputs.** The [plan](mytake-plan.md), [step sheets](../04_execute/steps/CONTEXT.md) (kept in stage 04) and [OpenCode prompt](opencode-prompt.md). The [stage 1 prompt](mytake-stage-1-opencode-prompt.md) is replaced, and the [Sol handoff](sol-handoff.md) is retired v5 material.
 
-**Human check.** None pending here. [Return to the dossier](../CONTEXT.md).
+**Human check.** Luisfe's written `approve`, recorded on the [status page](../STATUS.md). [Return to the dossier](../CONTEXT.md).

@@ -3,7 +3,7 @@ decision: replaced
 ---
 # MyTake stage 1 · OpenCode prompt
 
-**Replaced on 28 December 2026 by the private full build contract. Do not run.** The text is kept for the later free app.
+**Replaced on 28 December 2026 by the [build contract](../02_contract/mytake-contract.md). Do not run.** The text is kept as history.
 
 ## For Luisfe
 

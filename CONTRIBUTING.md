@@ -1,6 +1,6 @@
 # Contributing to AIQ-Lite
 
-Thanks for helping. AIQ-Lite is in the design stage: the repository is almost entirely Markdown, and there is no app to install yet. Clear reading and small corrections are the most useful contributions right now.
+Thanks for helping. AIQ-Lite is early: most of the repository is Markdown, the [MyTake app](agents/builder/outputs/orchestration/takemix/STATUS.md) is in its first build steps, and there is no release to install yet. Clear reading and small corrections are the most useful contributions right now.
 
 ## Good first contributions
 

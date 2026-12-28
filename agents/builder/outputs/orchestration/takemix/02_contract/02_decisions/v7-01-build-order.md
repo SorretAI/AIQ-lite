@@ -1,5 +1,7 @@
 # v7 01 · Build order
 
+**Replaced on 28 December 2026.** MyTake moved back into AIQ-Lite the same day and is built here in public. Full version first still applies. Separate private code and the later free app export do not. See rows 32, 34 and 72 of the [decision record](decision-log.md). The text below is history.
+
 **Chosen · 28 December 2026.** Luisfe chose "Change something" on the stage 1 contract and asked for one literal, multi-stage contract that builds the full version for Luisfe's own use first. See the new [build order](../../01_init/mytake-scope-v7.md#build-order).
 
 **Behavior.** The full version is built and tested in separate private code, with Luisfe as the only alpha user. It is prepared so it can be set up for a customer. Payments are tested in a sandbox, then go live. The free app is exported to this public repository after debugging, and then others are invited.

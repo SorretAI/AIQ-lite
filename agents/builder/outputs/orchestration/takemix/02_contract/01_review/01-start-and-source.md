@@ -5,6 +5,8 @@ decision: pending
 ---
 # 01 · Start and source
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](../mytake-contract.md). Do not build from it.
+
 **Review notes for steps 1–3.** Return to the [review map](CONTEXT.md). Compare the approved [walkthrough](../../01_init/walkthrough.md) with the [v5 contract](../takemix-contract.md), especially capture and save behavior. These notes do not bind the contract.
 
 | Step | Inherited direction |

@@ -6,6 +6,8 @@ decision: pending
 ---
 # AIQ-Lite · MyTake build contract · Revision 5
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 **For human review.** The [review desk](../CONTEXT.md) owns status. Approve scope, the paper trace and this contract in order. Only a separate assignment starts [Sol's Resolve stage](../03_resolve/sol-handoff.md). This document defines observable behavior. No implementation or live result is claimed.
 
 **Binding annexes** — [First visit and offer](access-and-offer.md), [media](media.md), [page and placement](page-and-placement.md), [work orders](work-orders.md), [acceptance](acceptance.md) and [browser checks](../../../_shared/05_test/browser-checks.md). A change to any included requirement reopens that decision and its dependent tests.

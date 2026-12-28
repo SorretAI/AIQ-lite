@@ -4,6 +4,8 @@ revision: 5
 ---
 # From approved words to a card or reel
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 [Parent contract](takemix-contract.md) · [Example script](../01_init/walkthrough.md) · [Assignments](work-orders.md)
 
 **Simple release.** Use the same approved words for each selected template. Offer a style, an original illustration or a user-supplied image, preview and export. Render the three scenes automatically from that template. Keep timeline editing, per-scene controls, custom layouts and manual clip trimming for later. The storyboard is a review artifact.

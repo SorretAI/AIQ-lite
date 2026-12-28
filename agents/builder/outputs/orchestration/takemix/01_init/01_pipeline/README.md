@@ -1,6 +1,6 @@
 # Review queue · MyTake
 
-**Current work · 02-contract.** Nothing to run in this repository now. The full version is built first in private code ([build order](../../02_contract/02_decisions/v7-01-build-order.md)). The next public step is the free app export. The [stage 1 contract](../../02_contract/mytake-stage-1-contract.md) is replaced. The sections below are the earlier record. The v6 approvals ([scope v6](../../02_contract/02_decisions/v6-00-scope.md), [walkthrough r2](../../02_contract/02_decisions/v6-01-trace.md)) are replaced by scope v7 and kept for history. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) describes v5. The [review desk](../../CONTEXT.md) owns status.
+**These review cards are history.** Current status, next action and whose turn it is are on the [status page](../../STATUS.md).
 
 ## 00.1 · Public self-service and private operations
 

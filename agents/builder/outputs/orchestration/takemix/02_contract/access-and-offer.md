@@ -5,6 +5,8 @@ decision: pending
 ---
 # First visit, early waitlist and paid help
 
+**History.** Revision 5, replaced by scope v7 and the [build contract](mytake-contract.md). Do not build from it.
+
 [Contract](takemix-contract.md) · [Installation card](../01_init/01_pipeline/04e-install.md) · [T15–T16](acceptance.md)
 
 **Review boundary.** Use fictional people and orders for 04e. This annex specifies what the visitor sees and what the public release must protect. The paid service needs its own terms and launch decision.
