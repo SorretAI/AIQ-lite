@@ -1,8 +1,49 @@
 # Review queue · MyTake
 
-Resume at [02 · Contract](../../02_contract/CONTEXT.md). [00 · Scope](00-scope.md) v5 was approved at `298bfcf6`. [01 · Trace](01-trace.md) revision 1 was approved at `866d6c20`. The [current dossier](../../CONTEXT.md) owns status. Card 02 remains pending review.
+**Current work · 01_init, revision 6 proposed.** Start with 00.1. Keep the [v5 scope](00-scope.md) and [trace r1](01-trace.md) as approved history. [Card 02](02-contract.md) remains pending. The [review desk](../../CONTEXT.md) owns status.
 
-For every row, give the writer the prior decision and one [assignment packet](handoff.md). Review the returned artifact and one counterexample. Record a dated approve, revise or hold against the exact revision. Specify the next assignment separately.
+## 00.1 · Public self-service and private operations
+
+**Direction from Luisfe.** Give away as much as people can use independently. Make the full AIQ suite's pre-alpha status clear. Keep the waitlist voluntary.
+
+**Recommendation for review.** Include an adaptable campaign example, design Markdown, templates and reproducible instructions in Lite. Keep each operator's live accounts, private records and funded operations under their control. Visitors get free troubleshooting from the start and can join the free waitlist after a useful result. The proposed paid offer covers human assistance.
+
+**Alternative.** Start with the five phone formats and a read-only campaign demonstration. That reduces initial packaging work but makes it harder for a capable user to reproduce the campaign. Keep any unavailable piece clearly labeled.
+
+**Review one boundary.** Can someone use the [public materials](../mytake-blueprint-v6.md) without joining, while a campaign operator keeps control of private data and costs? Follow the [workstation example](../mytake-walkthrough-r2.md) and decline every connection. Return the first missing public input or private dependency. Luisfe decides on this boundary before 00.2.
+
+## Proposed order inside Init
+
+These rows are discussion prompts within Builder's first stage. They carry no approval. Prefix review records with v6 to keep them distinct from the [historical decisions](../../02_contract/02_decisions/CONTEXT.md). Preserve prior decisions by revision.
+
+| Review | One decision | Input to inspect |
+|---|---|---|
+| 00.1 | Where does public self-service end? | [Product boundary](../mytake-blueprint-v6.md) |
+| 00.2 | What can the optional seven-day service offer while every free capability remains usable? | [Offer and skip paths](../mytake-walkthrough-r2.md) |
+| 00.3 | Who owns and independently reviews each handoff? | [Roles](../mytake-tool-spec-v6.md#4-references-and-ownership) |
+| 00.4 | Which design choices should carry across productions? | [Creative inputs](../mytake-tool-spec-v6.md#keep-three-inputs-distinct) |
+| 00.5 | What must the shared renderer prove on the phone? | [Graphics and web delivery](../mytake-tool-spec-v6.md#1-runtime-and-toolchain) |
+| 00.6 | What can one approved campaign safely generate? | [Campaign example](../mytake-walkthrough-r2.md) |
+| 00.7 | Which selected inputs may leave the phone for a workstation or provider? | [Integrations](../mytake-tool-spec-v6.md#3-deployment-and-integrations) |
+| 00.8 | Which first Facebook experiment and primary measure should we review? | [Measurement boundaries](../mytake-tool-spec-v6.md#measurement-boundaries) |
+| 00.9 | What may MoA observe and MAB use? | [Observation limits](../mytake-tool-spec-v6.md#3-deployment-and-integrations) |
+| 00.10 | Is the revised scope internally consistent? | [Blueprint](../mytake-blueprint-v6.md) and [D1–D8 impact](../mytake-tool-spec-v6.md#5-decisions-for-master) |
+| 01A | Does the personal path survive every refusal? | [Trace r2, case A](../mytake-walkthrough-r2.md) |
+| 01B | Can a reviewer distinguish a visit, activation, join and payment? | [Trace r2, case B](../mytake-walkthrough-r2.md) |
+| 01C | Does a disconnected workstation leave the phone usable? | [Trace r2, case C](../mytake-walkthrough-r2.md) |
+
+Use one [assignment packet](handoff.md), one writer and one independent reader per item. Record the applicable revision, positive case, refusal and human decision. Review the consolidated scope and trace separately. A PR review or merge alone cannot advance a product gate.
+
+## Before returning to Card 02
+
+- Preserve [02.1–02.5](../../02_contract/02_decisions/CONTEXT.md). Reconcile two editable suggestions, deliberate saves and style offers on the next matching reel with the older editing and [prediction](../../../../../../../.agents/skills/mytake-openreel/predict.md) guidance. The earlier vote threshold cannot delay an explicit choice.
+- Recheck library steps 7–12, both page orders, format delivery, per-destination decisions and the [approved invitation](../walkthrough.md#12--the-invitation). Keep the earlier generic [offer copy](../../02_contract/access-and-offer.md) as historical context.
+- Resolve evidence of an actual share before considering any threshold for optional history review. Keep personal style memory independent of comment analysis and MAB.
+- Reconcile [work orders](../../02_contract/work-orders.md), pending assignment names and new verification needs before assigning anything. Keep S1–S4 and commercial operations separate.
+
+## Existing v5 queue for reference
+
+The table preserves earlier dependencies. It does not assign the work below.
 
 | Card | Human decision | Evidence |
 |---|---|---|
