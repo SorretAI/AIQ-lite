@@ -32,4 +32,4 @@ Use fictional examples only. Leave out personal stories, account details, device
 
 ## License
 
-Contributions are accepted under the repository's [Apache License 2.0](LICENSE). You keep the copyright to your work.
+Contributions are accepted under the repository's [Apache License 2.0](LICENSE). You keep the copyright to your work. See the [license guide](LICENSE-GUIDE.md) for what that means in plain language, including how you can earn from your work.
