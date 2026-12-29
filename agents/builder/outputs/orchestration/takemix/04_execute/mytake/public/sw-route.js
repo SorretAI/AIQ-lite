@@ -7,6 +7,7 @@ export const SHELL = [
   "/icons/icon-512.png",
   "/intake.js",
   "/manifest.webmanifest",
+  "/reel.js",
   "/style.css",
   "/strings.js",
   "/sw-route.js"

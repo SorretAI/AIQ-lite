@@ -32,6 +32,11 @@
   let offline = false;
   let shared = null;
   let lost = false;
+  const reel = window.MYTAKE_REEL.create({ strings, button: usePaste, changed: () => showClear() });
+
+  function showClear() {
+    clearShared.hidden = !signedIn || !(shared || lost || reel.showing());
+  }
 
   document.documentElement.lang = lang;
   for (const element of document.querySelectorAll("[data-string]")) {
@@ -198,7 +203,7 @@
     }
     sharedRefused.textContent = isRefused ? refusedMessage(shared.code) : "";
     copyShared.hidden = !hasItem;
-    clearShared.hidden = !(shared || lost);
+    showClear();
     pasteText.hidden = false;
     usePaste.hidden = false;
   }
@@ -230,6 +235,8 @@
       status.textContent = strings.connectFailed || "";
     }
     renderShareView();
+    if (signedIn) reel.restore();
+    else reel.hide();
     if (focusTarget === "heading" && signedIn) {
       if (signedInHeading) signedInHeading.focus();
     } else if (focusTarget === "key" && !signedIn && !offline) {
@@ -301,6 +308,7 @@
   });
 
   signOut.addEventListener("click", async () => {
+    reel.hide();
     try {
       await fetch("/api/logout", { method: "POST" });
     } catch {
@@ -339,11 +347,13 @@
     saveStored(null);
     pasteText.value = "";
     copyStatus.textContent = "";
+    reel.hide();
     renderShareView();
     pasteText.focus();
   });
 
   usePaste.addEventListener("click", () => {
+    if (reel.working()) return;
     const text = pasteText.value;
     if (text.trim() === "") {
       copyStatus.textContent = strings.pasteFirst || "";
@@ -357,6 +367,7 @@
     saveStored(shared);
     copyStatus.textContent = strings.textAdded || "";
     renderShareView();
+    reel.send(text);
   });
 
   tryAgain.addEventListener("click", () => {

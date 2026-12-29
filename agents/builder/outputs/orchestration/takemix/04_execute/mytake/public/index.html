@@ -10,6 +10,7 @@
   <link rel="icon" href="/icons/icon-192.png">
   <link rel="stylesheet" href="/style.css">
   <script src="/strings.js" defer></script>
+  <script src="/reel.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -46,6 +47,23 @@
       <label for="paste-text" data-string="pasteLabel">Paste a link or text</label>
       <textarea id="paste-text" name="paste-text"></textarea>
       <p><button id="use-paste" type="button" data-string="useThis">Use this</button></p>
+      <p id="reel-status" role="status"></p>
+      <section id="reel-result" hidden>
+        <h2 data-string="reelHeading">Your reel</h2>
+        <p data-string="reelPicked">Picked from the transcript</p>
+        <dl>
+          <dt data-string="fieldTitle">Title</dt>
+          <dd id="reel-title" class="raw"></dd>
+          <dt data-string="reelAuthor">Author</dt>
+          <dd id="reel-author" class="raw"></dd>
+          <dt data-string="reelHook">Hook</dt>
+          <dd id="reel-hook" class="raw"></dd>
+          <dt data-string="reelPoints">Main points</dt>
+          <dd><ul id="reel-points" class="raw"></ul></dd>
+          <dt data-string="reelTranscript">Transcript</dt>
+          <dd id="reel-transcript" class="raw"></dd>
+        </dl>
+      </section>
       <section id="checks-section">
         <h2 data-string="checksHeading">Checks</h2>
         <p><button id="check-caller" type="button" data-string="checkCaller">Check caller address</button></p>

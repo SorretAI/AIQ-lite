@@ -9,6 +9,10 @@ const stringsSource = readFileSync(
   fileURLToPath(new URL("../public/strings.js", import.meta.url)),
   "utf8"
 );
+const reelSource = readFileSync(
+  fileURLToPath(new URL("../public/reel.js", import.meta.url)),
+  "utf8"
+);
 const indexHtml = readFileSync(
   fileURLToPath(new URL("../public/index.html", import.meta.url)),
   "utf8"
@@ -84,6 +88,18 @@ class FakeElement {
   removeAttribute(name) {
     delete this.attrs[name];
   }
+
+  set innerHTML(value) {
+    throw new Error("innerHTML used");
+  }
+
+  append(...nodes) {
+    (this.children ||= []).push(...nodes);
+  }
+
+  replaceChildren(...nodes) {
+    this.children = nodes;
+  }
 }
 
 function jsonResponse(data, status = 200) {
@@ -115,6 +131,9 @@ function createHarness(options = {}) {
     activeElement: null,
     getElementById(id) {
       return elements[id] || null;
+    },
+    createElement(tag) {
+      return new FakeElement(`new-${tag}`);
     },
     querySelectorAll(selector) {
       if (selector === "[data-string]") return dataStringElements;
@@ -226,6 +245,9 @@ function createHarness(options = {}) {
     if (url === "/api/caller-check") {
       return callerCheck(init);
     }
+    if (url === "/api/reel" && options.reel) {
+      return options.reel(init);
+    }
     return jsonResponse({ error: "not_found" }, 404);
   }
 
@@ -282,6 +304,7 @@ function createHarness(options = {}) {
   }
 
   function run() {
+    vm.runInContext(reelSource, context);
     vm.runInContext(appSource, context);
   }
 
@@ -295,6 +318,16 @@ function createHarness(options = {}) {
     clipboardTexts,
     timers,
     runTimers,
+    // One round of the two-second polls that are due.
+    async poll() {
+      const due = timers.filter((timer) => timer.ms === 2000 && !timer.cancelled && !timer.ran);
+      for (const timer of due) {
+        timer.ran = true;
+        timer.fn();
+      }
+      await flush();
+      return due.length;
+    },
     flush,
     run,
     isSignedIn: () => signedIn
@@ -705,4 +738,275 @@ test("T-c every refusal code shows its own text on the page", async () => {
     seen.add(app.elements["shared-refused"].textContent);
   }
   assert.equal(seen.size, Object.keys(codes).length);
+});
+
+const REEL = {
+  id: "r0000000000000001",
+  title: "Robot dog",
+  author: "example",
+  hook: "A library tries a robot dog.",
+  points: ["Children read more aloud.", "The dog listens quietly."],
+  transcript: "A library tries a robot dog. Children read more aloud."
+};
+const DONE = { status: "done", reel: REEL };
+const WORKING = { status: "working" };
+
+// The route with a script of answers: one for POST, a queue for GET (the last one repeats).
+function route({ post = WORKING, get = [{ status: "none" }] } = {}) {
+  const log = [];
+  const queue = [...get];
+  const answer = async (value) => {
+    const next = typeof value === "function" ? await value() : value;
+    if (next instanceof Error) throw next;
+    return next.http ? jsonResponse(next.body, next.http) : jsonResponse(next);
+  };
+  return {
+    log,
+    handler(init) {
+      const method = init.method || "GET";
+      log.push({ method, init });
+      if (method === "POST") return answer(post);
+      return answer(queue.length > 1 ? queue.shift() : queue[0]);
+    }
+  };
+}
+
+async function start(api, options = {}) {
+  const app = createHarness({ signedIn: true, reel: api.handler, ...options });
+  app.run();
+  await app.flush();
+  return app;
+}
+
+async function use(app, text = "https://www.tiktok.com/@example/video/1") {
+  app.elements["paste-text"].value = text;
+  await app.elements["use-paste"].dispatch("click");
+  await app.flush();
+}
+
+const gate = () => {
+  let release;
+  const promise = new Promise((resolve) => (release = resolve));
+  return { promise, release };
+};
+
+const line = (app) => app.elements["reel-status"].textContent;
+const off = (app) => app.elements["use-paste"].getAttribute("aria-disabled") === "true";
+const posts = (api) => api.log.filter((call) => call.method === "POST");
+
+test("R1b-C1 Use this keeps the old behaviour, sends the text, asks every 2 seconds and shows the reel", async () => {
+  const api = route({ get: [{ status: "none" }, WORKING, DONE] });
+  const app = await start(api);
+  assert.equal(line(app), "");
+  await use(app, "some text");
+  assert.equal(app.elements["shared-text"].textContent, "some text");
+  assert.equal(app.elements["copy-status"].textContent, "Text added.");
+  assert.deepEqual(JSON.parse(posts(api)[0].init.body), { text: "some text" });
+  assert.equal(posts(api)[0].init.headers["Content-Type"], "application/json");
+  assert.equal(line(app), loadStrings().en.reelWorking);
+  assert.match(line(app), /few minutes/);
+  assert.equal(off(app), true);
+  assert.equal(app.elements["reel-result"].hidden, true);
+
+  await use(app, "another");
+  assert.equal(posts(api).length, 1, "the button is off while working");
+  assert.equal(app.elements["shared-text"].textContent, "some text");
+
+  assert.equal(await app.poll(), 1);
+  assert.equal(off(app), true);
+  assert.equal(await app.poll(), 1);
+  assert.equal(off(app), false);
+  assert.equal(line(app), loadStrings().en.reelDone);
+  assert.equal(app.elements["reel-result"].hidden, false);
+  assert.equal(app.elements["reel-title"].textContent, REEL.title);
+  assert.equal(app.elements["reel-author"].textContent, REEL.author);
+  assert.equal(app.elements["reel-hook"].textContent, REEL.hook);
+  assert.deepEqual(app.elements["reel-points"].children.map((item) => item.textContent), REEL.points);
+  assert.equal(app.elements["reel-transcript"].textContent, REEL.transcript);
+  assert.match(indexHtml, /data-string="reelPicked"/);
+  assert.equal(loadStrings().en.reelPicked, "Picked from the transcript");
+  assert.equal(await app.poll(), 0, "no more asking");
+});
+
+test("R1b-C2 the reel is text only and an empty transcript says No speech found", async () => {
+  const hostile = '<img src=x onerror="alert(1)">';
+  const api = route({
+    post: WORKING,
+    get: [{ status: "none" }, { status: "done", reel: { ...REEL, title: hostile, points: [hostile], transcript: "" } }]
+  });
+  const app = await start(api);
+  await use(app);
+  await app.poll();
+  assert.equal(app.elements["reel-title"].textContent, hostile);
+  assert.deepEqual(app.elements["reel-points"].children.map((item) => item.textContent), [hostile]);
+  assert.equal(app.elements["reel-transcript"].textContent, "No speech found");
+});
+
+const CODES = [
+  "too_long", "too_large", "download_timeout", "transcribe_timeout", "private", "blocked", "removed", "sign_in",
+  "refused", "unreadable", "details_timeout", "convert", "transcribe", "stopped", "short_link", "not_set_up",
+  "internal", "busy", "no_reel_link", "link_refused"
+];
+
+test("R1b-C3 every refusal and failure has its own plain line in English and Spanish", async () => {
+  const cases = [
+    ...CODES.map((code) => [code, { status: "failed", reason_code: code }]),
+    ["no_reel_link", { status: "no_reel_link" }],
+    ["busy", { status: "busy" }],
+    ["helper_off", { http: 503, body: { error: "helper_off" } }],
+    ["bad_text", { http: 400, body: { error: "bad_text" } }],
+    ["forbidden", { http: 403, body: { error: "forbidden" } }]
+  ];
+  const strings = loadStrings();
+  for (const lang of ["en", "es"]) {
+    const seen = new Map();
+    for (const [code, post] of cases) {
+      const app = await start(route({ post }), { language: lang });
+      await use(app);
+      assert.equal(line(app), strings[lang][`reel_${code}`], `${lang} ${code}`);
+      assert.ok(line(app), `${lang} ${code}`);
+      assert.equal(off(app), false, code);
+      assert.equal(await app.poll(), 0, code);
+      seen.set(code, line(app));
+    }
+    assert.equal(new Set(seen.values()).size, seen.size, lang);
+  }
+  assert.match(strings.en.reel_no_reel_link, /^No reel link found/);
+});
+
+test("R1b-C3 an unknown code still gives a plain line", async () => {
+  const app = await start(route({ post: { status: "failed", reason_code: "constructor" } }));
+  await use(app);
+  assert.equal(line(app), loadStrings().en.reel_internal);
+});
+
+test("R1b-C3 after a reload the last result comes back and Clear can hide it", async () => {
+  const app = await start(route({ get: [DONE] }));
+  assert.equal(app.elements["reel-result"].hidden, false);
+  assert.equal(app.elements["reel-title"].textContent, REEL.title);
+  assert.equal(app.elements["clear-shared"].hidden, false);
+  await app.elements["clear-shared"].dispatch("click");
+  await app.flush();
+  assert.equal(app.elements["reel-result"].hidden, true);
+  assert.equal(app.elements["reel-title"].textContent, "");
+  assert.equal(line(app), "");
+  assert.equal(app.elements["clear-shared"].hidden, true);
+
+  const working = await start(route({ get: [WORKING, DONE] }));
+  assert.equal(off(working), true);
+  assert.equal(line(working), loadStrings().en.reelWorking);
+  await working.poll();
+  assert.equal(working.elements["reel-title"].textContent, REEL.title);
+
+  const failed = await start(route({ get: [{ status: "failed", reason_code: "private" }] }));
+  assert.equal(line(failed), loadStrings().en.reel_private);
+
+  for (const get of [{ status: "none" }, { http: 503, body: { error: "helper_off" } }, new Error("down")]) {
+    const quiet = await start(route({ get: [get] }));
+    assert.equal(line(quiet), "");
+    assert.equal(off(quiet), false);
+  }
+});
+
+test("R1b-C3 signing in brings the last result back; signed out nothing is asked", async () => {
+  const api = route({ get: [DONE] });
+  const app = await start(api, { signedIn: false });
+  assert.equal(api.log.length, 0);
+  app.elements.key.value = "good";
+  await app.elements["sign-in-form"].dispatch("submit");
+  await app.flush();
+  assert.equal(app.elements["reel-title"].textContent, REEL.title);
+});
+
+test("R1b-C3 Clear and sign out stop the asking and a late answer is not shown", async () => {
+  for (const id of ["clear-shared", "sign-out"]) {
+    const late = gate();
+    const api = route({ get: [{ status: "none" }, async () => (await late.promise, DONE)] });
+    const app = await start(api);
+    await use(app);
+    await app.poll();
+    await app.elements[id].dispatch("click");
+    await app.flush();
+    late.release();
+    await app.flush();
+    assert.equal(app.elements["reel-result"].hidden, true, id);
+    assert.equal(app.elements["reel-title"].textContent, "", id);
+    assert.equal(line(app), "", id);
+    assert.equal(off(app), false, id);
+    assert.equal(await app.poll(), 0, id);
+  }
+  const waiting = await start(route({}));
+  await use(waiting);
+  await waiting.elements["clear-shared"].dispatch("click");
+  assert.equal(await waiting.poll(), 0, "the waiting poll is cancelled");
+
+  const late = gate();
+  const sending = await start(route({ post: async () => (await late.promise, WORKING) }));
+  await use(sending);
+  await sending.elements["sign-out"].dispatch("click");
+  late.release();
+  await sending.flush();
+  assert.equal(line(sending), "");
+  assert.equal(await sending.poll(), 0);
+});
+
+test("R1b-C3 a late answer about an older link does not overwrite a newer one", async () => {
+  const late = gate();
+  const old = { status: "done", reel: { ...REEL, title: "Old reel" } };
+  const api = route({ get: [async () => (await late.promise, old)] });
+  const app = createHarness({ signedIn: true, reel: api.handler });
+  app.run();
+  await app.flush();
+  await use(app);
+  late.release();
+  await app.flush();
+  assert.equal(app.elements["reel-result"].hidden, true);
+  assert.equal(app.elements["reel-title"].textContent, "");
+  assert.equal(line(app), loadStrings().en.reelWorking);
+});
+
+test("R1b-C3 a new link hides the old reel", async () => {
+  const app = await start(route({ get: [DONE] }));
+  await use(app);
+  assert.equal(app.elements["reel-result"].hidden, true);
+  assert.equal(app.elements["reel-title"].textContent, "");
+});
+
+test("R1b-C1 asking gives up only after three lost answers in a row", async () => {
+  const down = { http: 503, body: { error: "helper_off" } };
+  const api = route({ get: [{ status: "none" }, down, new Error("lost"), WORKING, down, down, down] });
+  const app = await start(api);
+  await use(app);
+  for (let i = 0; i < 5; i += 1) assert.equal(await app.poll(), 1, `poll ${i}`);
+  assert.equal(line(app), loadStrings().en.reelWorking);
+  await app.poll();
+  assert.equal(line(app), loadStrings().en.reel_helper_off);
+  assert.equal(off(app), false);
+  assert.equal(await app.poll(), 0);
+});
+
+test("R1b-C1 a helper that forgot the reel says it stopped", async () => {
+  const app = await start(route({ get: [{ status: "none" }] }));
+  await use(app);
+  await app.poll();
+  assert.equal(line(app), loadStrings().en.reel_stopped);
+});
+
+test("R1b-C4 when the route answers 404 the button behaves as before", async () => {
+  const api = route({ post: { http: 404, body: { error: "not_found" } }, get: [{ http: 404, body: { error: "not_found" } }] });
+  const app = await start(api);
+  for (const text of ["first", "second"]) {
+    await use(app, text);
+    assert.equal(app.elements["shared-text"].textContent, text);
+    assert.equal(app.elements["copy-status"].textContent, "Text added.");
+    assert.equal(line(app), "");
+    assert.equal(off(app), false);
+    assert.equal(app.elements["reel-result"].hidden, true);
+    assert.equal(await app.poll(), 0);
+  }
+});
+
+test("R1b-C3 the status line is a status and the result is in the signed-in part", () => {
+  assert.match(indexHtml, /<p id="reel-status" role="status"><\/p>/);
+  assert.match(indexHtml, /<script src="\/reel\.js" defer><\/script>\s*<script src="\/app\.js" defer>/);
 });

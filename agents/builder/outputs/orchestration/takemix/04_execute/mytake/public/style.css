@@ -77,6 +77,11 @@ label {
   outline-offset: 2px;
 }
 
+button[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: default;
+}
+
 .raw {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
