@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | R1, finished step | Owner | R1 (link in, transcript out) is built and reviewed: 20 of 20 tests pass with fake downloads. Read the [receipt](04_execute/receipts/step-r1.md) and answer `approve`, `revise` or `hold`. `setup` and the first real download need their own yes |
+| 04_execute | R1, first real try | Owner | R1 (link in, transcript out) is built and approved. Say yes to `setup`, and yes to the first real download. Then the R2 sheet is written |
 
 ## Stages
 
@@ -13,7 +13,7 @@
 | 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
 | 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119. [Change 01](02_contract/mytake-contract-change-01.md), reels first, is approved and wins where the two differ |
 | 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md). New order: R1 to R5 first |
-| 04_execute | working; steps 00, 01 and 02 approved. R1 built and reviewed, waits for a decision |
+| 04_execute | working; steps 00, 01 and 02 approved. R1 built and approved, first real try waits for a yes |
 | 05_test, 06_run, 07_debug | not started |
 
 ## Decisions
@@ -39,6 +39,7 @@ Merges approve single steps inside 04_execute: yes
 | 29 December 2026 | 04_execute, step 02 | `9d22160e` | approve (merge) | Luisfe | Merged as `a6833c8b` in pull request 14, and confirmed in chat with "Record it". Tried on a phone linked to the computer by cable: installed, signed in, and a pasted TikTok link worked. This step only. Not tried: sharing straight from an app, and the caller address check online |
 | 29 December 2026 | 02_contract, change 01, and the new order in 03_resolve | `681824e4` | approve | Luisfe | "Approve", in chat. Reels first, R1 to R5. Next: the R1 sheet. No download or post yet. Each step, the first download and the first post need their own yes |
 | 29 December 2026 | 04_execute, R1 sheet | `c5558d97` | approve | Luisfe | "Approve R1", in chat. Covers the build with fake downloads only. `setup`, the first real download and the built step each need their own yes |
+| 29 December 2026 | 04_execute, R1 finished step | `7346ac53`, with the code at `fa45b4ad` in the private repository | approve | Luisfe | "Approve finished R1", in chat. Tested with fake downloads only. `setup`, the first real download and any push still need their own yes |
 
 ### Commit IDs changed on 29 December
 
@@ -58,7 +59,7 @@ The author address on 10 commits was replaced before the first push, as Luisfe a
 | [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
 | [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). [Review](04_execute/receipts/step-02-review.md) passed. Approved 29 December. Tried on a phone by cable, not online. [Bugs](07_debug/bugs.md) B008 to B010, minor |
-| [R1](04_execute/steps/r1-take-in.md) | built | 29 Dec, Claude Sonnet 5.6 | Take in: link to transcript. Sheet approved 29 December. [Receipt](04_execute/receipts/step-r1.md) with the review. Not approved yet, no real download yet. The code is in a private repository, commit `fa45b4ad` there |
+| [R1](04_execute/steps/r1-take-in.md) | built | 29 Dec, Claude Sonnet 5.6 | Take in: link to transcript. Sheet approved 29 December. [Receipt](04_execute/receipts/step-r1.md) with the review. Approved 29 December, no real download yet. The code is in a private repository, commit `fa45b4ad` there |
 | R2 | todo | | Your take. Sheet not written yet |
 | R3 | todo | | New video. Sheet not written yet |
 | R4 | todo | | TikTok, through Postiz. Sheet not written yet |
