@@ -4,12 +4,12 @@ AIQ-Lite is the public, Android-first AIQ workspace. **MyTake** introduces peopl
 
 | Task | Open |
 |---|---|
-| Find the next decision or resume work | [Pipeline guide](agents/builder/01_pipeline/CONTEXT.md), then that tool's status |
-| Read the proposed architecture | [Blueprint v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) and [spec v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-tool-spec-v6.md) |
-| Review the build | [Contract](agents/builder/outputs/orchestration/takemix/02_contract/takemix-contract.md) and [one assignment at a time](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md) |
-| Work as Builder | [Active Builder](agents/builder/AGENTS.md) and [Agent Builder skill](.agents/skills/agent-builder/SKILL.md) |
-| Follow a story across roles | [Master](aiq/master/CONTEXT.md) and [specialists](aiq/agents/CONTEXT.md) |
-| Plan a reel, refine motion or remember style choices | [MyTake OpenReel skill](.agents/skills/mytake-openreel/SKILL.md) |
+| Resume a tool or find its next decision | [Builder pipeline guide](agents/builder/01_pipeline/CONTEXT.md) |
+| Scope, build, test or change a tool | [Builder](agents/builder/AGENTS.md) |
+| Coordinate a story, choose a specialist or route an unclear task | [Master](aiq/master/AGENTS.md) |
+| Read the proposed MyTake architecture | [MyTake blueprint v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) |
+| Review MyTake's current decision or find its contract | [MyTake review desk](agents/builder/outputs/orchestration/takemix/CONTEXT.md) |
+| Plan a MyTake reel, refine motion or remember style choices | [MyTake OpenReel skill](.agents/skills/mytake-openreel/SKILL.md) |
 | Change the structure | [Workspace conventions](CONTEXT.md) |
 | Verify the public entry documents | [GitHub Actions workflow](.github/workflows/ci.yml) |
 

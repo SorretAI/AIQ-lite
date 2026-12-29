@@ -4,7 +4,7 @@ status: draft
 ---
 # Specialist index
 
-Open a role contract only when the task matches its responsibility. [Builder](builder/CONTEXT.md) defines the reusable tool pipeline and refers to the active Builder location without creating a separate runtime.
+Use [Master's specialist routing table](../master/AGENTS.md#specialist-routing) to match a task to a role.
 
 | Role | Responsibility |
 |---|---|
@@ -12,9 +12,9 @@ Open a role contract only when the task matches its responsibility. [Builder](bu
 | [Auditor](auditor/CONTEXT.md) | Verification and evidence review |
 | [WOSteward](wosteward/CONTEXT.md) | Editorial packaging |
 | [Engamemer](engamemer/CONTEXT.md) | Human-approved distribution planning and aggregate feedback |
-| [Builder](builder/CONTEXT.md) | Workspace and tool design |
+| [Builder](../../agents/builder/AGENTS.md) | Workspace and tool design |
 | [MAB](mab/CONTEXT.md) | Content experiments |
 | [AIDoc](aidoc/CONTEXT.md) | Document workflows |
 | [Wellness](wellness/CONTEXT.md) | Privacy-bounded wellbeing workflows |
 
-Use [master workflow](../master/CONTEXT.md) for MyTake sequence and [handoff contract](../handoff.md) for cross-role packages.
+Use the [story workflow](../master/CONTEXT.md) for Cloud → Workbench → Guild and the [handoff contract](../handoff.md) for cross-role packages.
