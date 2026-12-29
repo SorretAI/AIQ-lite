@@ -152,6 +152,8 @@ Chosen on 29 December, after reading the first contract.
 | 103 | 29 Dec | Graphics also come from code, with Lobster and C++ libraries. | current, not in the contract yet | next contract revision |
 | 104 | 29 Dec | Later, MyTake starts a rented GPU and runs a ComfyUI workflow without a screen to make pictures and videos. | current, not in the contract yet | next contract revision |
 | 105 | 29 Dec | A browser run by a program, and Luisfe's other existing tools, join the app step by step. | current, not in the contract yet | next contract revision |
+| 106 | 29 Dec | Pictures start with simple Cloudflare generation. Other services follow, chosen for cost, for example Hugging Face, MuAPI or fal.ai. | current, not in the contract yet | next contract revision |
+| 107 | 29 Dec | The rented GPU part (row 104) still has to be built and comes later. ComfyUI, SwarmUI and Pinokio are the options. | current, not in the contract yet | next contract revision |
 
 ## Open
 

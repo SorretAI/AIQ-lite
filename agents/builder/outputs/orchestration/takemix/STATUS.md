@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 02_contract | none, nothing is building | You (Luisfe) | Answer the open questions about the search, media and browser tools (rows 100 to 105 in [decisions](decisions.md#the-remix-flow)). Then Claude revises the [contract](02_contract/mytake-contract.md), the [spec](01_init/mytake-tool-spec.md) and the [plan](03_resolve/mytake-plan.md) for your approval, together with [step 01](04_execute/receipts/step-01.md) |
+| 02_contract | none, nothing is building | Claude Code, started by Luisfe | Settle the open questions about the search, media and browser tools (rows 100 to 107 in [decisions](decisions.md#the-remix-flow)) with Luisfe. Then revise the [contract](02_contract/mytake-contract.md), the [spec](01_init/mytake-tool-spec.md) and the [plan](03_resolve/mytake-plan.md) for your approval, together with [step 01](04_execute/receipts/step-01.md) |
 
 Luisfe's "Only the idea" (no original footage) is in as [row 99](decisions.md#the-remix-flow). Two readings still to confirm: "My style" and the promo button's page.
 
@@ -15,7 +15,7 @@ When the revised contract is ready, one answer may cover all four: `approve`, `r
 | Stage | State |
 |---|---|
 | 01_init | scope approved earlier; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) rewritten around the remix flow, to be revised with the contract |
-| 02_contract | sent back twice; the [contract](02_contract/mytake-contract.md) does not cover rows 100 to 105 yet |
+| 02_contract | sent back twice; the [contract](02_contract/mytake-contract.md) does not cover rows 100 to 107 yet |
 | 03_resolve | waiting for the contract: [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
 | 04_execute | paused after step 01; code written before the contract was approved |
 | 05_test, 06_run, 07_debug | not started |
