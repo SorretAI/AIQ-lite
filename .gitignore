@@ -6,3 +6,6 @@
 env.*
 *.secret
 *.key
+
+# Private session handoffs stay on this computer.
+/STATE/

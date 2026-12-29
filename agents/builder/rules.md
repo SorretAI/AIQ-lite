@@ -30,10 +30,21 @@ Every stage follows these. A stage file may add to them.
 
 ## Revisions
 
-- Commit the stage's files before handing over. The exact revision is the commit that holds the files the owner reviewed. Later commits that change only `STATUS.md` don't matter.
+- Commit the stage's files with `jj commit <paths>` before handing over, as the root `AGENTS.md` says. The exact revision is the commit that holds the files the owner reviewed. Later commits that change only `STATUS.md` don't matter.
 - The latest decision line for a stage or step wins.
 - If a file has several revisions, read the one the latest approve line names.
-- When you update "Now" in `STATUS.md`, update the Stages table too.
+- When you update "Now" in `STATUS.md`, update the Stages table and the pipeline row too.
+
+## Close a stage
+
+Do this when a stage or slice is ready for the owner, and whenever you stop partway.
+
+1. In `D/STATUS.md`, write the stage's summary in the Stages table: one to three short sentences on what was made, with links to the files.
+2. Update "Now": stage, step, whose turn and next action. If you stopped partway, say what is left.
+3. Update the tool's row in [the pipeline guide](01_pipeline/CONTEXT.md): stage, whose turn and today's date.
+4. Stop. The next stage starts only after the owner approves this one.
+
+When the owner answers, add the decision line, then update "Now" and the pipeline row again before starting other work.
 
 ## Decisions
 

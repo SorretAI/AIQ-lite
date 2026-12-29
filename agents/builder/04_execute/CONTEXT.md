@@ -25,13 +25,13 @@ This stage builds the tool one approved slice at a time.
 6. Run the slice's tests.
 7. A separate reviewer checks one positive case and one refusal case. The reviewer records findings and does not repair.
 8. Return the diff, the actual check results and the gaps.
-9. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop. Repeat these steps for the next slice only after the owner decides.
+9. [Close the stage](../rules.md#close-a-stage): summarize it in `D/STATUS.md`, update "Now" and the pipeline row, set whose turn to the owner, and stop. Repeat these steps for the next slice only after the owner decides.
 
 ## Writes
 
 - The candidate in `D/04_execute/<tool>/`
 - The review in `D/04_execute/<slice>-review.md`
-- `D/STATUS.md`
+- `D/STATUS.md` and the tool's row in [the pipeline guide](../01_pipeline/CONTEXT.md)
 
 ## Code goes here
 
@@ -44,7 +44,7 @@ This stage builds the tool one approved slice at a time.
 - [ ] The slice's tests ran, and the actual results are recorded.
 - [ ] A separate reviewer checked one positive and one refusal case.
 - [ ] Diff, results and gaps are returned.
-- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+- [ ] `D/STATUS.md` has this stage's summary, and "Now" and the pipeline row say it is the owner's turn.
 
 ## Your decision
 

@@ -25,14 +25,14 @@ This stage turns the accepted contract into a build plan: dependencies, files, s
 7. Name the rollback: how to return to the last accepted revision.
 8. List the risks and which rule in [the rules](../rules.md) covers each.
 9. Send any contract change back to 02. Do not change the contract here.
-10. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop.
+10. [Close the stage](../rules.md#close-a-stage): summarize it in `D/STATUS.md`, update "Now" and the pipeline row, set whose turn to the owner, and stop.
 11. After the owner accepts a plan with many slices, write one step sheet per slice in `D/04_execute/steps/`, named `NN-<slice>.md`, with the same six headings as this file. The owner approves a sheet when they name its slice in 04.
 
 ## Writes
 
 - `D/03_resolve/<tool>-plan.md`
 - Step sheets in `D/04_execute/steps/`, only after the plan is accepted.
-- `D/STATUS.md`
+- `D/STATUS.md` and the tool's row in [the pipeline guide](../01_pipeline/CONTEXT.md)
 
 ## Code goes here
 
@@ -45,7 +45,7 @@ No code in this stage. Plan the layout for `D/04_execute/<tool>/`.
 - [ ] Slices are ordered, and each has its test.
 - [ ] The test command, fixture and rollback are named.
 - [ ] Risks are listed with the rule that covers them.
-- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+- [ ] `D/STATUS.md` has this stage's summary, and "Now" and the pipeline row say it is the owner's turn.
 
 ## Your decision
 

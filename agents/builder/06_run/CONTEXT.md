@@ -25,12 +25,12 @@ Passing tests do not authorize a live action.
 5. If anything is uncertain, stop. Find out what really happened before any retry.
 6. Check the result: exit state, files or screens, and quality.
 7. Write sanitized evidence: no secrets, personal data or private paths.
-8. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop.
+8. [Close the stage](../rules.md#close-a-stage): summarize it in `D/STATUS.md`, update "Now" and the pipeline row, set whose turn to the owner, and stop.
 
 ## Writes
 
 - `D/06_run/<tool>-live-report.md`: what was approved, what was done, what was observed, deviations, limits and missing proof.
-- `D/STATUS.md`
+- `D/STATUS.md` and the tool's row in [the pipeline guide](../01_pipeline/CONTEXT.md)
 
 ## Code goes here
 
@@ -43,7 +43,7 @@ No new code. Run from `D/04_execute/<tool>/` and change nothing.
 - [ ] Exit state, files or screens and quality were checked.
 - [ ] Evidence is sanitized.
 - [ ] Deviations, limits and missing proof are written.
-- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+- [ ] `D/STATUS.md` has this stage's summary, and "Now" and the pipeline row say it is the owner's turn.
 
 ## Your decision
 

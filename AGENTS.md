@@ -17,4 +17,6 @@ Read the selected folder's `CONTEXT.md` and named inputs only. Master coordinate
 
 Keep only fictional examples and sanitized evidence here. Never inspect, hash, copy, print or infer secrets, credentials, `.env*`, `env.*`, `*.secret` or `*.key`. Keep private operations outside the release. Require separate authority for hardware, recording, external requests, publishing, spending or promotion.
 
-Use Jujutsu over the existing Git checkout where colocated. Inspect with `jj --ignore-working-copy status` and `git --no-optional-locks status --short` before snapshotting. Check scope and exclusions first. Respect existing work and the host's instruction and delegation rules.
+**Jujutsu (`jj`) is the official version control here.** Use it to commit, make bookmarks (branches), fetch and push. Git is the storage underneath, and GitHub holds pull requests and merges. Do not commit, branch or push with plain `git`. Reading with `git --no-optional-locks` is fine. If `jj` is unavailable, say so before using anything else.
+
+Most `jj` commands save every file that is not ignored. Inspect first with `jj --ignore-working-copy status` and `git --no-optional-locks status --short`, and check scope and exclusions. Commit named paths only, with `jj commit <paths>`. Push only when the owner asks. Respect existing work and the host's instruction and delegation rules.

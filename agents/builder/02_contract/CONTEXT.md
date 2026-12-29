@@ -25,13 +25,13 @@ This stage says exactly what the tool does, what it refuses and how each claim i
 6. Write at least one refusal: what the tool must not do, and what the person sees instead.
 7. Mark open items as open. Do not guess. Questions that change scope go back to 01.
 8. Put long tables or formats in named annexes beside the contract, and link them from it.
-9. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop.
+9. [Close the stage](../rules.md#close-a-stage): summarize it in `D/STATUS.md`, update "Now" and the pipeline row, set whose turn to the owner, and stop.
 
 ## Writes
 
 - `D/02_contract/<tool>-contract.md`
 - Named annexes in `D/02_contract/`
-- `D/STATUS.md`
+- `D/STATUS.md` and the tool's row in [the pipeline guide](../01_pipeline/CONTEXT.md)
 
 ## Code goes here
 
@@ -44,7 +44,7 @@ No code in this stage.
 - [ ] At least one refusal is written and testable.
 - [ ] For an AXI command, flags, output channels, exit codes, limits and effects are listed.
 - [ ] Annexes are named and linked.
-- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+- [ ] `D/STATUS.md` has this stage's summary, and "Now" and the pipeline row say it is the owner's turn.
 
 ## Your decision
 

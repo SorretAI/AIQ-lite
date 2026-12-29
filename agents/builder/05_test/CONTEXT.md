@@ -28,12 +28,12 @@ This stage checks offline, with someone other than the writer, that the candidat
 9. Separate passes, failures, skips and mocks.
 10. Send each fault to the stage that caused it. Do not repair it here.
 11. Write the report.
-12. Update "Now" in `D/STATUS.md`, set whose turn to the owner, and stop.
+12. [Close the stage](../rules.md#close-a-stage): summarize it in `D/STATUS.md`, update "Now" and the pipeline row, set whose turn to the owner, and stop.
 
 ## Writes
 
 - `D/05_test/<tool>-test-report.md`: revision, commands, results per contract row, deviations, and what was mocked or not tested.
-- `D/STATUS.md`
+- `D/STATUS.md` and the tool's row in [the pipeline guide](../01_pipeline/CONTEXT.md)
 
 ## Code goes here
 
@@ -46,7 +46,7 @@ No new code. Read `D/04_execute/<tool>/` and change nothing.
 - [ ] Refusals were checked for side effects.
 - [ ] Passes, failures, skips and mocks are separate.
 - [ ] Each fault names the stage that owns it.
-- [ ] "Now" in `D/STATUS.md` says it is the owner's turn.
+- [ ] `D/STATUS.md` has this stage's summary, and "Now" and the pipeline row say it is the owner's turn.
 
 ## Your decision
 
