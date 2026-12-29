@@ -4,7 +4,7 @@ AIQ-Lite is the public, Android-first AIQ workspace. **MyTake** introduces peopl
 
 | Task | Open |
 |---|---|
-| Find the next decision or resume work | [MyTake dossier](agents/builder/outputs/orchestration/takemix/CONTEXT.md) |
+| Find the next decision or resume work | [Pipeline guide](agents/builder/01_pipeline/CONTEXT.md), then that tool's status |
 | Read the proposed architecture | [Blueprint v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint-v6.md) and [spec v6](agents/builder/outputs/orchestration/takemix/01_init/mytake-tool-spec-v6.md) |
 | Review the build | [Contract](agents/builder/outputs/orchestration/takemix/02_contract/takemix-contract.md) and [one assignment at a time](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md) |
 | Work as Builder | [Active Builder](agents/builder/AGENTS.md) and [Agent Builder skill](.agents/skills/agent-builder/SKILL.md) |

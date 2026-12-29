@@ -7,7 +7,7 @@ No decision line means no approval.
 
 ## Now
 
-Where the work is and who acts next. Update it at the end of every step, together with the tool's row in `agents/builder/01_pipeline/CONTEXT.md`. After promotion, write `finished` as the stage.
+Where the work is and who acts next. Update it at the end of every step, together with the tool's row in `agents/builder/01_pipeline/CONTEXT.md`. The Builder rules list what to write at each moment.
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
@@ -29,7 +29,7 @@ State is one of: not started, working, waiting for the owner, approved, skipped 
 
 ## Changes after promotion
 
-Leave this empty until the tool is finished. Kind is fix or addition.
+Leave this empty until the tool is finished. Kind is fix or addition. The Builder rules list the states.
 
 | Date | Change | Kind | State | Record |
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Leave this empty until the tool is finished. Kind is fix or addition.
 
 ## Decisions
 
-One line per answer from the owner: approve, revise or hold. Add it only after the owner answers. Exact commit is the commit that holds the files the owner reviewed. Never edit or delete an old line.
+One line per answer from the owner: approve, revise or hold. Add it only after the owner answers. Exact commit is the one the Builder rules define: for code, the commit the reviewer tested; otherwise, the commit that closed the stage. Never edit or delete an old line.
 
 To skip 06_run, record approve for 06_run with `skipped, no live action` under "Reason, limits and next". A fault or blocker is recorded as revise or hold, and that column names it. A stage the owner skipped counts as complete.
 

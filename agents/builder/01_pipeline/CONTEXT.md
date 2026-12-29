@@ -3,7 +3,7 @@ type: pipeline-guide
 ---
 # What is being built
 
-Open this first, then the tool's own status. This is a guide, not an eighth stage. Each row is a short copy of the tool's `STATUS.md`. If they disagree, `STATUS.md` wins: correct the row and say so. A row never approves anything.
+Open this first, then the tool's own status. This is a guide, not an eighth stage. Each row is a short copy of the tool's `STATUS.md`. If they disagree, `STATUS.md` wins: correct the row, commit only this file at once with `jj commit agents/builder/01_pipeline/CONTEXT.md -m "<message>"`, and say so. A row never approves anything.
 
 ## Being built
 
@@ -27,7 +27,8 @@ Link to the tool's `STATUS.md` once it has one. Until then, link to its dossier.
 2. Open its status. Read "Now", the stage summaries and the latest decision lines.
 3. Tell the owner the tool, its stage, what is done and the next action.
 4. If it is the owner's turn, ask for that decision and stop.
-5. Otherwise open that stage in [Builder routing](../CONTEXT.md) and read only the inputs it names.
+5. If it is the Reviewer's turn, arrange the separate review first. The writer never does it.
+6. Otherwise open that stage in [Builder routing](../CONTEXT.md) and read only the inputs it names.
 
 For a fix or an addition to a finished tool, open its status, then [07 Debug, after promotion](../07_debug/CONTEXT.md#after-promotion).
 
