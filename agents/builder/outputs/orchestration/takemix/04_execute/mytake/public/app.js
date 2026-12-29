@@ -250,7 +250,7 @@
       status.textContent = strings.connectFailed || "";
     }
     renderShareView();
-    if (signedIn) reel.restore();
+    if (signedIn) reel.restore(byId(shared && shared.ok === true ? "reel-by-shared" : "reel-by-paste"));
     else reel.hide();
     if (focusTarget === "heading" && signedIn) {
       if (signedInHeading) signedInHeading.focus();
@@ -382,7 +382,7 @@
     saveStored(shared);
     copyStatus.textContent = strings.textAdded || "";
     renderShareView();
-    reel.send(text);
+    reel.send(text, byId("reel-by-paste"));
   });
 
   useShared.addEventListener("click", () => {
@@ -396,7 +396,7 @@
       return;
     }
     copyStatus.textContent = "";
-    reel.send(send);
+    reel.send(send, byId("reel-by-shared"));
   });
 
   tryAgain.addEventListener("click", () => {

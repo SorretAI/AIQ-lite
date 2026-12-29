@@ -2,13 +2,30 @@
 (() => {
   const POLL_MS = 2000;
   const TRIES = 3;
+  const MAX_PASTED = 20000;
+  // These kinds show a page's picture and text, not the video's fields.
+  const PAGE_KINDS = ["news", "blog", "page", "post"];
 
   function create({ strings, buttons, changed }) {
     const byId = (id) => document.getElementById(id);
+    const box = byId("reel-box");
     const status = byId("reel-status");
+    const paste = byId("reel-paste");
+    const pasteText = byId("reel-paste-text");
+    const saveText = byId("save-text");
     const result = byId("reel-result");
-    const fields = ["reel-title", "reel-author", "reel-hook", "reel-transcript"].map(byId);
+    const heading = byId("reel-heading");
+    const page = byId("reel-page");
+    const video = byId("reel-video");
+    const picked = byId("reel-picked");
+    const [title, author, date, text, hook, length, transcript] =
+      ["title", "author", "date", "text", "hook", "length", "transcript"].map((name) => byId(`reel-${name}`));
+    const anchor = byId("reel-link");
+    const picture = byId("reel-picture");
     const points = byId("reel-points");
+    const allButtons = [...buttons, saveText];
+    // What Save text goes with: the reel's own link, else the text sent last.
+    let link = "";
     // Every new link, restore and hide gets a number; answers for an older number are dropped.
     let turn = 0;
     let timer;
@@ -23,7 +40,7 @@
 
     function setWorking(value) {
       working = value;
-      for (const button of buttons) {
+      for (const button of allButtons) {
         if (value) button.setAttribute("aria-disabled", "true");
         else button.removeAttribute("aria-disabled");
       }
@@ -31,8 +48,19 @@
 
     function clearResult() {
       result.hidden = true;
-      for (const field of fields) field.textContent = "";
+      heading.textContent = strings.reelHeading;
+      for (const field of [title, author, date, text, hook, length, transcript, anchor, picture]) field.textContent = "";
+      anchor.removeAttribute("href");
+      picture.removeAttribute("href");
       points.replaceChildren();
+      page.hidden = true;
+      video.hidden = false;
+      picked.hidden = false;
+    }
+
+    function clearPaste() {
+      paste.hidden = true;
+      pasteText.value = "";
     }
 
     function reset() {
@@ -42,6 +70,8 @@
       lost = 0;
       setWorking(false);
       status.textContent = "";
+      link = "";
+      clearPaste();
       clearResult();
       changed();
     }
@@ -53,19 +83,59 @@
       changed();
     }
 
-    function show(reel) {
-      const [title, author, hook, transcript] = fields;
-      title.textContent = reel.title || strings.emptyField;
-      author.textContent = reel.author || strings.emptyField;
-      hook.textContent = reel.hook || strings.emptyField;
-      transcript.textContent = reel.transcript || strings.reel_no_speech;
-      points.replaceChildren(...(reel.points || []).map((point) => {
+    function setLink(element, address, words) {
+      const web = /^https?:/i.test(address || "");
+      if (web) element.setAttribute("href", address);
+      else element.removeAttribute("href");
+      element.textContent = web ? words : strings.notGiven;
+    }
+
+    function show(reel, failed) {
+      const kind = has(`kind_${reel.kind}`) ? strings[`kind_${reel.kind}`] : "";
+      heading.textContent = [kind, reel.site].filter(Boolean).join(" · ") || strings.reelHeading;
+      title.textContent = reel.title || strings.notGiven;
+      author.textContent = reel.author || strings.notGiven;
+      date.textContent = reel.date || strings.notGiven;
+      setLink(anchor, reel.link, reel.link);
+      setLink(picture, reel.picture, strings.reelOpenPicture);
+      text.textContent = reel.text || strings.notGiven;
+      const tooLong = reel.note === "too_long_for_transcript";
+      // Only a video that was listened to can have "no speech": not after a failure, a long video or pasted text.
+      const unheard = Boolean(failed || tooLong || reel.text);
+      hook.textContent = reel.hook || strings.notGiven;
+      const list = reel.points && reel.points.length ? reel.points : [strings.notGiven];
+      points.replaceChildren(...list.map((point) => {
         const item = document.createElement("li");
         item.textContent = point;
         return item;
       }));
+      const seconds = Math.round(reel.seconds);
+      length.textContent = seconds > 0
+        ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`
+        : strings.notGiven;
+      transcript.textContent = reel.transcript
+        || (tooLong ? say("too_long_for_transcript") : unheard ? strings.notGiven : strings.reel_no_speech);
+      const isPage = PAGE_KINDS.includes(reel.kind);
+      page.hidden = !isPage && !reel.text;
+      video.hidden = isPage || Boolean(failed && !reel.kind);
+      picked.hidden = unheard;
       result.hidden = false;
+    }
+
+    function done(reel) {
+      clearPaste();
+      show(reel);
       finish(strings.reelDone);
+    }
+
+    // A failed answer to POST, poll or restore.
+    function failed(data) {
+      if (data.reel) show(data.reel, true);
+      if (data.reason_code === "sign_in_needed") {
+        link = (data.reel && data.reel.link) || link;
+        paste.hidden = !link;
+      }
+      finish(say(data.reason_code));
     }
 
     function wait(mine) {
@@ -93,8 +163,9 @@
       if (code === 200) {
         lost = 0;
         if (data.status === "working") wait(mine);
-        else if (data.status === "done" && data.reel) show(data.reel);
-        else finish(say(data.status === "failed" ? data.reason_code : "stopped"));
+        else if (data.status === "done" && data.reel) done(data.reel);
+        else if (data.status === "failed") failed(data);
+        else finish(say("stopped"));
       } else if (code === 403) {
         finish(say("forbidden"));
       } else if (code === 404) {
@@ -106,37 +177,63 @@
       }
     }
 
-    async function send(text) {
-      if (working || sending) return;
-      reset();
+    // Moved only when needed, so the status line is not taken out of the page for nothing.
+    function stand(place) {
+      if (box.parentNode !== place) place.append(box);
+    }
+
+    // For a link and for pasted text. True when the answer set the status line.
+    async function post(body) {
       const mine = turn;
       sending = true;
       const { code, data } = await ask({
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text })
+        body: JSON.stringify(body)
       });
-      if (mine !== turn) return;
+      if (mine !== turn) return false;
       sending = false;
       // No such route here (MyTake opened online): the button only does what it did before.
-      if (code === 404) return changed();
+      if (code === 404) {
+        changed();
+        return false;
+      }
       if (code === 200 && data.status === "working") wait(mine);
-      else if (data.status === "failed") finish(say(data.reason_code));
+      else if (data.status === "failed") failed(data);
       else finish(say(data.error || data.status));
+      return true;
     }
 
-    // After a reload or a sign-in. Says nothing unless there is a reel to speak of.
-    async function restore() {
+    async function send(value, place) {
       if (working || sending) return;
       reset();
+      stand(place);
+      link = value;
+      if (await post({ text: value })) status.scrollIntoView?.({ block: "nearest" });
+    }
+
+    // The pasted text stays until the save has worked (done) or the reel is left (reset).
+    saveText.addEventListener("click", () => {
+      if (working || sending) return;
+      const pasted = pasteText.value;
+      if (pasted.trim() === "") status.textContent = strings.pasteFirst;
+      else if (Array.from(pasted).length > MAX_PASTED) status.textContent = say("pasted_too_long");
+      else post({ text: link, pasted });
+    });
+
+    // After a reload or a sign-in. Says nothing unless there is a reel to speak of.
+    async function restore(place) {
+      if (working || sending) return;
+      reset();
+      stand(place);
       const mine = turn;
       const { code, data } = await ask();
       if (mine !== turn) return;
       if (code === 404) changed();
       if (code !== 200) return;
       if (data.status === "working") wait(mine);
-      else if (data.status === "done" && data.reel) show(data.reel);
-      else if (data.status === "failed") finish(say(data.reason_code));
+      else if (data.status === "done" && data.reel) done(data.reel);
+      else if (data.status === "failed") failed(data);
     }
 
     return {

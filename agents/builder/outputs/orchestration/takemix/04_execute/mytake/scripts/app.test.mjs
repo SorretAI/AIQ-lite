@@ -1111,3 +1111,289 @@ test("U4 where the reel route answers 404, use-shared is hidden and Use this sta
   await useShared(late);
   assert.equal(late.elements["use-shared"].hidden, true);
 });
+
+const reelDone = (reel) => ({ status: "done", reel });
+const restored = (reel, options) => start(route({ get: [reelDone(reel)] }), options);
+const el = (app, id) => app.elements[id];
+const textOf = (app, id) => app.elements[id].textContent;
+const href = (app, id) => app.elements[id].getAttribute("href");
+
+test("R1c-C1 the first line of the result says the kind and the site", async () => {
+  const strings = loadStrings();
+  for (const lang of ["en", "es"]) {
+    for (const kind of ["news", "blog", "page", "post", "reel", "video"]) {
+      const app = await restored({ ...REEL, kind, site: "example.com" }, { language: lang });
+      assert.equal(textOf(app, "reel-heading"), `${strings[lang][`kind_${kind}`]} · example.com`, `${lang} ${kind}`);
+    }
+    const old = await restored(REEL, { language: lang });
+    assert.equal(textOf(old, "reel-heading"), strings[lang].reelHeading, lang);
+  }
+  assert.equal(textOf(await restored({ ...REEL, kind: "news", site: "example.com" }), "reel-heading"), "News · example.com");
+  assert.equal(textOf(await restored({ ...REEL, kind: "blog" }), "reel-heading"), "Blog post");
+  assert.equal(textOf(await restored({ ...REEL, kind: "constructor", site: "example.com" }), "reel-heading"), "example.com");
+});
+
+const NEWS = {
+  kind: "news",
+  link: "https://example.com/story",
+  site: "example.com",
+  title: "Library tries a robot dog",
+  author: "",
+  date: "2026-12-29",
+  picture: "https://example.com/dog.jpg",
+  text: "A library tries a robot dog."
+};
+
+test("R1c-C2 a page shows its fields and text, and not given for what is missing", async () => {
+  const app = await restored(NEWS);
+  assert.equal(textOf(app, "reel-title"), NEWS.title);
+  assert.equal(textOf(app, "reel-author"), "not given");
+  assert.equal(textOf(app, "reel-date"), NEWS.date);
+  assert.equal(textOf(app, "reel-text"), NEWS.text);
+  assert.equal(textOf(app, "reel-link"), NEWS.link);
+  assert.equal(href(app, "reel-link"), NEWS.link);
+  assert.equal(textOf(app, "reel-picture"), "Open the picture");
+  assert.equal(href(app, "reel-picture"), NEWS.picture);
+  assert.equal(el(app, "reel-page").hidden, false);
+  assert.equal(el(app, "reel-video").hidden, true);
+
+  const bare = await restored({ kind: "page" });
+  for (const id of ["reel-title", "reel-author", "reel-date", "reel-text", "reel-link", "reel-picture"]) {
+    assert.equal(textOf(bare, id), "not given", id);
+  }
+  assert.equal(href(bare, "reel-link"), null);
+});
+
+test("R1c-C2 hostile text stays text and only web addresses become links", async () => {
+  const hostile = '<img src=x onerror="alert(1)">';
+  const app = await restored({ ...NEWS, title: hostile, site: hostile, text: hostile });
+  assert.equal(textOf(app, "reel-title"), hostile);
+  assert.equal(textOf(app, "reel-text"), hostile);
+  assert.equal(textOf(app, "reel-heading"), `News · ${hostile}`);
+
+  const script = await restored({ ...NEWS, link: "javascript:alert(1)", picture: "javascript:alert(2)" });
+  for (const id of ["reel-link", "reel-picture"]) {
+    assert.equal(href(script, id), null, id);
+    assert.equal(textOf(script, id), "not given", id);
+  }
+  assert.doesNotMatch(indexHtml, /<img\b/i);
+});
+
+test("R1c-C2 a video shows its length, hook, points and transcript", async () => {
+  const app = await restored({ ...REEL, kind: "video", seconds: 82 });
+  assert.equal(textOf(app, "reel-length"), "1:22");
+  assert.equal(textOf(app, "reel-hook"), REEL.hook);
+  assert.deepEqual(el(app, "reel-points").children.map((item) => item.textContent), REEL.points);
+  assert.equal(textOf(app, "reel-transcript"), REEL.transcript);
+  assert.equal(el(app, "reel-video").hidden, false);
+  assert.equal(el(app, "reel-picked").hidden, false);
+  assert.equal(el(app, "reel-page").hidden, true);
+
+  const long = await restored({ kind: "video", seconds: 1260, note: "too_long_for_transcript" });
+  assert.equal(textOf(long, "reel-length"), "21:00");
+  assert.equal(textOf(long, "reel-transcript"), loadStrings().en.reel_too_long_for_transcript);
+  assert.equal(el(long, "reel-picked").hidden, true);
+
+  const bare = await restored({ kind: "reel", seconds: null, points: [] });
+  assert.equal(textOf(bare, "reel-length"), "not given");
+  assert.deepEqual(el(bare, "reel-points").children.map((item) => item.textContent), ["not given"]);
+});
+
+const WALL_REEL = { kind: "post", site: "example.com", link: "https://example.com/posts/1" };
+const WALL = { status: "failed", reason_code: "sign_in_needed", reel: WALL_REEL };
+const BARE_WALL = { status: "failed", reason_code: "sign_in_needed" };
+
+test("R1c-C3 a wall with nothing read shows neither the page nor the video part", async () => {
+  const reel = { kind: "", site: "facebook.com", link: "https://facebook.com/example", title: "", transcript: "", points: [] };
+  const app = await start(route({ get: [{ ...WALL, reel }] }));
+  assert.equal(textOf(app, "reel-heading"), "facebook.com");
+  assert.equal(textOf(app, "reel-title"), "not given");
+  assert.equal(textOf(app, "reel-link"), reel.link);
+  assert.equal(el(app, "reel-paste").hidden, false);
+  assert.equal(el(app, "reel-page").hidden, true);
+  assert.equal(el(app, "reel-video").hidden, true);
+});
+
+test("R1c-C3 a wall after a video's details shows the length and no transcript", async () => {
+  const reel = { ...WALL_REEL, kind: "video", title: "A clip", seconds: 82, transcript: "" };
+  const app = await start(route({ get: [{ ...WALL, reel }] }));
+  assert.equal(textOf(app, "reel-length"), "1:22");
+  assert.equal(textOf(app, "reel-transcript"), "not given");
+  assert.equal(el(app, "reel-video").hidden, false);
+  assert.equal(el(app, "reel-picked").hidden, true);
+});
+
+test("R1c-C2 pasted text for a video is shown, without No speech found", async () => {
+  const app = await restored({ ...WALL_REEL, kind: "video", text: "my words", transcript: "" });
+  assert.equal(textOf(app, "reel-text"), "my words");
+  assert.equal(el(app, "reel-page").hidden, false);
+  assert.equal(textOf(app, "reel-transcript"), "not given");
+  assert.equal(el(app, "reel-picked").hidden, true);
+});
+
+test("R1c-C2 a video that was listened to and has no speech says so", async () => {
+  const app = await restored({ ...REEL, kind: "video", transcript: "" });
+  assert.equal(textOf(app, "reel-transcript"), loadStrings().en.reel_no_speech);
+  assert.equal(el(app, "reel-picked").hidden, false);
+});
+
+// POST answers in order; the last one repeats.
+const inTurn = (...answers) => () => {
+  const next = answers.length > 1 ? answers.shift() : answers[0];
+  return typeof next === "function" ? next() : next;
+};
+
+async function save(app, text) {
+  if (text !== undefined) el(app, "reel-paste-text").value = text;
+  await el(app, "save-text").dispatch("click");
+  await app.flush();
+}
+
+const bodies = (api) => posts(api).map((call) => JSON.parse(call.init.body));
+
+test("R1c-C3 a sign-in wall offers the paste box, and Save text sends it with the link", async () => {
+  const api = route({
+    post: inTurn(WALL, WORKING),
+    get: [{ status: "none" }, reelDone({ ...WALL_REEL, text: "pasted words" })]
+  });
+  const app = await start(api);
+  await use(app);
+  assert.equal(line(app), loadStrings().en.reel_sign_in_needed);
+  assert.equal(el(app, "reel-paste").hidden, false);
+  assert.equal(el(app, "reel-result").hidden, false);
+  assert.equal(textOf(app, "reel-heading"), "Post · example.com");
+  assert.equal(textOf(app, "reel-text"), "not given");
+
+  await save(app, "pasted words");
+  assert.deepEqual(bodies(api)[1], { text: WALL_REEL.link, pasted: "pasted words" });
+  for (const id of ["use-paste", "use-shared", "save-text"]) {
+    assert.equal(el(app, id).getAttribute("aria-disabled"), "true", id);
+  }
+  assert.equal(line(app), loadStrings().en.reelWorking);
+  assert.equal(el(app, "reel-paste").hidden, false);
+  await save(app);
+  assert.equal(posts(api).length, 2, "off while working");
+
+  await app.poll();
+  assert.equal(textOf(app, "reel-text"), "pasted words");
+  assert.equal(el(app, "reel-paste").hidden, true);
+  assert.equal(el(app, "reel-paste-text").value, "");
+  assert.equal(el(app, "save-text").getAttribute("aria-disabled"), null);
+});
+
+test("R1c-C3 without a reel the sent text is used; empty and too long text send nothing", async () => {
+  const api = route({ post: inTurn(BARE_WALL, WORKING) });
+  const app = await start(api);
+  await use(app, "look https://example.com/p");
+  assert.equal(el(app, "reel-paste").hidden, false);
+  await save(app, " \n ");
+  assert.equal(line(app), loadStrings().en.pasteFirst);
+  await save(app, "x".repeat(20001));
+  assert.equal(line(app), loadStrings().en.reel_pasted_too_long);
+  assert.equal(posts(api).length, 1);
+  const full = "\u{1F600}".repeat(20000);
+  await save(app, full);
+  assert.deepEqual(bodies(api)[1], { text: "look https://example.com/p", pasted: full });
+});
+
+test("R1c-C3 pasted text stays until the save has worked", async () => {
+  const off503 = { http: 503, body: { error: "helper_off" } };
+  const refused = { status: "failed", reason_code: "paste_refused" };
+  const api = route({
+    post: inTurn(WALL, off503, refused, WORKING),
+    get: [{ status: "none" }, refused]
+  });
+  const app = await start(api);
+  await use(app);
+  const kept = (code) => {
+    assert.equal(line(app), loadStrings().en[`reel_${code}`]);
+    assert.equal(el(app, "reel-paste").hidden, false, code);
+    assert.equal(el(app, "reel-paste-text").value, "my words", code);
+  };
+  await save(app, "my words");
+  kept("helper_off");
+  await save(app);
+  kept("paste_refused");
+  await save(app);
+  await app.poll();
+  kept("paste_refused");
+  assert.deepEqual(bodies(api).slice(1), Array(3).fill({ text: WALL_REEL.link, pasted: "my words" }));
+});
+
+test("R1c-C3 Clear, sign out and a new link empty the paste part, and a reload brings it back", async () => {
+  for (const id of ["clear-shared", "sign-out", "use-paste"]) {
+    const api = route({ post: inTurn(WORKING), get: [WALL] });
+    const app = await start(api);
+    assert.equal(line(app), loadStrings().en.reel_sign_in_needed);
+    assert.equal(el(app, "reel-paste").hidden, false);
+    el(app, "reel-paste-text").value = "my words";
+    if (id === "use-paste") await use(app);
+    else await el(app, id).dispatch("click");
+    await app.flush();
+    assert.equal(el(app, "reel-paste").hidden, true, id);
+    assert.equal(el(app, "reel-paste-text").value, "", id);
+  }
+  const api = route({ get: [WALL] });
+  const app = await start(api);
+  await save(app, "my words");
+  assert.deepEqual(bodies(api), [{ text: WALL_REEL.link, pasted: "my words" }]);
+});
+
+test("R1c-C3 a late answer to a save after Clear is not shown", async () => {
+  const late = gate();
+  const api = route({ post: async () => (await late.promise, WORKING), get: [WALL] });
+  const app = await start(api);
+  await save(app, "my words");
+  await el(app, "clear-shared").dispatch("click");
+  late.release();
+  await app.flush();
+  assert.equal(line(app), "");
+  assert.equal(el(app, "reel-paste").hidden, true);
+  assert.equal(el(app, "reel-result").hidden, true);
+  assert.equal(await app.poll(), 0);
+});
+
+test("R1c-C4 the progress stands under the button that was pressed", async () => {
+  const within = (app, id) => (el(app, id).children || []).includes(el(app, "reel-box"));
+  const item = { title: "", text: LINK, url: "" };
+
+  const upper = await startShared(item);
+  assert.equal(within(upper, "reel-by-shared"), true, "a restore with a shared item");
+  await useShared(upper);
+  assert.equal(within(upper, "reel-by-shared"), true);
+  assert.equal(within(upper, "reel-by-paste"), false);
+
+  const lower = await start(route({}));
+  await use(lower);
+  assert.equal(within(lower, "reel-by-paste"), true);
+  assert.equal(within(lower, "reel-by-shared"), false);
+
+  const moved = await startShared(item);
+  await use(moved);
+  assert.equal(within(moved, "reel-by-paste"), true);
+
+  assert.match(indexHtml, /<button id="clear-shared"[^>]*>[^<]*<\/button>\s*<\/p>\s*<div id="reel-by-shared">/);
+  assert.match(indexHtml, /<button id="use-paste"[^>]*>[^<]*<\/button><\/p>\s*<div id="reel-by-paste">/);
+});
+
+test("R1c-C5 every new code has its own plain line in English and Spanish", async () => {
+  const added = ["no_link", "address_refused", "page_timeout", "not_a_page", "sign_in_needed", "paste_refused"];
+  const strings = loadStrings();
+  for (const lang of ["en", "es"]) {
+    const lines = Object.entries(strings[lang]).filter(([key]) => key.startsWith("reel_")).map(([, value]) => value);
+    assert.equal(new Set(lines).size, lines.length, lang);
+    for (const code of added) {
+      const failed = { status: "failed", reason_code: code };
+      const posted = await start(route({ post: failed }), { language: lang });
+      await use(posted);
+      assert.equal(line(posted), strings[lang][`reel_${code}`], `${lang} POST ${code}`);
+      const got = await start(route({ get: [{ status: "none" }, failed] }), { language: lang });
+      await use(got);
+      await got.poll();
+      assert.equal(line(got), strings[lang][`reel_${code}`], `${lang} GET ${code}`);
+    }
+    const none = await start(route({ post: { status: "no_link" } }), { language: lang });
+    await use(none);
+    assert.equal(line(none), strings[lang].reel_no_link, lang);
+  }
+});

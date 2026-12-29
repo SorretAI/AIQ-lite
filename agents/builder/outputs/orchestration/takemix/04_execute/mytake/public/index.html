@@ -45,26 +45,56 @@
         <button id="copy-shared" type="button" data-string="copyArrived">Copy what arrived</button>
         <button id="clear-shared" type="button" data-string="clear">Clear</button>
       </p>
+      <div id="reel-by-shared"></div>
       <label for="paste-text" data-string="pasteLabel">Paste a link or text</label>
       <textarea id="paste-text" name="paste-text"></textarea>
       <p><button id="use-paste" type="button" data-string="useThis">Use this</button></p>
-      <p id="reel-status" role="status"></p>
-      <section id="reel-result" hidden>
-        <h2 data-string="reelHeading">Your reel</h2>
-        <p data-string="reelPicked">Picked from the transcript</p>
-        <dl>
-          <dt data-string="fieldTitle">Title</dt>
-          <dd id="reel-title" class="raw"></dd>
-          <dt data-string="reelAuthor">Author</dt>
-          <dd id="reel-author" class="raw"></dd>
-          <dt data-string="reelHook">Hook</dt>
-          <dd id="reel-hook" class="raw"></dd>
-          <dt data-string="reelPoints">Main points</dt>
-          <dd><ul id="reel-points" class="raw"></ul></dd>
-          <dt data-string="reelTranscript">Transcript</dt>
-          <dd id="reel-transcript" class="raw"></dd>
-        </dl>
-      </section>
+      <div id="reel-by-paste">
+        <div id="reel-box">
+          <p id="reel-status" role="status"></p>
+          <section id="reel-paste" hidden>
+            <label for="reel-paste-text" data-string="reelPasteLabel">Open the link yourself, copy its text and paste it here</label>
+            <textarea id="reel-paste-text" name="reel-paste-text"></textarea>
+            <p><button id="save-text" type="button" data-string="saveText">Save text</button></p>
+          </section>
+          <section id="reel-result" hidden>
+            <h2 id="reel-heading" data-string="reelHeading">Your reel</h2>
+            <dl>
+              <dt data-string="fieldTitle">Title</dt>
+              <dd id="reel-title" class="raw"></dd>
+              <dt data-string="reelAuthor">Author</dt>
+              <dd id="reel-author" class="raw"></dd>
+              <dt data-string="reelDate">Date</dt>
+              <dd id="reel-date" class="raw"></dd>
+              <dt data-string="fieldLink">Link</dt>
+              <dd><a id="reel-link" target="_blank" rel="noopener noreferrer"></a></dd>
+            </dl>
+            <dl id="reel-page" hidden>
+              <dt data-string="reelPicture">Picture</dt>
+              <dd><a id="reel-picture" target="_blank" rel="noopener noreferrer"></a></dd>
+              <dt data-string="fieldText">Text</dt>
+              <dd id="reel-text" class="raw"></dd>
+            </dl>
+            <div id="reel-video">
+              <div id="reel-picked">
+                <p data-string="reelPicked">Picked from the transcript</p>
+                <dl>
+                  <dt data-string="reelHook">Hook</dt>
+                  <dd id="reel-hook" class="raw"></dd>
+                  <dt data-string="reelPoints">Main points</dt>
+                  <dd><ul id="reel-points" class="raw"></ul></dd>
+                </dl>
+              </div>
+              <dl>
+                <dt data-string="reelLength">Length</dt>
+                <dd id="reel-length" class="raw"></dd>
+                <dt data-string="reelTranscript">Transcript</dt>
+                <dd id="reel-transcript" class="raw"></dd>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </div>
       <section id="checks-section">
         <h2 data-string="checksHeading">Checks</h2>
         <p><button id="check-caller" type="button" data-string="checkCaller">Check caller address</button></p>
