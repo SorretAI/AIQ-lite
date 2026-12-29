@@ -4,19 +4,17 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 02_contract | none, nothing is building | Claude Code, started by Luisfe | Settle the open questions about the search, media and browser tools (rows 100 to 107 in [decisions](decisions.md#the-remix-flow)) with Luisfe. Then revise the [contract](02_contract/mytake-contract.md), the [spec](01_init/mytake-tool-spec.md) and the [plan](03_resolve/mytake-plan.md) for your approval, together with [step 01](04_execute/receipts/step-01.md) |
+| 02_contract | none, nothing is building | Owner | Read the revised [contract](02_contract/mytake-contract.md) and answer `approve`, `revise` or `hold` |
 
-Luisfe's "Only the idea" (no original footage) is in as [row 99](decisions.md#the-remix-flow). Two readings still to confirm: "My style" and the promo button's page.
-
-When the revised contract is ready, one answer may cover all four: `approve`, `revise` or `hold`. Each is recorded as its own line under Decisions. Merging the tidy-up pull request only keeps the files.
+One answer may cover the [blueprint and spec](01_init/CONTEXT.md), the contract, the [plan](03_resolve/mytake-plan.md) and [step 01](04_execute/receipts/step-01.md). Each is recorded as its own line under Decisions. Luisfe's answers of 29 December are rows 108 to 119 in [decisions](decisions.md#the-remix-flow). One architect's limit differs from Luisfe's words: AI pictures of real people are drawn, not realistic.
 
 ## Stages
 
 | Stage | State |
 |---|---|
-| 01_init | scope approved earlier; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) rewritten around the remix flow, to be revised with the contract |
-| 02_contract | sent back twice; the [contract](02_contract/mytake-contract.md) does not cover rows 100 to 107 yet |
-| 03_resolve | waiting for the contract: [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
+| 01_init | scope approved earlier; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) revised with the search, the truth check and the tools. Waiting for the owner |
+| 02_contract | revised after being sent back twice; the [contract](02_contract/mytake-contract.md) now covers rows 86 to 119. Waiting for the owner |
+| 03_resolve | [plan](03_resolve/mytake-plan.md) with steps 02 to 15 and a [prompt](03_resolve/opencode-prompt.md) for OpenCode without a screen. Waiting for the owner, after the contract |
 | 04_execute | paused after step 01; code written before the contract was approved |
 | 05_test, 06_run, 07_debug | not started |
 
@@ -46,15 +44,18 @@ Merges approve single steps inside 04_execute: yes
 | [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Needs your approval after the contract. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
 | 02 | todo | | Share in and small fixes. Fixes B002 to B007 first. Sheet not written yet |
-| 03 | todo | | Read the article. Sheet not written yet |
-| 04 | todo | | Your angle and the draft. Sheet not written yet |
-| 05 | todo | | New picture. Sheet not written yet |
-| 06 | todo | | Landing page online with promo and counts screen. Sheet not written yet |
-| 07 | todo | | Share out. Sheet not written yet |
-| 08 | todo | | Home helper. Milestone 2. Sheet not written yet |
+| 03 | todo | | Helper and search. Sheet not written yet |
+| 04 | todo | | Read, other angles, truth check. Sheet not written yet |
+| 05 | todo | | Your angle and the draft. Sheet not written yet |
+| 06 | todo | | New picture. Sheet not written yet |
+| 07 | todo | | Landing page online with promo and counts screen. Sheet not written yet |
+| 08 | todo | | Share out. Sheet not written yet |
 | 09 | todo | | Fetch and transcript. Milestone 2. Sheet not written yet |
-| 10 | todo | | Script and scenes. Milestone 2. Sheet not written yet |
+| 10 | todo | | Script and reusable footage. Milestone 2. Sheet not written yet |
 | 11 | todo | | New video, page and share. Milestone 2. Sheet not written yet |
+| 12 | todo | | Picture to video. Milestone 2. Sheet not written yet |
+
+Steps 13 to 15 (milestone 3) are only outlined in the [plan](03_resolve/mytake-plan.md#milestone-3-your-own-media-machine-then-grow-and-sell).
 
 ## Code check, 29 December
 

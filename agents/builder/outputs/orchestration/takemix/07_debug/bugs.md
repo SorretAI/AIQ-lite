@@ -20,8 +20,8 @@ The fix details and test IDs for B002 to B007 are in the [archived step 02 sheet
 
 ## Fix loop
 
-1. One bug at a time. Paste the bug prompt from the [OpenCode prompt file](../03_resolve/opencode-prompt.md#bug-prompt).
-2. The branch is `opencode/mytake-fix-<id>`, made from `origin/master`.
-3. Write a failing test first and show that it fails. Then fix the code. Then show that all tests pass.
-4. Never change an old test to hide the bug. If the old test is wrong, say so and stop.
-5. Set the row to `fixed`, commit, push the branch and stop. Claude opens the pull request. Luisfe checks it and merges.
+1. One bug at a time. Claude starts OpenCode with the [repair prompt](../03_resolve/opencode-prompt.md#repair-prompt), in the MyTake workspace.
+2. OpenCode writes a failing test first and shows that it fails. Then it fixes the code and shows that all tests pass.
+3. Never change an old test to hide the bug. If the old test is wrong, say so and stop.
+4. Claude runs the tests again, commits with `jj` and has a different agent review it.
+5. Claude sets the row to `fixed`. After Luisfe's yes, Claude pushes and opens the pull request. Luisfe checks it and merges.

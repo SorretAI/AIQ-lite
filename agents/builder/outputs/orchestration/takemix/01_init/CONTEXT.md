@@ -8,6 +8,6 @@ stage: 01_init
 
 **Files here.** [Blueprint](mytake-blueprint.md): what it is and for whom. [Tool spec](mytake-tool-spec.md): the five parts.
 
-**State.** The scope was approved on 28 December 2026. On 29 December the blueprint and spec were rewritten around the remix flow. They wait with the contract.
+**State.** The scope was approved on 28 December 2026. On 29 December the blueprint and spec were rewritten around the remix flow, then revised with the search, the truth check and your tools. They wait with the contract.
 
 **Your decision.** Answer together with [02_contract](../02_contract/CONTEXT.md), on the [status page](../STATUS.md).

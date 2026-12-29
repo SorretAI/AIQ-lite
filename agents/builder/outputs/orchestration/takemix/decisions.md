@@ -146,45 +146,57 @@ Chosen on 29 December, after reading the first contract.
 | 97 | 29 Dec | An article becomes a live landing page in the first milestone. | open: architect's choice, waits with the contract | [blueprint](01_init/mytake-blueprint.md#milestones) |
 | 98 | 29 Dec | The new video has words on screen. A voice is optional later, TBD. | open: architect's choice, waits with the contract | [contract](02_contract/mytake-contract.md#3-input--output-contract) |
 | 99 | 29 Dec | Asked "Use clips of the original reel in your new video?", Luisfe chose "Only the idea": no original footage in the new video; it uses only the idea, with credit. | current | [contract](02_contract/mytake-contract.md#2-single-responsibility--transformation), [blueprint](01_init/mytake-blueprint.md#flow-2-a-reel) |
-| 100 | 29 Dec | Before the person adds their angle, MyTake searches the web for other angles on the story and for footage. | current, not in the contract yet | next contract revision |
-| 101 | 29 Dec | The search also helps the person see whether a story or reel is real. | current, not in the contract yet | next contract revision |
-| 102 | 29 Dec | More picture and video services join Cloudflare, for example fal.ai. Pictures can become videos. | current, not in the contract yet | next contract revision |
-| 103 | 29 Dec | Graphics also come from code, with Lobster and C++ libraries. | current, not in the contract yet | next contract revision |
-| 104 | 29 Dec | Later, MyTake starts a rented GPU and runs a ComfyUI workflow without a screen to make pictures and videos. | current, not in the contract yet | next contract revision |
-| 105 | 29 Dec | A browser run by a program, and Luisfe's other existing tools, join the app step by step. | current, not in the contract yet | next contract revision |
-| 106 | 29 Dec | Pictures start with simple Cloudflare generation. Other services follow, chosen for cost, for example Hugging Face, MuAPI or fal.ai. | current, not in the contract yet | next contract revision |
-| 107 | 29 Dec | The rented GPU part (row 104) still has to be built and comes later. ComfyUI, SwarmUI and Pinokio are the options. | current, not in the contract yet | next contract revision |
+| 100 | 29 Dec | Before the person adds their angle, MyTake searches the web for other angles on the story and for footage. | current | [plan](03_resolve/mytake-plan.md#order-and-dependencies) |
+| 101 | 29 Dec | The search also helps the person see whether a story or reel is real. | current | [contract](02_contract/mytake-contract.md#3-input--output-contract) |
+| 102 | 29 Dec | More picture and video services join Cloudflare, for example fal.ai. Pictures can become videos. | current | [contract](02_contract/mytake-contract.md#tool-requests) |
+| 103 | 29 Dec | Graphics also come from code, with Lobster and C++ libraries. | current | [plan](03_resolve/mytake-plan.md#order-and-dependencies) |
+| 104 | 29 Dec | Later, MyTake starts a rented GPU and runs a ComfyUI workflow without a screen to make pictures and videos. | current | [plan](03_resolve/mytake-plan.md#order-and-dependencies) |
+| 105 | 29 Dec | A browser run by a program, and Luisfe's other existing tools, join the app step by step. | current | [plan](03_resolve/mytake-plan.md#your-tools-joined-step-by-step) |
+| 106 | 29 Dec | Pictures start with simple Cloudflare generation. Other services follow, chosen for cost, for example Hugging Face, MuAPI or fal.ai. | current | [contract](02_contract/mytake-contract.md#interface-rules) |
+| 107 | 29 Dec | The rented GPU part (row 104) still has to be built and comes later. ComfyUI, SwarmUI and Pinokio are the options. | current | [plan](03_resolve/mytake-plan.md#order-and-dependencies) |
+| 108 | 29 Dec | The tools run on Luisfe's own computer first, which has to be on. The helper can move to a rented server later. | current | [contract](02_contract/mytake-contract.md#1-runtime--toolchain) |
+| 109 | 29 Dec | Luisfe's tools stay private. The public app only describes what it sends and gets back. | current | [contract](02_contract/mytake-contract.md#tool-requests) |
+| 110 | 29 Dec | The truth check shows evidence with links and says "not confirmed", never "fake". Luisfe decides what to publish. | current | [contract](02_contract/mytake-contract.md#2-single-responsibility--transformation) |
+| 111 | 29 Dec | Real people are allowed. In Luisfe's words: "we can do real people why not, we are doing them a favour by spreading news, so there is no harm there plus the sources are already published". The architect limits AI pictures of them to a drawn style (see [Recommended](#recommended-not-confirmed)). | current | [contract](02_contract/mytake-contract.md#2-single-responsibility--transformation) |
+| 112 | 29 Dec | Found footage and pictures are copied only when the license allows reuse. The rest is linked. | current | [contract](02_contract/mytake-contract.md#2-single-responsibility--transformation) |
+| 113 | 29 Dec | Paid services stay off, with a daily limit of 0, until Luisfe picks one. A small daily limit for then is agreed and kept privately. | current | [contract](02_contract/mytake-contract.md#2-single-responsibility--transformation) |
+| 114 | 29 Dec | "My process" means "My style": a saved text about tone and look. | current | [contract](02_contract/mytake-contract.md#3-input--output-contract) |
+| 115 | 29 Dec | The promo button opens the AIQ-Lite page on GitHub until Luisfe picks another. | current | [contract](02_contract/mytake-contract.md#3-input--output-contract) |
+| 116 | 29 Dec | The code from article to page is public. Code for reels and paid features stays unpublished until Luisfe decides, before the reel part starts. | current | [plan](03_resolve/mytake-plan.md#order-and-dependencies) |
+| 117 | 29 Dec | The phone test uses a free `workers.dev` address. Luisfe runs the deploy. | current | [plan](03_resolve/mytake-plan.md#order-and-dependencies) |
+| 118 | 29 Dec | Downloaded originals of reels are deleted after 7 days. | current | [contract](02_contract/mytake-contract.md#5-edge-cases--constraints) |
+| 119 | 29 Dec | The Builder change with exact commits per approval goes to `master` first, by pull request. | current | [Builder rules](../../../rules.md) |
 
 ## Open
 
 | Question | When it must be answered |
 |---|---|
 | Do you approve `02_contract`, `03_resolve` and step 01? | Before step 02 |
-| May the app use a free `workers.dev` address for the phone test? | Step 02 |
-| May the code of milestones 2 and 3 be public? | Before step 08 |
-| Is "My style" (saved tone, look, always and never) what Luisfe meant by "my process"? | Step 04 |
-| Which page does the promo button open? Until chosen, the public AIQ-Lite repository page. | Step 06 |
-| How many days are downloaded originals kept? What is the daily AI cap? | Before steps 09 and 05 |
-| Should the build use extra media tools kept outside this repository? The contract reuses only your image tool's request form and your reel tool's approach. | Steps 05 and 09 |
-| Decision 41 says the $1 pass works on the phone alone, but the reel flow needs a computer and pages need the online site. Which holds? | Milestone 3 |
+| How many free AI texts and pictures a day? | Steps 05 and 06 |
+| Which AI subscription first, and do its terms allow this use? | Step 05 |
+| May the code for reels and paid features be public? | Before step 09 |
+| Which paid service first? | Before step 12 |
+| Decision 41 says the $1 pass works on the phone alone, but searching, pictures and reels need a computer and pages need the online site. Which holds? | Step 15 |
 
 ## Recommended, not confirmed
 
-These are the architect's recommendations. None is a decision of Luisfe's.
+These are the architect's recommendations. None is a decision of Luisfe's. They wait with the contract.
 
-- A home helper on your computer collects jobs from the Worker, so no port is opened and the Worker never downloads videos.
-- "My style", a short saved text added to every AI request, is our reading of "my process".
+- **AI pictures of real people are drawn, never realistic, and no AI voice imitates one.** Luisfe allowed real people because the news about them is already published (row 111). A realistic AI picture is a new scene that nobody published, and readers could take it for news.
+- Pictures and videos made with AI carry a label.
+- The step order 02 to 15, which brings the computer and the search in early.
+- The writing AI proposes the search words, in English or Spanish. The keyword tool only adds phrases for English stories.
+- The home helper collects jobs from the Worker, so no port is opened and the Worker never downloads videos.
 - An AI description of the publisher's picture may feed the new picture's prompt.
-- "Copy picture prompt" covers pictures without Cloudflare.
-- At least two promo versions and an owner counts screen are in step 06.
+- "Copy picture prompt" covers pictures without a service, and a copied prompt covers writing without a connected AI.
+- At least two promo versions and an owner counts screen are in step 07.
 - The person can edit the video's script, scenes and cover picture and remake it.
 - An article becomes a live page in milestone 1 (row 97), and the new video has words on screen (row 98).
 - Your subscription is used through the company's own unmodified program, for your own use only.
-- A copied prompt is the fallback when no AI is connected.
-- The phone test uses a free `workers.dev` address.
-- Keep one current file for each role and one archive, with nothing deleted. This is Claude's tidy-up, already applied and waiting for Luisfe's yes.
+- OpenCode only writes files and runs tests. Claude commits with `jj`, and pushes after a yes.
+- Keep one current file for each role and one archive, with nothing deleted.
 - Postiz sending comes with a customer's own installation, not with the $1 pass.
-- Hand a customer a copy only after the alpha. The [contract](02_contract/mytake-contract.md#2-single-responsibility--transformation) uses this as the default unless Luisfe decides earlier.
+- Hand a customer a copy only after the alpha.
 
 ## Kept private
 

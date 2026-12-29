@@ -10,14 +10,14 @@ The app folder is [`../mytake/`](../mytake/AGENTS.md). Paths to code, scripts an
 
 ## Rules for a build run
 
-- One step per run. Change only the files the sheet lists, plus [`STATUS.md`](../../STATUS.md), the receipt and `package-lock.json` when the step installs.
+- One step per run. Change only the files the sheet lists, plus the receipt and `package-lock.json` when the step installs.
 - Install only the packages and versions the step names, or the ones already locked (`npm ci`). No other download of code, fonts or pictures.
 - No spending, hosting, posting, live payment or account sign-up unless the sheet says "LUISFE does this". Then Luisfe does it, not you.
 - Secrets are typed by Luisfe. Never print, log, commit or ask to see one. Never open `.dev.vars` or `.env` files. Only Luisfe runs `npm run owner-key`.
-- OpenCode never runs `wrangler login`, `deploy`, `secret`, `delete`, `rollback` or anything with `--remote`. Luisfe runs them.
+- OpenCode runs only `npm ci`, `npm test` and `npm run check`. It never runs `wrangler`, `git` or `jj`. Luisfe runs `wrangler login`, `deploy`, `secret`, `delete`, `rollback` and anything with `--remote`.
 - This repository is public. No prices except the $1 pass, no sales text, no customer details, host names, local paths or private names in any file.
 - Once the app is online, a merged step that adds a migration (database change) needs Luisfe to make a backup, run the remote migration, deploy and test. The sheet of the first online step writes the commands.
-- OpenCode starts and stops the local server only as in [Local server](#local-server).
+- OpenCode starts no server. Whoever checks the step starts and stops it as in [Local server](#local-server).
 - The publisher's photo is not altered or published, and not stored by default. It is shown to the person as reference; an AI description of what it shows may feed the new picture's prompt.
 - Nothing is marked passed that was not run. Never edit a test to make it pass. A later step may change an older test only when its sheet names that test and why.
 - Tests make no outside requests. They replace `fetch` with a fake.
@@ -109,7 +109,7 @@ The app folder's `.gitignore` uses broad name patterns, to keep secrets, network
 | `.DS_Store`, `Thumbs.db`, `desktop.ini`, `.vscode/`, `.idea/`, ends in `.swp`, `.swo` or `~` | Computer and editor files |
 | `node_modules/`, `.wrangler/`, `dist/`, `out/`, `worker-configuration.d.ts` | Installed, generated or scratch files |
 
-Each step's check runs `git status --short --ignored` on the app folder. Lines starting `!!` are ignored files. A file the step needs must not be among them.
+After each step Claude compares the receipt's file list with `jj status`. A file the step needs that is missing there is ignored and must be renamed.
 
 ## Architecture
 
@@ -182,10 +182,11 @@ Levels from low to high: `free`, `pass`, `member`, `builder`, `owner`. `src/acce
 
 **One step.** The pull request that reorganised these files approves no step.
 
-1. OpenCode builds the step on branch `opencode/mytake-step-NN`, runs the checks, marks its row `built` in [`STATUS.md`](../../STATUS.md), pushes and stops.
-2. Luisfe asks Claude to open the pull request.
-3. Claude reviews the step in the pull request description. The reviewer is never the writer. Claude commits nothing to OpenCode's branch; a finding goes back to the writer. Bug fixes get the same review.
-4. Luisfe checks the branch and answers `approve`, `revise` or `hold`. A merge approves that one small step inside 04_execute.
+1. OpenCode writes the step and its receipt in the MyTake workspace, runs the checks and stops.
+2. Claude runs the checks again, commits with `jj` and marks the row `built` in [`STATUS.md`](../../STATUS.md).
+3. A different agent reviews that exact revision. The reviewer is never the writer. A finding goes back to the writer. Bug fixes get the same review.
+4. After Luisfe's yes, Claude pushes and opens the pull request, with the review in its description.
+5. Luisfe checks it and answers `approve`, `revise` or `hold`. A merge approves that one small step inside 04_execute.
 
 **A merge never moves a tool to the next Builder stage.** Moving on (for example from 04_execute to 05_test), and starting milestone 2 or 3, needs Luisfe's written `approve` on an exact commit, recorded under Decisions in [`STATUS.md`](../../STATUS.md). An agent adds that line only after Luisfe answers. No line means no approval.
 
