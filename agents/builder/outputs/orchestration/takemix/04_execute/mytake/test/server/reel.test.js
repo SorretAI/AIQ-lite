@@ -144,6 +144,48 @@ describe("/api/reel", () => {
     expect(calls.every((call) => call.url === HELPER)).toBe(true);
   });
 
+  const link = "https://example.com/post";
+  const save = (pasted, options) => ask("POST", { body: JSON.stringify({ text: link, pasted }), ...options });
+
+  it("R1c-B1 pasted goes on unchanged with its text, and nothing else does", async () => {
+    for (const pasted of ["  words\n", "x".repeat(20000), "\u{1F600}".repeat(20000), "\u0001".repeat(20000)]) {
+      calls.length = 0;
+      expect((await save(pasted)).status, pasted.slice(0, 8)).toBe(200);
+      expect(JSON.parse(calls[0].init.body)).toEqual({ text: link, pasted });
+    }
+    calls.length = 0;
+    await ask("POST", { body: JSON.stringify({ text: link, pasted: "words", extra: "no" }) });
+    expect(JSON.parse(calls[0].init.body)).toEqual({ text: link, pasted: "words" });
+  });
+
+  it("R1c-B1 pasted must be a string of 1 to 20,000 characters", async () => {
+    for (const pasted of ["x".repeat(20001), "", 5, null, ["words"]]) {
+      expect(await save(pasted), String(pasted).slice(0, 20)).toEqual({ status: 400, data: { error: "bad_text" } });
+    }
+    expect(calls).toHaveLength(0);
+  });
+
+  it("R1c-B1 with pasted the address, owner and same-origin checks stay", async () => {
+    expect(await save("words", { base: "https://mytake.example" })).toEqual({ status: 404, data: { error: "not_found" } });
+    for (const token of [null, OTHER]) {
+      expect(await save("words", { token })).toEqual({ status: 403, data: { error: "forbidden" } });
+    }
+    expect(await save("words", { headers: { Origin: "https://evil.example" } }))
+      .toEqual({ status: 403, data: { error: "bad_origin" } });
+    expect(calls).toHaveLength(0);
+  });
+
+  it("R1c-B2 the codes of any link pass through as the helper gave them", async () => {
+    helperSays({ status: "no_link" });
+    expect(await send("words")).toEqual({ status: 200, data: { status: "no_link" } });
+    for (const reason_code of ["no_link", "address_refused", "page_timeout", "not_a_page", "sign_in_needed", "paste_refused"]) {
+      const said = { status: "failed", reason_code };
+      if (reason_code === "sign_in_needed") said.reel = { site: "example.com", link };
+      helperSays(said);
+      expect(await ask("GET"), reason_code).toEqual({ status: 200, data: said });
+    }
+  });
+
   it("R1b-B1 only GET and POST exist", async () => {
     expect((await ask("PUT", { body: "{}" })).status).toBe(404);
     expect(calls).toHaveLength(0);
