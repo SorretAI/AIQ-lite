@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | working; steps 00 and 01 approved, step 02 next |
+| 04_execute | 02, share in and small fixes | Builder | OpenCode builds it from the [sheet](04_execute/steps/02-share-in.md), then a separate review |
 
 ## Stages
 
@@ -13,7 +13,7 @@
 | 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
 | 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119 |
 | 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
-| 04_execute | paused after step 01; code written before the contract was approved |
+| 04_execute | working; steps 00 and 01 approved, step 02 next |
 | 05_test, 06_run, 07_debug | not started |
 
 ## Decisions
@@ -45,7 +45,7 @@ Merges approve single steps inside 04_execute: yes
 |---|---|---|---|
 | [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
-| 02 | todo | | Share in and small fixes. Fixes B002 to B007 first. Sheet not written yet |
+| [02](04_execute/steps/02-share-in.md) | todo | | Share in and small fixes. Fixes B002 to B007 first |
 | 03 | todo | | Helper and search. Sheet not written yet |
 | 04 | todo | | Read, other angles, truth check. Sheet not written yet |
 | 05 | todo | | Your angle and the draft. Sheet not written yet |
