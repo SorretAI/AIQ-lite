@@ -167,10 +167,12 @@ Chosen on 29 December, after reading the first contract.
 | 118 | 29 Dec | Downloaded originals of reels are deleted after 7 days. | current | [contract](02_contract/mytake-contract.md#5-edge-cases--constraints) |
 | 119 | 29 Dec | The Builder change with exact commits per approval goes to `master` first, by pull request. | current | [Builder rules](../../../rules.md) |
 | 120 | 29 Dec | Reels come before articles. | approved with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
-| 121 | 29 Dec | MyTake is used from the computer first, with the phone shown on it. A phone-only version comes later. | approved with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
+| 121 | 29 Dec | MyTake is used from the computer first, with the phone shown on it. A phone-only version comes later. | approved with change 01; "computer first" replaced by 126 | [change 01](02_contract/mytake-contract-change-01.md) |
 | 122 | 29 Dec | The new video is all new (confirms row 99), with the person's own recorded voice. | approved with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
 | 123 | 29 Dec | The code for reels is private. This answers row 116. | approved with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
 | 124 | 29 Dec | Postiz posts after Luisfe's yes: TikTok first, then, with one more yes, Instagram, Facebook and X for one set of accounts. Takes over from "drafts only" in row 38. | approved with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
+| 125 | 29 Dec | "Use this" takes any public web link: news, blog posts, web pages, posts, reels and videos. Videos are downloaded from TikTok, Instagram, Facebook, X and YouTube only. No sign-in and no way around a block. | approved with change 03 | [change 03](02_contract/mytake-contract-change-03.md) |
+| 126 | 29 Dec | Phone first: sharing from the phone is the main way in. | approved with change 03 | [change 03](02_contract/mytake-contract-change-03.md) |
 
 ## Open
 
