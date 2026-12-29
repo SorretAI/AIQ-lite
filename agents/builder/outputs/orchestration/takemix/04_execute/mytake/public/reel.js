@@ -100,8 +100,9 @@
       setLink(picture, reel.picture, strings.reelOpenPicture);
       text.textContent = reel.text || strings.notGiven;
       const tooLong = reel.note === "too_long_for_transcript";
-      // Only a video that was listened to can have "no speech": not after a failure, a long video or pasted text.
-      const unheard = Boolean(failed || tooLong || reel.text);
+      // Only a video that was listened to can have "no speech": not after a failure, a long video, pasted text
+      // or a page that only says it is a video (its length is null).
+      const unheard = Boolean(failed || tooLong || reel.text || reel.seconds === null);
       hook.textContent = reel.hook || strings.notGiven;
       const list = reel.points && reel.points.length ? reel.points : [strings.notGiven];
       points.replaceChildren(...list.map((point) => {
@@ -116,15 +117,18 @@
       transcript.textContent = reel.transcript
         || (tooLong ? say("too_long_for_transcript") : unheard ? strings.notGiven : strings.reel_no_speech);
       const isPage = PAGE_KINDS.includes(reel.kind);
-      page.hidden = !isPage && !reel.text;
+      page.hidden = !isPage && !reel.text && !reel.picture;
       video.hidden = isPage || Boolean(failed && !reel.kind);
       picked.hidden = unheard;
       result.hidden = false;
     }
 
     function done(reel) {
+      // The paste part is about to be hidden: do not leave the focus inside it.
+      const held = [pasteText, saveText].includes(document.activeElement);
       clearPaste();
       show(reel);
+      if (held) heading.focus();
       finish(strings.reelDone);
     }
 
@@ -182,7 +186,17 @@
       if (box.parentNode !== place) place.append(box);
     }
 
-    // For a link and for pasted text. True when the answer set the status line.
+    // The line that follows a press can be off the screen.
+    function reveal() {
+      status.scrollIntoView?.({ block: "nearest" });
+    }
+
+    function refuse(message) {
+      status.textContent = message;
+      reveal();
+    }
+
+    // For a link and for pasted text.
     async function post(body) {
       const mine = turn;
       sending = true;
@@ -191,17 +205,17 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
-      if (mine !== turn) return false;
+      if (mine !== turn) return;
       sending = false;
       // No such route here (MyTake opened online): the button only does what it did before.
       if (code === 404) {
         changed();
-        return false;
+        return;
       }
       if (code === 200 && data.status === "working") wait(mine);
       else if (data.status === "failed") failed(data);
       else finish(say(data.error || data.status));
-      return true;
+      reveal();
     }
 
     async function send(value, place) {
@@ -209,20 +223,21 @@
       reset();
       stand(place);
       link = value;
-      if (await post({ text: value })) status.scrollIntoView?.({ block: "nearest" });
+      await post({ text: value });
     }
 
     // The pasted text stays until the save has worked (done) or the reel is left (reset).
     saveText.addEventListener("click", () => {
       if (working || sending) return;
       const pasted = pasteText.value;
-      if (pasted.trim() === "") status.textContent = strings.pasteFirst;
-      else if (Array.from(pasted).length > MAX_PASTED) status.textContent = say("pasted_too_long");
+      if (pasted.trim() === "") refuse(strings.pasteFirst);
+      else if (Array.from(pasted).length > MAX_PASTED) refuse(say("pasted_too_long"));
       else post({ text: link, pasted });
     });
 
     // After a reload or a sign-in. Says nothing unless there is a reel to speak of.
-    async function restore(place) {
+    // fresh: a new share waits, so a finished reel is about another link and is not shown.
+    async function restore(place, fresh) {
       if (working || sending) return;
       reset();
       stand(place);
@@ -232,6 +247,7 @@
       if (code === 404) changed();
       if (code !== 200) return;
       if (data.status === "working") wait(mine);
+      else if (fresh) return;
       else if (data.status === "done" && data.reel) done(data.reel);
       else if (data.status === "failed") failed(data);
     }

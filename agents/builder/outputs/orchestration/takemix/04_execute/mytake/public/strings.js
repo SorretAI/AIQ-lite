@@ -107,7 +107,7 @@ window.MYTAKE_STRINGS = {
     reel_page_timeout: "The page took too long to answer.",
     reel_not_a_page: "No readable web page was found at that link.",
     reel_sign_in_needed: "This site shows it only after a sign-in, and MyTake does not sign in.",
-    reel_paste_refused: "The text could not be saved with this link. Tap Use this again first.",
+    reel_paste_refused: "The text could not be saved with this link. Copy it, then tap Use this again.",
     reel_pasted_too_long: "That text is longer than 20,000 characters. Paste a shorter part.",
     reel_too_long_for_transcript: "Longer than 10 minutes, so it was not downloaded and has no transcript."
   },
@@ -219,7 +219,7 @@ window.MYTAKE_STRINGS = {
     reel_page_timeout: "La página tardó demasiado en responder.",
     reel_not_a_page: "No se encontró una página legible en ese enlace.",
     reel_sign_in_needed: "Este sitio solo lo muestra al iniciar sesión, y MyTake no inicia sesión.",
-    reel_paste_refused: "No se pudo guardar el texto con este enlace. Toca primero Usar esto otra vez.",
+    reel_paste_refused: "No se pudo guardar el texto con este enlace. Cópialo y toca Usar esto otra vez.",
     reel_pasted_too_long: "Ese texto tiene más de 20.000 caracteres. Pega una parte más corta.",
     reel_too_long_for_transcript: "Dura más de 10 minutos, así que no se descargó y no tiene transcripción."
   }

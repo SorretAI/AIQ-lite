@@ -1397,3 +1397,112 @@ test("R1c-C5 every new code has its own plain line in English and Spanish", asyn
     assert.equal(line(none), strings[lang].reel_no_link, lang);
   }
 });
+
+test("R1c-C2 a page that only says it is a video does not say No speech found", async () => {
+  const app = await restored({ kind: "video", site: "example.com", seconds: null, picture: NEWS.picture, text: "" });
+  assert.equal(textOf(app, "reel-heading"), "Video · example.com");
+  assert.equal(textOf(app, "reel-transcript"), "not given");
+  assert.equal(textOf(app, "reel-text"), "not given");
+  assert.equal(textOf(app, "reel-picture"), "Open the picture");
+  assert.equal(el(app, "reel-page").hidden, false);
+  assert.equal(el(app, "reel-picked").hidden, true);
+});
+
+const SHARED = { title: "", text: LINK, url: "" };
+
+test("R1c-C3 a new share does not show the last finished result", async () => {
+  for (const older of [DONE, WALL]) {
+    const app = await startShared(SHARED, route({ get: [older] }));
+    assert.equal(line(app), "", older.status);
+    assert.equal(el(app, "reel-result").hidden, true, older.status);
+    assert.equal(el(app, "reel-paste").hidden, true, older.status);
+    assert.equal(off(app), false, older.status);
+    assert.equal(sharedOff(app), false, older.status);
+  }
+  const app = await startShared(SHARED, route({ get: [WORKING, DONE] }));
+  assert.equal(line(app), loadStrings().en.reelWorking);
+  assert.ok(el(app, "reel-by-shared").children.includes(el(app, "reel-box")));
+  assert.equal(off(app), true);
+  assert.equal(sharedOff(app), true);
+  await app.poll();
+  assert.equal(line(app), loadStrings().en.reelDone);
+  assert.equal(textOf(app, "reel-title"), REEL.title);
+});
+
+test("R1c-C3 after Use this, a reload brings the same share's result back", async () => {
+  const app = createHarness({ signedIn: true, reel: route({ get: [DONE] }).handler });
+  app.history.state = { used: true };
+  app.sessionStorage.setItem("mytake-shared", JSON.stringify(SHARED));
+  app.run();
+  await app.flush();
+  assert.equal(line(app), loadStrings().en.reelDone);
+  assert.equal(textOf(app, "reel-title"), REEL.title);
+  assert.ok(el(app, "reel-by-shared").children.includes(el(app, "reel-box")));
+});
+
+test("R1c-C3 each Use this button marks the history entry as used", async () => {
+  for (const press of [useShared, use]) {
+    const app = await startShared(SHARED);
+    const states = [];
+    const replace = app.history.replaceState;
+    app.history.replaceState = (state, title, url) => {
+      states.push(state);
+      replace(state, title, url);
+    };
+    await press(app);
+    assert.deepEqual(JSON.parse(JSON.stringify(states)), [{ used: true }], press.name);
+  }
+});
+
+// Counts how often the status line is brought into view.
+function watchStatus(options) {
+  const app = createHarness({ signedIn: true, ...options });
+  const seen = [];
+  el(app, "reel-status").scrollIntoView = (how) => seen.push(how.block);
+  app.run();
+  return { app, seen };
+}
+
+test("R1c-C4 the status line is brought into view after a press, not after a restore or a poll", async () => {
+  const api = route({ post: inTurn(WALL, WORKING), get: [{ status: "none" }, DONE] });
+  const { app, seen } = watchStatus({
+    reel: api.handler,
+    search: "?shared=1",
+    shareResult: { ok: true, item: SHARED }
+  });
+  await app.flush();
+  await useShared(app);
+  assert.deepEqual(seen, ["nearest"]);
+  await save(app, " ");
+  assert.equal(seen.length, 2);
+  await save(app, "my words");
+  assert.equal(seen.length, 3);
+  await app.poll();
+  assert.equal(line(app), loadStrings().en.reelDone);
+  assert.equal(seen.length, 3);
+  await use(app);
+  assert.equal(seen.length, 4);
+
+  const back = watchStatus({ reel: route({ get: [WORKING, WALL] }).handler });
+  await back.app.flush();
+  await back.app.poll();
+  assert.equal(line(back.app), loadStrings().en.reel_sign_in_needed);
+  assert.deepEqual(back.seen, []);
+});
+
+test("R1c-C3 after a save has worked the focus is on the heading; a restore moves no focus", async () => {
+  for (const id of ["reel-paste-text", "save-text"]) {
+    const api = route({
+      post: inTurn(WALL, WORKING),
+      get: [{ status: "none" }, reelDone({ ...WALL_REEL, text: "my words" })]
+    });
+    const app = await start(api);
+    await use(app);
+    await save(app, "my words");
+    el(app, id).focus();
+    await app.poll();
+    assert.equal(app.document.activeElement, el(app, "reel-heading"), id);
+  }
+  assert.match(indexHtml, /<h2 id="reel-heading" tabindex="-1"/);
+  assert.equal((await start(route({ get: [DONE] }))).document.activeElement, null);
+});

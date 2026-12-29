@@ -250,7 +250,10 @@
       status.textContent = strings.connectFailed || "";
     }
     renderShareView();
-    if (signedIn) reel.restore(byId(shared && shared.ok === true ? "reel-by-shared" : "reel-by-paste"));
+    const item = Boolean(shared && shared.ok === true);
+    // A shared item is fresh until Use this was pressed for it; the history entry remembers that over a reload.
+    const fresh = item && !(history.state && history.state.used);
+    if (signedIn) reel.restore(byId(item ? "reel-by-shared" : "reel-by-paste"), fresh);
     else reel.hide();
     if (focusTarget === "heading" && signedIn) {
       if (signedInHeading) signedInHeading.focus();
@@ -382,6 +385,7 @@
     saveStored(shared);
     copyStatus.textContent = strings.textAdded || "";
     renderShareView();
+    history.replaceState({ used: true }, "", location.href);
     reel.send(text, byId("reel-by-paste"));
   });
 
@@ -396,6 +400,7 @@
       return;
     }
     copyStatus.textContent = "";
+    history.replaceState({ used: true }, "", location.href);
     reel.send(send, byId("reel-by-shared"));
   });
 
