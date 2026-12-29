@@ -4,18 +4,18 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 02_contract | none, nothing is building | You (Luisfe) | Rewritten contract waiting for Luisfe's answer on [02_contract](02_contract/mytake-contract.md), with the [01_init spec](01_init/mytake-tool-spec.md), the [03_resolve plan](03_resolve/mytake-plan.md) and [step 01](04_execute/receipts/step-01.md) |
+| 02_contract | none, nothing is building | You (Luisfe) | Answer the open questions about the search, media and browser tools (rows 100 to 105 in [decisions](decisions.md#the-remix-flow)). Then Claude revises the [contract](02_contract/mytake-contract.md), the [spec](01_init/mytake-tool-spec.md) and the [plan](03_resolve/mytake-plan.md) for your approval, together with [step 01](04_execute/receipts/step-01.md) |
 
 Luisfe's "Only the idea" (no original footage) is in as [row 99](decisions.md#the-remix-flow). Two readings still to confirm: "My style" and the promo button's page.
 
-One answer may cover all four: `approve`, `revise` or `hold`. Each is recorded as its own line under Decisions. Merging the tidy-up pull request only keeps the files.
+When the revised contract is ready, one answer may cover all four: `approve`, `revise` or `hold`. Each is recorded as its own line under Decisions. Merging the tidy-up pull request only keeps the files.
 
 ## Stages
 
 | Stage | State |
 |---|---|
-| 01_init | scope approved earlier; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) rewritten around the remix flow, waiting with the contract |
-| 02_contract | sent back once; rewritten [contract](02_contract/mytake-contract.md) waiting for you |
+| 01_init | scope approved earlier; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) rewritten around the remix flow, to be revised with the contract |
+| 02_contract | sent back twice; the [contract](02_contract/mytake-contract.md) does not cover rows 100 to 105 yet |
 | 03_resolve | waiting for the contract: [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
 | 04_execute | paused after step 01; code written before the contract was approved |
 | 05_test, 06_run, 07_debug | not started |
@@ -35,6 +35,7 @@ Merges approve single steps inside 04_execute: yes
 | 28 December 2026 | Step 00, in the earlier private place | `2e154b4` there | approve (merge) | Luisfe | That step only |
 | 28 December 2026 | Move MyTake back into AIQ-Lite | none, given in chat | approve | Luisfe | The move and public milestone 1 only |
 | 29 December 2026 | 02_contract | `f8b7aaa` | revise | Luisfe | Simplified too far; describe the remix flow and use the Builder blueprint structure |
+| 29 December 2026 | 02_contract | `bd3e0ad` | revise | Luisfe | Add the search for other angles, the truth check, more picture and video services, and the existing tools, step by step |
 
 ## Steps
 

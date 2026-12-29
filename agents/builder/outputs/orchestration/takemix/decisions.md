@@ -146,6 +146,12 @@ Chosen on 29 December, after reading the first contract.
 | 97 | 29 Dec | An article becomes a live landing page in the first milestone. | open: architect's choice, waits with the contract | [blueprint](01_init/mytake-blueprint.md#milestones) |
 | 98 | 29 Dec | The new video has words on screen. A voice is optional later, TBD. | open: architect's choice, waits with the contract | [contract](02_contract/mytake-contract.md#3-input--output-contract) |
 | 99 | 29 Dec | Asked "Use clips of the original reel in your new video?", Luisfe chose "Only the idea": no original footage in the new video; it uses only the idea, with credit. | current | [contract](02_contract/mytake-contract.md#2-single-responsibility--transformation), [blueprint](01_init/mytake-blueprint.md#flow-2-a-reel) |
+| 100 | 29 Dec | Before the person adds their angle, MyTake searches the web for other angles on the story and for footage. | current, not in the contract yet | next contract revision |
+| 101 | 29 Dec | The search also helps the person see whether a story or reel is real. | current, not in the contract yet | next contract revision |
+| 102 | 29 Dec | More picture and video services join Cloudflare, for example fal.ai. Pictures can become videos. | current, not in the contract yet | next contract revision |
+| 103 | 29 Dec | Graphics also come from code, with Lobster and C++ libraries. | current, not in the contract yet | next contract revision |
+| 104 | 29 Dec | Later, MyTake starts a rented GPU and runs a ComfyUI workflow without a screen to make pictures and videos. | current, not in the contract yet | next contract revision |
+| 105 | 29 Dec | A browser run by a program, and Luisfe's other existing tools, join the app step by step. | current, not in the contract yet | next contract revision |
 
 ## Open
 
