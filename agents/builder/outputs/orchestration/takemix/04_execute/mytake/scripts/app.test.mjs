@@ -1249,6 +1249,8 @@ async function save(app, text) {
   await app.flush();
 }
 
+const saveLine = (app) => textOf(app, "save-status");
+
 const bodies = (api) => posts(api).map((call) => JSON.parse(call.init.body));
 
 test("R1c-C3 a sign-in wall offers the paste box, and Save text sends it with the link", async () => {
@@ -1269,12 +1271,15 @@ test("R1c-C3 a sign-in wall offers the paste box, and Save text sends it with th
   for (const id of ["use-paste", "use-shared", "save-text"]) {
     assert.equal(el(app, id).getAttribute("aria-disabled"), "true", id);
   }
-  assert.equal(line(app), loadStrings().en.reelWorking);
+  assert.equal(saveLine(app), loadStrings().en.reelWorking);
+  assert.equal(line(app), loadStrings().en.reel_sign_in_needed);
   assert.equal(el(app, "reel-paste").hidden, false);
   await save(app);
   assert.equal(posts(api).length, 2, "off while working");
 
   await app.poll();
+  assert.equal(saveLine(app), "");
+  assert.equal(line(app), loadStrings().en.reelDone);
   assert.equal(textOf(app, "reel-text"), "pasted words");
   assert.equal(el(app, "reel-paste").hidden, true);
   assert.equal(el(app, "reel-paste-text").value, "");
@@ -1287,9 +1292,11 @@ test("R1c-C3 without a reel the sent text is used; empty and too long text send 
   await use(app, "look https://example.com/p");
   assert.equal(el(app, "reel-paste").hidden, false);
   await save(app, " \n ");
-  assert.equal(line(app), loadStrings().en.pasteFirst);
+  assert.equal(saveLine(app), loadStrings().en.pasteFirst);
+  assert.equal(line(app), loadStrings().en.reel_sign_in_needed);
   await save(app, "x".repeat(20001));
-  assert.equal(line(app), loadStrings().en.reel_pasted_too_long);
+  assert.equal(saveLine(app), loadStrings().en.reel_pasted_too_long);
+  assert.equal(line(app), loadStrings().en.reel_sign_in_needed);
   assert.equal(posts(api).length, 1);
   const full = "\u{1F600}".repeat(20000);
   await save(app, full);
@@ -1306,7 +1313,8 @@ test("R1c-C3 pasted text stays until the save has worked", async () => {
   const app = await start(api);
   await use(app);
   const kept = (code) => {
-    assert.equal(line(app), loadStrings().en[`reel_${code}`]);
+    assert.equal(saveLine(app), loadStrings().en[`reel_${code}`]);
+    assert.equal(line(app), loadStrings().en.reel_sign_in_needed, code);
     assert.equal(el(app, "reel-paste").hidden, false, code);
     assert.equal(el(app, "reel-paste-text").value, "my words", code);
   };
@@ -1348,6 +1356,7 @@ test("R1c-C3 a late answer to a save after Clear is not shown", async () => {
   late.release();
   await app.flush();
   assert.equal(line(app), "");
+  assert.equal(saveLine(app), "");
   assert.equal(el(app, "reel-paste").hidden, true);
   assert.equal(el(app, "reel-result").hidden, true);
   assert.equal(await app.poll(), 0);
@@ -1489,7 +1498,9 @@ test("R1c-C2 a video with no length but a transcript shows its hook and points",
 function watchStatus(options) {
   const app = createHarness({ signedIn: true, ...options });
   const seen = [];
-  el(app, "reel-status").scrollIntoView = (how) => seen.push(how.block);
+  for (const id of ["reel-status", "save-status"]) {
+    el(app, id).scrollIntoView = (how) => seen.push(`${id} ${how.block}`);
+  }
   app.run();
   return { app, seen };
 }
@@ -1503,16 +1514,16 @@ test("R1c-C4 the status line is brought into view after a press, not after a res
   });
   await app.flush();
   await useShared(app);
-  assert.deepEqual(seen, ["nearest"]);
+  assert.deepEqual(seen, ["reel-status nearest"]);
   await save(app, " ");
-  assert.equal(seen.length, 2);
+  assert.deepEqual(seen.slice(1), ["save-status nearest"]);
   await save(app, "my words");
-  assert.equal(seen.length, 3);
+  assert.deepEqual(seen.slice(2), ["save-status nearest"]);
   await app.poll();
   assert.equal(line(app), loadStrings().en.reelDone);
   assert.equal(seen.length, 3);
   await use(app);
-  assert.equal(seen.length, 4);
+  assert.deepEqual(seen.slice(3), ["reel-status nearest"]);
 
   const back = watchStatus({ reel: route({ get: [WORKING, WALL] }).handler });
   await back.app.flush();
@@ -1536,4 +1547,26 @@ test("R1c-C3 after a save has worked the focus is on the heading; a restore move
   }
   assert.match(indexHtml, /<h2 id="reel-heading" tabindex="-1"/);
   assert.equal((await start(route({ get: [DONE] }))).document.activeElement, null);
+});
+
+test("R1c-C3 a press that the helper did not take leaves mytake-used unset", async () => {
+  for (const post of [{ http: 503, body: { error: "helper_off" } }, { status: "no_link" }]) {
+    for (const press of [useShared, use]) {
+      const app = await startShared(SHARED, route({ post }));
+      await press(app);
+      assert.equal(app.sessionStorage.getItem("mytake-used"), null, press.name);
+    }
+  }
+});
+
+test("R1c-C4 Save text has its own line under it, and Clear empties both lines", async () => {
+  assert.match(indexHtml, /<button id="save-text"[^>]*>[^<]*<\/button><\/p>\s*<p id="save-status" role="status"><\/p>/);
+  const app = await start(route({ get: [WALL] }));
+  await save(app, " ");
+  assert.equal(saveLine(app), loadStrings().en.pasteFirst);
+  assert.equal(line(app), loadStrings().en.reel_sign_in_needed);
+  await el(app, "clear-shared").dispatch("click");
+  await app.flush();
+  assert.equal(line(app), "");
+  assert.equal(saveLine(app), "");
 });

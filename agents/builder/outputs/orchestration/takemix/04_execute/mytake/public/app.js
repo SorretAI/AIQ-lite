@@ -27,7 +27,7 @@
   const checkCaller = byId("check-caller");
   const checkerStatus = byId("checker-status");
   const STORAGE_KEY = "mytake-shared";
-  // Set when Use this was pressed for the stored item.
+  // Set when the helper took the stored item's link after Use this.
   const USED_KEY = "mytake-used";
   const SHARE_TIMEOUT = 3000;
 
@@ -120,6 +120,10 @@
       // Without storage a reload puts the result under the paste box.
     }
   }
+
+  const usedIfTaken = (taken) => {
+    if (taken) markUsed();
+  };
 
   function wasUsed() {
     try {
@@ -269,7 +273,7 @@
       status.textContent = strings.connectFailed || "";
     }
     renderShareView();
-    // Until Use this was pressed for the shared item, an earlier result is about another link.
+    // Until the helper took the shared item's link, an earlier result is about another link.
     const used = Boolean(shared && shared.ok === true) && wasUsed();
     if (signedIn) reel.restore(byId(used ? "reel-by-shared" : "reel-by-paste"));
     else reel.hide();
@@ -403,8 +407,7 @@
     saveStored(shared);
     copyStatus.textContent = strings.textAdded || "";
     renderShareView();
-    markUsed();
-    reel.send(text, byId("reel-by-paste"));
+    reel.send(text, byId("reel-by-paste")).then(usedIfTaken).catch(() => {});
   });
 
   useShared.addEventListener("click", () => {
@@ -418,8 +421,7 @@
       return;
     }
     copyStatus.textContent = "";
-    markUsed();
-    reel.send(send, byId("reel-by-shared"));
+    reel.send(send, byId("reel-by-shared")).then(usedIfTaken).catch(() => {});
   });
 
   tryAgain.addEventListener("click", () => {

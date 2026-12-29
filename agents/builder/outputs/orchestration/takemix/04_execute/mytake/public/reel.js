@@ -10,6 +10,7 @@
     const byId = (id) => document.getElementById(id);
     const box = byId("reel-box");
     const status = byId("reel-status");
+    const saveStatus = byId("save-status");
     const paste = byId("reel-paste");
     const pasteText = byId("reel-paste-text");
     const saveText = byId("save-text");
@@ -26,6 +27,8 @@
     const allButtons = [...buttons, saveText];
     // What Save text goes with: the reel's own link, else the text sent last.
     let link = "";
+    // The line that is spoken to: under Save text from a press of it until the save has worked.
+    let line = status;
     // Every new link, restore and hide gets a number; answers for an older number are dropped.
     let turn = 0;
     let timer;
@@ -59,6 +62,8 @@
     }
 
     function clearPaste() {
+      saveStatus.textContent = "";
+      line = status;
       paste.hidden = true;
       pasteText.value = "";
     }
@@ -79,7 +84,7 @@
     function finish(message) {
       clearTimeout(timer);
       setWorking(false);
-      status.textContent = message;
+      line.textContent = message;
       changed();
     }
 
@@ -144,7 +149,7 @@
 
     function wait(mine) {
       setWorking(true);
-      status.textContent = strings.reelWorking;
+      line.textContent = strings.reelWorking;
       timer = setTimeout(() => poll(mine), POLL_MS);
       changed();
     }
@@ -188,15 +193,15 @@
 
     // The line that follows a press can be off the screen.
     function reveal() {
-      status.scrollIntoView?.({ block: "nearest" });
+      line.scrollIntoView?.({ block: "nearest" });
     }
 
     function refuse(message) {
-      status.textContent = message;
+      line.textContent = message;
       reveal();
     }
 
-    // For a link and for pasted text.
+    // For a link and for pasted text. True only when the answer was "working".
     async function post(body) {
       const mine = turn;
       sending = true;
@@ -205,31 +210,34 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
-      if (mine !== turn) return;
+      if (mine !== turn) return false;
       sending = false;
       // No such route here (MyTake opened online): the button only does what it did before.
       if (code === 404) {
         changed();
-        return;
+        return false;
       }
-      if (code === 200 && data.status === "working") wait(mine);
+      const taken = code === 200 && data.status === "working";
+      if (taken) wait(mine);
       else if (data.status === "failed") failed(data);
       else finish(say(data.error || data.status));
       reveal();
+      return taken;
     }
 
     async function send(value, place) {
-      if (working || sending) return;
+      if (working || sending) return false;
       reset();
       stand(place);
       link = value;
-      await post({ text: value });
+      return post({ text: value });
     }
 
     // The pasted text stays until the save has worked (done) or the reel is left (reset).
     saveText.addEventListener("click", () => {
       if (working || sending) return;
       const pasted = pasteText.value;
+      line = saveStatus;
       if (pasted.trim() === "") refuse(strings.pasteFirst);
       else if (Array.from(pasted).length > MAX_PASTED) refuse(say("pasted_too_long"));
       else post({ text: link, pasted });
@@ -254,9 +262,10 @@
       send,
       restore,
       hide: reset,
-      working: () => working,
+      // Also while a press waits for its first answer, so that the shared item cannot change under it.
+      working: () => working || sending,
       missing: () => missing,
-      showing: () => status.textContent !== ""
+      showing: () => status.textContent !== "" || saveStatus.textContent !== ""
     };
   }
 
