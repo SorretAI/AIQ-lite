@@ -7,7 +7,7 @@ Every sheet has the same six parts: **Reads**, **Steps**, **Writes**, **Code goe
 | Milestone | Sheets |
 |---|---|
 | Built | [00](00-workspace.md), [01](01-sign-in.md), [02](02-share-in.md) |
-| Reels first, [change 01](../../02_contract/mytake-contract-change-01.md) | [R1](r1-take-in.md). R2 to R5 not written yet |
+| Reels first, [change 01](../../02_contract/mytake-contract-change-01.md) | [R1](r1-take-in.md), [R1b](r1b-use-this.md). R2 to R5 not written yet |
 | 1, article to page | Steps 03 to 08 not written yet |
 | 2, picture to video (step 12) | Not written yet |
 
