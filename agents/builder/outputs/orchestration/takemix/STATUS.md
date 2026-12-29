@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | 02, share in and small fixes, review | Reviewer | A separate agent reviews the [built step](04_execute/receipts/step-02.md) |
+| 04_execute | 02, share in and small fixes | Owner | The [review](04_execute/receipts/step-02-review.md) passed at `cf9bba12`. Go online and test on the phone, as in [the sheet](04_execute/steps/02-share-in.md#your-decision), then answer `approve`, `revise` or `hold` |
 
 ## Stages
 
@@ -13,7 +13,7 @@
 | 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
 | 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119 |
 | 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
-| 04_execute | working; steps 00 and 01 approved, step 02 next |
+| 04_execute | working; steps 00 and 01 approved, step 02 built and reviewed |
 | 05_test, 06_run, 07_debug | not started |
 
 ## Decisions
@@ -45,7 +45,7 @@ Merges approve single steps inside 04_execute: yes
 |---|---|---|---|
 | [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
-| [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). Under review, no phone check yet |
+| [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). [Review](04_execute/receipts/step-02-review.md) passed. Not tried on a phone or online. [Bugs](07_debug/bugs.md) B008 to B010, minor |
 | 03 | todo | | Helper and search. Sheet not written yet |
 | 04 | todo | | Read, other angles, truth check. Sheet not written yet |
 | 05 | todo | | Your angle and the draft. Sheet not written yet |

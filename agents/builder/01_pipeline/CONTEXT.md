@@ -9,7 +9,7 @@ Open this first, then the tool's own status. This is a guide, not an eighth stag
 
 | Tool | Stage | Whose turn | Last worked | Status |
 |---|---|---|---|---|
-| MyTake | 04_execute | Reviewer | 2026-12-29 | [Status](../outputs/orchestration/takemix/STATUS.md) |
+| MyTake | 04_execute | Owner | 2026-12-29 | [Status](../outputs/orchestration/takemix/STATUS.md) |
 
 ## Finished
 
