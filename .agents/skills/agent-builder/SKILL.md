@@ -43,7 +43,7 @@ Use the exact earlier revision and human decision required by the active router.
   | App | Reading and routine checks | Basic code | Design, contracts and final review |
   |---|---|---|---|
   | Codex | GPT-6 Luna (`gpt-6-luna`) | GPT-6 Luna, simple writes only | Main session |
-  | Claude Code | Subagent on Haiku (`model: haiku`) | Subagent on Sonnet (`model: sonnet`) | Main session |
+  | Claude Code | Subagent on Haiku (`model: haiku`) | Subagent on Sonnet 5.6 (`claude-sonnet-5-6`) | Main session |
   | OpenCode | Only the inputs its step sheet names | One approved `04_execute` step, on the model the operator names | Not assigned. Return to the main session |
 
 - In Claude Code, always delegate the first two columns. Use one writer per set of files.

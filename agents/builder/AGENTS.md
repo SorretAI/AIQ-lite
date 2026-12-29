@@ -12,7 +12,7 @@ Builder designs, builds and verifies tools. Match one task to one stage. The [wo
 | Gather evidence, prepare an artifact or record a handoff for an internal Builder note | `cloud/`, `workbench/` or `guild/` | Open the matching contract. [Cloud](cloud/CONTEXT.md), [Workbench](workbench/CONTEXT.md) or [Guild](guild/CONTEXT.md). It names the shared output location. |
 | Coordinate a person's story, request another specialist or return completed tool work | `../../aiq/master/` | Open [Master routing](../../aiq/master/AGENTS.md) and use the [handoff rules](../../aiq/handoff.md) when work crosses roles. |
 | Change workspace structure | `../../CONTEXT.md` | Open [Workspace conventions](../../CONTEXT.md) and load ICM Architect before changing folders, contracts or routing. |
-| Design an agent-facing CLI | The assigned Builder stage | Load AXI. Keep the phone UI independent of operator tools. |
+| Build or change any tool | The assigned Builder stage | Load ICM Architect and AXI. Build a CLI that follows AXI. Keep the phone UI independent of operator tools. |
 
 - Use the [Agent Builder skill](../../.agents/skills/agent-builder/SKILL.md) and follow [the rules](rules.md) in every stage.
 - For a component change, open its [category](outputs/CONTEXT.md) and the relevant contract section. Write code only in the candidate or promoted location named by the [workflow map](CONTEXT.md).
