@@ -37,6 +37,15 @@ Merges approve single steps inside 04_execute: yes
 | 29 December 2026 | 03_resolve: plan and OpenCode prompt | `29c7cf18` | approve | Luisfe | "Approve all". Next: sheet and build of step 02. Nothing is pushed without a further yes |
 | 29 December 2026 | 04_execute, step 01 | `29c7cf18` | approve | Luisfe | "Approve all". Bugs B002 to B007 are fixed first in step 02 |
 
+### Commit IDs changed on 29 December
+
+The author address on 10 commits was replaced before the first push, as Luisfe asked. Every file in them stayed the same. The decisions above keep the old IDs, and this is not a new approval.
+
+| Old ID | New ID | Used for |
+|---|---|---|
+| `29c7cf18` | `92e24827` | Approvals of blueprint, contract, plan and step 01 |
+| `cf9bba12` | `9d22160e` | Review of step 02 |
+
 ## Steps
 
 `built` means the code exists, not that it is approved.
