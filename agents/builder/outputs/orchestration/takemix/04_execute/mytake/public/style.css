@@ -17,6 +17,7 @@ body {
   line-height: 1.5;
   color: #111;
   background: #fff;
+  overflow-wrap: anywhere;
 }
 
 main {
@@ -30,9 +31,62 @@ h1 {
   line-height: 1.1;
 }
 
+input,
+button,
+select,
+textarea {
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+}
+
+textarea {
+  width: 100%;
+  min-height: 88px;
+}
+
+button,
+a.button,
+.button,
+[role="button"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+:focus-visible {
+  outline: 3px solid #1a5fd0;
+  outline-offset: 2px;
+}
+
+.raw {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+[hidden] {
+  display: none !important;
+}
+
 @media (prefers-color-scheme: dark) {
   body {
     color: #f4f4f4;
     background: #111;
+  }
+
+  :focus-visible {
+    outline-color: #8ab4ff;
   }
 }

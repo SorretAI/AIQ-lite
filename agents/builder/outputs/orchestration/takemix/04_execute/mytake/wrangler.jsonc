@@ -2,9 +2,9 @@
   "name": "mytake",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
   "send_metrics": false,
   "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/plus/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "mytake", "migrations_dir": "migrations" }],
-  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "mytake-media" }],
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }]
 }

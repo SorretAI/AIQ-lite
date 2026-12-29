@@ -2,8 +2,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { buildSql, makeKey } from "./owner-key.mjs";
+import { buildSql, makeKey, wranglerPath } from "./owner-key.mjs";
 
 const script = fileURLToPath(new URL("./owner-key.mjs", import.meta.url));
 
@@ -33,4 +34,10 @@ test("S01-T11 owner-key --help and --version exit 0 and bad args exit 2 without 
   const localBogus = spawnSync(process.execPath, [script, "--local", "--bogus"], { encoding: "utf8", env, timeout: 5000 });
   assert.equal(localBogus.status, 2);
   assert.match(localBogus.stdout, /--bogus/);
+});
+
+test("S02-T9 wranglerPath uses the app's installed wrangler and the script never calls npx", () => {
+  assert.match(wranglerPath(), /node_modules[/\\]\.bin[/\\]wrangler$/);
+  const source = readFileSync(script, "utf8");
+  assert.doesNotMatch(source, /\bnpx\b/);
 });

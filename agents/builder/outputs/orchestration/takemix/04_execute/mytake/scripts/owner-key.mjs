@@ -1,6 +1,12 @@
 import { createHash, randomBytes } from "node:crypto";
 import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { UsageError, runCli } from "./lib/axi.mjs";
+
+export function wranglerPath() {
+  return fileURLToPath(new URL("../node_modules/.bin/wrangler", import.meta.url));
+}
 
 export function makeKey() {
   return randomBytes(32).toString("base64url");
@@ -35,7 +41,11 @@ Time limit: 60 seconds.`;
 
 function runWrangler(mode, sql) {
   const flag = mode === "local" ? "--local" : "--remote";
-  const result = spawnSync("npx", ["wrangler", "d1", "execute", "DB", flag, "--command", sql], {
+  const bin = wranglerPath();
+  if (!existsSync(bin)) {
+    throw new Error("wrangler is not installed; run npm ci");
+  }
+  const result = spawnSync(bin, ["d1", "execute", "DB", flag, "--command", sql], {
     encoding: "utf8",
     timeout: 60000,
     maxBuffer: 10 * 1024 * 1024

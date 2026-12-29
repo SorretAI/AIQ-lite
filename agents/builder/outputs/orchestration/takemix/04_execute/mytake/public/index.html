@@ -3,21 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MyTake</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="strings.js" defer></script>
-  <script src="app.js" defer></script>
+  <meta name="theme-color" content="#111111">
+  <meta name="robots" content="noindex">
+  <title data-string="title">MyTake</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/strings.js" defer></script>
+  <script src="/app.js" defer></script>
 </head>
 <body>
   <main>
     <h1 data-string="title">MyTake</h1>
+    <p><a href="/help" data-string="helpLink">Help</a></p>
     <p id="status" role="status"></p>
+    <p id="share-lost" role="status" hidden data-string="shareLost">The share was lost. Paste a link or text below.</p>
+    <p id="signed-out-share" hidden data-string="signInToSee">Sign in to see what you shared.</p>
     <form id="sign-in-form" hidden>
       <label for="key" data-string="keyLabel">Sign-in key</label>
       <input id="key" name="key" type="password" autocomplete="current-password" required>
       <button type="submit" data-string="signIn">Sign in</button>
     </form>
     <button id="sign-out" type="button" hidden data-string="signOut">Sign out</button>
+    <section id="signed-in-part" hidden>
+      <h2 id="signed-in-heading" tabindex="-1" data-string="sharedHeading">What your phone sent</h2>
+      <p id="shared-empty" data-string="nothingShared">Nothing shared yet.</p>
+      <p id="shared-refused" role="status" hidden></p>
+      <dl id="shared-fields" hidden>
+        <dt data-string="fieldTitle">Title</dt>
+        <dd id="shared-title" class="raw"></dd>
+        <dt data-string="fieldText">Text</dt>
+        <dd id="shared-text" class="raw"></dd>
+        <dt data-string="fieldLink">Link</dt>
+        <dd id="shared-url" class="raw"></dd>
+      </dl>
+      <p id="copy-status" role="status"></p>
+      <p>
+        <button id="copy-shared" type="button" data-string="copyArrived">Copy what arrived</button>
+        <button id="clear-shared" type="button" data-string="clear">Clear</button>
+      </p>
+      <label for="paste-text" data-string="pasteLabel">Paste a link or text</label>
+      <textarea id="paste-text" name="paste-text"></textarea>
+      <p><button id="use-paste" type="button" data-string="useThis">Use this</button></p>
+      <section id="checks-section">
+        <h2 data-string="checksHeading">Checks</h2>
+        <p><button id="check-caller" type="button" data-string="checkCaller">Check caller address</button></p>
+        <p id="checker-status" role="status"></p>
+      </section>
+    </section>
   </main>
 </body>
 </html>

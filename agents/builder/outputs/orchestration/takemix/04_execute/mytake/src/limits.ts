@@ -1,7 +1,4 @@
-import { sha256Hex } from "./http";
-
-interface LimitRow {
-  window_start: number;
+interface CountRow {
   count: number;
 }
 
@@ -13,41 +10,27 @@ export async function hit(
 ): Promise<boolean> {
   const now = Math.floor(Date.now() / 1000);
   const row = await db
-    .prepare("SELECT window_start, count FROM rate_limits WHERE key = ?")
-    .bind(key)
-    .first<LimitRow>();
-  if (row && row.window_start + windowSeconds > now) {
-    if (row.count >= max) return false;
-    await db.prepare("UPDATE rate_limits SET count = count + 1 WHERE key = ?").bind(key).run();
-    return true;
-  }
-  if (max <= 0) return false;
-  await db
     .prepare(
       "INSERT INTO rate_limits (key, window_start, count) VALUES (?, ?, 1) " +
-        "ON CONFLICT(key) DO UPDATE SET window_start = excluded.window_start, count = 1"
+        "ON CONFLICT(key) DO UPDATE SET " +
+        "window_start = CASE WHEN rate_limits.window_start + ? > ? THEN rate_limits.window_start ELSE ? END, " +
+        "count = CASE WHEN rate_limits.window_start + ? > ? THEN rate_limits.count + 1 ELSE 1 END " +
+        "RETURNING count"
     )
-    .bind(key, now)
-    .run();
-  return true;
+    .bind(key, now, windowSeconds, now, now, windowSeconds, now)
+    .first<CountRow>();
+  return row !== null && row.count <= max;
 }
 
-export async function peek(
-  db: D1Database,
-  key: string,
-  max: number,
-  windowSeconds: number
-): Promise<boolean> {
-  const now = Math.floor(Date.now() / 1000);
-  const row = await db
-    .prepare("SELECT window_start, count FROM rate_limits WHERE key = ?")
+export async function takeBack(db: D1Database, key: string): Promise<void> {
+  await db
+    .prepare("UPDATE rate_limits SET count = MAX(count - 1, 0) WHERE key = ?")
     .bind(key)
-    .first<LimitRow>();
-  if (!row) return false;
-  if (row.window_start + windowSeconds <= now) return false;
-  return row.count >= max;
+    .run();
 }
 
-export async function callerKey(request: Request): Promise<string> {
-  return sha256Hex(request.headers.get("CF-Connecting-IP") ?? "local");
+// Online the caller address header is checked first (Part D and step 03).
+// Until then every caller shares one count, so a made-up header cannot start a new one.
+export async function callerKey(_request: Request): Promise<string> {
+  return "local";
 }

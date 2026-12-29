@@ -2,10 +2,34 @@
   const all = window.MYTAKE_STRINGS || {};
   const lang = (navigator.language || "en").toLowerCase().startsWith("es") ? "es" : "en";
   const strings = all[lang] || all.en || {};
-  const form = document.getElementById("sign-in-form");
-  const input = document.getElementById("key");
-  const signOut = document.getElementById("sign-out");
-  const status = document.getElementById("status");
+  const byId = (id) => document.getElementById(id);
+  const form = byId("sign-in-form");
+  const input = byId("key");
+  const signOut = byId("sign-out");
+  const status = byId("status");
+  const signedOutShare = byId("signed-out-share");
+  const signedInPart = byId("signed-in-part");
+  const signedInHeading = byId("signed-in-heading");
+  const sharedEmpty = byId("shared-empty");
+  const sharedFields = byId("shared-fields");
+  const sharedTitle = byId("shared-title");
+  const sharedText = byId("shared-text");
+  const sharedUrl = byId("shared-url");
+  const sharedRefused = byId("shared-refused");
+  const copyShared = byId("copy-shared");
+  const clearShared = byId("clear-shared");
+  const copyStatus = byId("copy-status");
+  const pasteText = byId("paste-text");
+  const usePaste = byId("use-paste");
+  const shareLost = byId("share-lost");
+  const checkCaller = byId("check-caller");
+  const checkerStatus = byId("checker-status");
+  const STORAGE_KEY = "mytake-shared";
+  const SHARE_TIMEOUT = 3000;
+
+  let signedIn = false;
+  let shared = null;
+  let lost = false;
 
   document.documentElement.lang = lang;
   for (const element of document.querySelectorAll("[data-string]")) {
@@ -13,25 +37,228 @@
     if (strings[key]) element.textContent = strings[key];
   }
 
-  async function refresh() {
+  function readStored() {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return null;
+      if (parsed.ok === true && parsed.item && typeof parsed.item === "object") {
+        return {
+          ok: true,
+          item: {
+            title: typeof parsed.item.title === "string" ? parsed.item.title : "",
+            text: typeof parsed.item.text === "string" ? parsed.item.text : "",
+            url: typeof parsed.item.url === "string" ? parsed.item.url : ""
+          }
+        };
+      }
+      if (parsed.ok === false && typeof parsed.code === "string") {
+        return { ok: false, code: parsed.code };
+      }
+      if (
+        typeof parsed.title === "string" ||
+        typeof parsed.text === "string" ||
+        typeof parsed.url === "string"
+      ) {
+        return {
+          ok: true,
+          item: {
+            title: typeof parsed.title === "string" ? parsed.title : "",
+            text: typeof parsed.text === "string" ? parsed.text : "",
+            url: typeof parsed.url === "string" ? parsed.url : ""
+          }
+        };
+      }
+    } catch {
+      // Storage can be unavailable; a missing item is the same as none.
+    }
+    return null;
+  }
+
+  function saveStored(result) {
+    try {
+      if (!result) {
+        sessionStorage.removeItem(STORAGE_KEY);
+      } else if (result.ok === true) {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(result.item));
+      } else {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ ok: false, code: result.code }));
+      }
+    } catch {
+      // Storage can be unavailable; the page still works for this visit.
+    }
+  }
+
+  function cleanAddress() {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete("shared");
+      const next = url.pathname + (url.search ? url.search : "") + url.hash;
+      history.replaceState(null, "", next);
+    } catch {
+      try {
+        history.replaceState(null, "", "/");
+      } catch {
+        // Nothing else to clean.
+      }
+    }
+  }
+
+  function askWorker() {
+    return new Promise((resolve) => {
+      let done = false;
+      let timer;
+      const finish = (value) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(value && typeof value === "object" ? value : null);
+      };
+      timer = setTimeout(() => finish(null), SHARE_TIMEOUT);
+      try {
+        if (!navigator.serviceWorker || !navigator.serviceWorker.ready) {
+          finish(null);
+          return;
+        }
+        Promise.resolve(navigator.serviceWorker.ready)
+          .then((registration) => {
+            const worker = (registration && registration.active) || navigator.serviceWorker.controller;
+            if (!worker) {
+              finish(null);
+              return;
+            }
+            const channel = new MessageChannel();
+            channel.port1.onmessage = (event) => finish(event.data);
+            worker.postMessage({ type: "take-share" }, [channel.port2]);
+          })
+          .catch(() => finish(null));
+      } catch {
+        finish(null);
+      }
+    });
+  }
+
+  function refusedMessage(code) {
+    const keys = {
+      has_file: "refusedHasFile",
+      repeated: "refusedRepeated",
+      unknown_field: "refusedUnknownField",
+      too_large: "refusedTooLarge",
+      too_long: "refusedTooLong",
+      bad_share: "refusedBadShare",
+      empty: "refusedEmpty"
+    };
+    const key = keys[code];
+    return (key && strings[key]) || strings.shareRefused || "";
+  }
+
+  function displayField(value) {
+    return value === "" ? strings.emptyField || "" : value;
+  }
+
+  function renderShareView() {
+    const hasWaiting = shared !== null;
+    signedOutShare.hidden = !(!signedIn && hasWaiting);
+    signedInPart.hidden = !signedIn;
+    shareLost.hidden = !lost;
+    if (!signedIn) {
+      sharedEmpty.hidden = false;
+      sharedFields.hidden = true;
+      sharedRefused.hidden = true;
+      sharedTitle.textContent = "";
+      sharedText.textContent = "";
+      sharedUrl.textContent = "";
+      copyShared.hidden = true;
+      clearShared.hidden = true;
+      copyStatus.textContent = "";
+      return;
+    }
+
+    const hasItem = Boolean(shared && shared.ok === true);
+    const isRefused = Boolean(shared && shared.ok === false);
+    sharedEmpty.hidden = Boolean(shared);
+    sharedEmpty.textContent = strings.nothingShared || "";
+    sharedFields.hidden = !hasItem;
+    if (hasItem) {
+      sharedTitle.textContent = displayField(shared.item.title);
+      sharedText.textContent = displayField(shared.item.text);
+      sharedUrl.textContent = displayField(shared.item.url);
+    } else {
+      sharedTitle.textContent = "";
+      sharedText.textContent = "";
+      sharedUrl.textContent = "";
+    }
+    sharedRefused.hidden = !isRefused;
+    sharedRefused.textContent = isRefused ? refusedMessage(shared.code) : "";
+    copyShared.hidden = !hasItem;
+    clearShared.hidden = !(shared || lost);
+    pasteText.hidden = false;
+    usePaste.hidden = false;
+  }
+
+  async function refresh(focusTarget) {
     try {
       const response = await fetch("/api/me");
       if (!response.ok) throw new Error("failed");
       const me = await response.json();
       if (me.signed_in) {
+        signedIn = true;
         form.hidden = true;
         signOut.hidden = false;
         status.textContent = strings.signedIn || "";
       } else {
+        signedIn = false;
         form.hidden = false;
         signOut.hidden = true;
         status.textContent = strings.signedOut || "";
       }
     } catch {
+      signedIn = false;
       form.hidden = true;
       signOut.hidden = true;
       status.textContent = "";
     }
+    renderShareView();
+    if (focusTarget === "heading" && signedIn) {
+      if (signedInHeading) signedInHeading.focus();
+    } else if (focusTarget === "key" && !signedIn) {
+      input.focus();
+    }
+  }
+
+  async function init() {
+    let sharedParam = null;
+    try {
+      sharedParam = new URLSearchParams(location.search).get("shared");
+    } catch {
+      sharedParam = null;
+    }
+    shared = readStored();
+    if (sharedParam === "lost") {
+      lost = true;
+      cleanAddress();
+    } else if (sharedParam === "1") {
+      cleanAddress();
+      const result = await askWorker();
+      if (result && result.ok === true && result.item && typeof result.item === "object") {
+        shared = {
+          ok: true,
+          item: {
+            title: typeof result.item.title === "string" ? result.item.title : "",
+            text: typeof result.item.text === "string" ? result.item.text : "",
+            url: typeof result.item.url === "string" ? result.item.url : ""
+          }
+        };
+        saveStored(shared);
+      } else if (result && result.ok === false && typeof result.code === "string") {
+        shared = { ok: false, code: result.code };
+        saveStored(shared);
+      } else {
+        lost = true;
+      }
+    }
+    await refresh(null);
   }
 
   form.addEventListener("submit", async (event) => {
@@ -44,7 +271,7 @@
       });
       if (response.ok) {
         input.value = "";
-        await refresh();
+        await refresh("heading");
       } else if (response.status === 401) {
         status.textContent = strings.wrongKey || "";
       } else if (response.status === 429) {
@@ -63,8 +290,97 @@
     } catch {
       // Still refresh the sign-in state below.
     }
-    await refresh();
+    shared = null;
+    lost = false;
+    saveStored(null);
+    pasteText.value = "";
+    copyStatus.textContent = "";
+    checkerStatus.textContent = "";
+    await refresh("key");
   });
 
-  refresh();
+  copyShared.addEventListener("click", async () => {
+    if (!shared || shared.ok !== true) return;
+    try {
+      const payload = JSON.stringify({
+        title: shared.item.title,
+        text: shared.item.text,
+        url: shared.item.url
+      });
+      if (!navigator.clipboard || typeof navigator.clipboard.writeText !== "function") {
+        throw new Error("no clipboard");
+      }
+      await navigator.clipboard.writeText(payload);
+      copyStatus.textContent = strings.copied || "";
+    } catch {
+      copyStatus.textContent = strings.copyFailed || "";
+    }
+  });
+
+  clearShared.addEventListener("click", () => {
+    shared = null;
+    lost = false;
+    saveStored(null);
+    pasteText.value = "";
+    copyStatus.textContent = "";
+    renderShareView();
+  });
+
+  usePaste.addEventListener("click", () => {
+    const base = shared && shared.ok === true ? shared.item : { title: "", text: "", url: "" };
+    shared = {
+      ok: true,
+      item: { title: base.title, text: pasteText.value, url: base.url }
+    };
+    lost = false;
+    saveStored(shared);
+    renderShareView();
+  });
+
+  checkCaller.addEventListener("click", async () => {
+    checkerStatus.textContent = "";
+    try {
+      const response = await fetch("/api/caller-check", {
+        headers: { "CF-Connecting-IP": "203.0.113.7" }
+      });
+      if (response.status === 403) {
+        let ownJson = false;
+        try {
+          const data = await response.json();
+          if (data && typeof data === "object" && typeof data.error === "string") ownJson = true;
+        } catch {
+          ownJson = false;
+        }
+        checkerStatus.textContent = ownJson
+          ? strings.callerUnknown || ""
+          : strings.callerGood || "";
+        return;
+      }
+      if (!response.ok) {
+        checkerStatus.textContent = strings.callerUnknown || "";
+        return;
+      }
+      const data = await response.json();
+      if (data && data.made_up_accepted === true) {
+        checkerStatus.textContent = strings.callerUnsafe || "";
+      } else if (data && data.present === true && data.made_up_accepted === false) {
+        checkerStatus.textContent = strings.callerGood || "";
+      } else {
+        checkerStatus.textContent = strings.callerUnknown || "";
+      }
+    } catch {
+      checkerStatus.textContent = strings.callerUnknown || "";
+    }
+  });
+
+  init().catch(() => {});
+
+  if (typeof navigator !== "undefined" && navigator.serviceWorker && typeof navigator.serviceWorker.register === "function") {
+    try {
+      const registration = navigator.serviceWorker.register("/sw.js", { type: "module" });
+      if (registration && typeof registration.catch === "function") registration.catch(() => {});
+    } catch {
+      // A missing service worker breaks nothing.
+    }
+  }
 })();

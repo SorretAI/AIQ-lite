@@ -1,6 +1,7 @@
 import { exports, env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 import { sessionCookie } from "../../src/auth.ts";
+import worker from "../../src/index.ts";
 
 const KEY = "correct horse battery staple";
 
@@ -142,5 +143,79 @@ describe("owner sign-in", () => {
     });
     expect(large.status).toBe(413);
     expect(await large.json()).toEqual({ error: "too_large" });
+  });
+});
+
+describe("step 02 sign-in fixes", () => {
+  beforeEach(async () => {
+    await seedOwner();
+  });
+
+  it("S02-T1 thirty wrong keys at the same time give exactly five 401 and twenty-five 429", async () => {
+    const responses = await Promise.all(Array.from({ length: 30 }, () => login("wrong key")));
+    const statuses = responses.map((response) => response.status);
+    expect(statuses.filter((status) => status === 401)).toHaveLength(5);
+    expect(statuses.filter((status) => status === 429)).toHaveLength(25);
+  });
+
+  it("S02-T2 six right sign-ins in a row all give 200 and leave the count at zero", async () => {
+    for (let i = 0; i < 6; i += 1) {
+      const response = await login(KEY);
+      expect(response.status).toBe(200);
+    }
+    const rows = await env.DB.prepare("SELECT count FROM rate_limits").all();
+    for (const row of rows.results) expect(row.count).toBe(0);
+  });
+
+  it("S02-T3 after five wrong keys a made-up caller header still gives 429", async () => {
+    for (let i = 0; i < 5; i += 1) {
+      const response = await login("wrong key");
+      expect(response.status).toBe(401);
+    }
+    const sixth = await login("wrong key", { "CF-Connecting-IP": "198.51.100.9" });
+    expect(sixth.status).toBe(429);
+    expect(await sixth.json()).toEqual({ error: "too_many_tries" });
+  });
+
+  it("S02-T4 a stored buyer session reads as free and not signed in", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    const token = "buyer-token";
+    await env.DB.prepare(
+      "INSERT INTO sessions (id_hash, kind, user_id, created_at, expires_at) VALUES (?, 'buyer', ?, ?, ?)"
+    )
+      .bind(await hash(token), "buyer", now, now + 3600)
+      .run();
+    const response = await me(`mytake_session=${token}`);
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ level: "free", signed_in: false });
+  });
+
+  it("S02-T5 a database error answers 500 with exactly the failed JSON", async () => {
+    const throwingDb = {
+      prepare() {
+        throw new Error("boom detail");
+      }
+    };
+    const request = new Request("http://localhost/api/login", {
+      method: "POST",
+      headers: { Origin: "http://localhost", "Content-Type": "application/json" },
+      body: JSON.stringify({ key: KEY })
+    });
+    const response = await worker.fetch(request, { DB: throwingDb });
+    expect(response.status).toBe(500);
+    expect(await response.text()).toBe('{"error":"failed"}');
+  });
+
+  it("S02-T6 a window that has passed starts again at one", async () => {
+    for (let i = 0; i < 5; i += 1) {
+      const response = await login("wrong key");
+      expect(response.status).toBe(401);
+    }
+    const now = Math.floor(Date.now() / 1000);
+    await env.DB.prepare("UPDATE rate_limits SET window_start = ?").bind(now - 901).run();
+    const again = await login("wrong key");
+    expect(again.status).toBe(401);
+    const row = await env.DB.prepare("SELECT count FROM rate_limits").first();
+    expect(row.count).toBe(1);
   });
 });

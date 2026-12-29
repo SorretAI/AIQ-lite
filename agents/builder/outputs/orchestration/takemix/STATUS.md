@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | 02, share in and small fixes | Builder | OpenCode builds it from the [sheet](04_execute/steps/02-share-in.md), then a separate review |
+| 04_execute | 02, share in and small fixes, review | Reviewer | A separate agent reviews the [built step](04_execute/receipts/step-02.md) |
 
 ## Stages
 
@@ -45,7 +45,7 @@ Merges approve single steps inside 04_execute: yes
 |---|---|---|---|
 | [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
-| [02](04_execute/steps/02-share-in.md) | todo | | Share in and small fixes. Fixes B002 to B007 first |
+| [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). Under review, no phone check yet |
 | 03 | todo | | Helper and search. Sheet not written yet |
 | 04 | todo | | Read, other angles, truth check. Sheet not written yet |
 | 05 | todo | | Your angle and the draft. Sheet not written yet |

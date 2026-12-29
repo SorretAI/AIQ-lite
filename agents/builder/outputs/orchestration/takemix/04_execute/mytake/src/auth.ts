@@ -1,5 +1,5 @@
 import { error, randomId, readJson, sha256Hex } from "./http";
-import { callerKey, hit, peek } from "./limits";
+import { callerKey, hit, takeBack } from "./limits";
 
 const COOKIE_NAME = "mytake_session";
 const SESSION_MAX_AGE = 2592000;
@@ -41,10 +41,11 @@ export function sessionCookie(value: string, hostname: string, maxAge: number): 
 export async function login(request: Request, env: Env): Promise<Response> {
   const caller = await callerKey(request);
   const limitKey = `login:${caller}`;
-  if (await peek(env.DB, limitKey, LOGIN_MAX, LOGIN_WINDOW)) {
+  const body = await readJson(request, 32768);
+  const allowed = await hit(env.DB, limitKey, LOGIN_MAX, LOGIN_WINDOW);
+  if (!allowed) {
     return error("too_many_tries", 429);
   }
-  const body = await readJson(request, 32768);
   const key =
     body !== null && typeof body === "object" && typeof (body as { key?: unknown }).key === "string"
       ? (body as { key: string }).key
@@ -55,9 +56,9 @@ export async function login(request: Request, env: Env): Promise<Response> {
   const submitted = await sha256Hex(key);
   const matches = row !== null && typeof row.key_hash === "string" && sameHex(submitted, row.key_hash);
   if (!matches) {
-    await hit(env.DB, limitKey, LOGIN_MAX, LOGIN_WINDOW);
     return error("wrong_key", 401);
   }
+  await takeBack(env.DB, limitKey);
 
   const now = Math.floor(Date.now() / 1000);
   const token = randomId(32);
@@ -105,6 +106,6 @@ export async function currentUser(
     .bind(tokenHash, now)
     .first<{ kind: string; user_id: string | null }>();
   if (!row) return { level: "free", userId: null };
-  if (row.kind === "owner") return { level: "owner", userId: row.user_id ?? "owner" };
-  return { level: "free", userId: row.user_id ?? "buyer" };
+  if (row.kind !== "owner") return { level: "free", userId: null };
+  return { level: "owner", userId: row.user_id ?? "owner" };
 }
