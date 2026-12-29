@@ -32,7 +32,7 @@ Master is the role that coordinates work and owns promotion. An AXI command is a
 | Code while building | `D/04_execute/<tool>/` |
 | Code after promotion | `aiq/master/02_workbench/tools/<tool>/` |
 
-After promotion, change the tool in its promoted home. Read that path wherever a stage says `D/04_execute/<tool>/`. Every later fix or addition starts in [07 Debug, after promotion](07_debug/CONTEXT.md#after-promotion).
+After promotion, change the tool in its promoted home. Read that path wherever a stage says `D/04_execute/<tool>/`. Every later fix or addition starts in [07 Debug, after promotion](07_debug/CONTEXT.md#after-promotion), and is built in a separate workspace until the owner approves it.
 
 Templates: [status](../../_templates/status.md), [tool spec](../../_templates/tool-spec.md), [contract](../../_templates/contract.md), [review](../../_templates/review.md).
 
