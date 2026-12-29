@@ -9,6 +9,8 @@ How the [contract](../02_contract/mytake-contract.md) gets built. It needs your 
 
 ## Order and dependencies
 
+**Changed on 29 December 2026:** reels come first, in steps R1 to R5 of [contract change 01](../02_contract/mytake-contract-change-01.md). They replace steps 09 to 11. Step 12 waits. Articles continue at step 03 afterwards.
+
 Steps 00 (project and health page) and 01 (your sign-in) are built and kept: [00](../04_execute/steps/00-workspace.md), [01](../04_execute/steps/01-sign-in.md). Step 01 is not approved yet. Each step needs the one before it. New sheets are written one at a time after the contract is approved.
 
 This order is the architect's proposal and waits with the contract. It brings your computer and the search tools in early, because the other angles come before your own.

@@ -4,16 +4,16 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 02_contract | Change 01, review | Reviewer | Reels first, from the computer. The [draft](02_contract/mytake-contract-change-01.md) needs a separate check, then Luisfe's `approve`, `revise` or `hold`. No code before it |
+| 04_execute | R1, sheet | Builder | Write the sheet for R1 (link in, transcript out) and have it checked. Then Luisfe's `approve`, `revise` or `hold`. No reel code before it |
 
 ## Stages
 
 | Stage | State |
 |---|---|
 | 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
-| 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119. [Change 01](02_contract/mytake-contract-change-01.md) is a draft and not approved |
-| 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
-| 04_execute | working; steps 00, 01 and 02 approved |
+| 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119. [Change 01](02_contract/mytake-contract-change-01.md), reels first, is approved and wins where the two differ |
+| 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md). New order: R1 to R5 first |
+| 04_execute | working; steps 00, 01 and 02 approved. R1 not started |
 | 05_test, 06_run, 07_debug | not started |
 
 ## Decisions
@@ -37,6 +37,7 @@ Merges approve single steps inside 04_execute: yes
 | 29 December 2026 | 03_resolve: plan and OpenCode prompt | `29c7cf18` | approve | Luisfe | "Approve all". Next: sheet and build of step 02. Nothing is pushed without a further yes |
 | 29 December 2026 | 04_execute, step 01 | `29c7cf18` | approve | Luisfe | "Approve all". Bugs B002 to B007 are fixed first in step 02 |
 | 29 December 2026 | 04_execute, step 02 | `9d22160e` | approve (merge) | Luisfe | Merged as `a6833c8b` in pull request 14, and confirmed in chat with "Record it". Tried on a phone linked to the computer by cable: installed, signed in, and a pasted TikTok link worked. This step only. Not tried: sharing straight from an app, and the caller address check online |
+| 29 December 2026 | 02_contract, change 01, and the new order in 03_resolve | `681824e4` | approve | Luisfe | "Approve", in chat. Reels first, R1 to R5. Next: the R1 sheet. No download or post yet. Each step, the first download and the first post need their own yes |
 
 ### Commit IDs changed on 29 December
 
@@ -56,16 +57,19 @@ The author address on 10 commits was replaced before the first push, as Luisfe a
 | [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
 | [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). [Review](04_execute/receipts/step-02-review.md) passed. Approved 29 December. Tried on a phone by cable, not online. [Bugs](07_debug/bugs.md) B008 to B010, minor |
-| 03 | todo | | Helper and search. Sheet not written yet |
+| R1 | todo | | Take in: link to transcript. Next. Sheet not written yet |
+| R2 | todo | | Your take. Sheet not written yet |
+| R3 | todo | | New video. Sheet not written yet |
+| R4 | todo | | TikTok, through Postiz. Sheet not written yet |
+| R5 | todo | | Instagram, Facebook and X. Sheet not written yet |
+| 03 | todo | | Continues after the reels. Helper and search. Sheet not written yet |
 | 04 | todo | | Read, other angles, truth check. Sheet not written yet |
 | 05 | todo | | Your angle and the draft. Sheet not written yet |
 | 06 | todo | | New picture. Sheet not written yet |
 | 07 | todo | | Landing page online with promo and counts screen. Sheet not written yet |
 | 08 | todo | | Share out. Sheet not written yet |
-| 09 | todo | | Fetch and transcript. Milestone 2. Sheet not written yet |
-| 10 | todo | | Script and reusable footage. Milestone 2. Sheet not written yet |
-| 11 | todo | | New video, page and share. Milestone 2. Sheet not written yet |
-| 12 | todo | | Picture to video. Milestone 2. Sheet not written yet |
+| 09 to 11 | replaced | | By R1 to R5, change 01 |
+| 12 | waits | | Picture to video. Milestone 2. Sheet not written yet |
 
 Steps 13 to 15 (milestone 3) are only outlined in the [plan](03_resolve/mytake-plan.md#milestone-3-your-own-media-machine-then-grow-and-sell).
 

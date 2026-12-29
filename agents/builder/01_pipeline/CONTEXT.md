@@ -9,7 +9,7 @@ Use this catalog to resume a tool or find its next decision. Open the tool's `ST
 
 | Tool | Stage | Whose turn | Last worked | Status |
 |---|---|---|---|---|
-| MyTake | 02_contract | Reviewer | 2026-12-29 | [Status](../outputs/orchestration/takemix/STATUS.md) |
+| MyTake | 04_execute | Builder | 2026-12-29 | [Status](../outputs/orchestration/takemix/STATUS.md) |
 
 ## Finished
 

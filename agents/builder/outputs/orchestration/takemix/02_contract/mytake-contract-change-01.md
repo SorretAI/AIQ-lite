@@ -1,11 +1,11 @@
 ---
 type: contract-change
 tool: mytake
-decision: pending
+decision: approved
 ---
 # MyTake · Contract change 01: reels first, from the computer
 
-**Draft. Checked by a separate reader on 29 December 2026, then corrected. Not approved.** Changes the [contract](mytake-contract.md) approved at `92e24827` (old ID `29c7cf18`). Once approved, this page wins where the two differ. Everything not named here stays.
+**Draft. Checked by a separate reader on 29 December 2026, then corrected. Approved by Luisfe the same day at `681824e4`.** Changes the [contract](mytake-contract.md) approved at `92e24827` (old ID `29c7cf18`). This page wins where the two differ. Everything not named here stays.
 
 **What you will be able to do:** copy a TikTok link, click once, see what the video says, record your take, watch your new video, and post it with a yes.
 
