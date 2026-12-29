@@ -11,7 +11,8 @@ Builder designs, builds and verifies tools. Match one task to one stage. The [wo
 | Change a tool already promoted to Master | `07_debug/` | Read [After promotion](07_debug/CONTEXT.md#after-promotion), then the tool's status and change proposal. Build in a separate workspace. An addition needs an accepted contract change before code. |
 | Gather evidence, prepare an artifact or record a handoff for an internal Builder note | `cloud/`, `workbench/` or `guild/` | Open the matching contract. [Cloud](cloud/CONTEXT.md), [Workbench](workbench/CONTEXT.md) or [Guild](guild/CONTEXT.md). It names the shared output location. |
 | Coordinate a person's story, request another specialist or return completed tool work | `../../aiq/master/` | Open [Master routing](../../aiq/master/AGENTS.md) and use the [handoff rules](../../aiq/handoff.md) when work crosses roles. |
-| Change workspace structure or design an agent-facing CLI | The assigned Builder stage | Load ICM Architect for structure and AXI for agent-facing commands. Keep the phone UI independent of operator tools. |
+| Change workspace structure | `../../CONTEXT.md` | Open [Workspace conventions](../../CONTEXT.md) and load ICM Architect before changing folders, contracts or routing. |
+| Design an agent-facing CLI | The assigned Builder stage | Load AXI. Keep the phone UI independent of operator tools. |
 
 - Use the [Agent Builder skill](../../.agents/skills/agent-builder/SKILL.md) and follow [the rules](rules.md) in every stage.
 - For a component change, open its [category](outputs/CONTEXT.md) and the relevant contract section. Write code only in the candidate or promoted location named by the [workflow map](CONTEXT.md).

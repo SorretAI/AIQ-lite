@@ -2,12 +2,12 @@
 type: stage
 stage: 05_test
 ---
-# Verify in isolation
+# 05_test · Test the whole milestone
 
-**Inputs** — `../04_execute/mytake/`, `../03_resolve/mytake-plan.md` and [T01–T18](../02_contract/acceptance.md). Follow the [global stage](../../../../05_test/CONTEXT.md).
+**Inputs.** The code in [`../04_execute/mytake/`](../04_execute/mytake/AGENTS.md), the [contract](../02_contract/mytake-contract.md), the [step sheets](../04_execute/steps/CONTEXT.md), the [bug list](../07_debug/bugs.md) and the [global stage](../../../../05_test/CONTEXT.md).
 
-**Process** — Use a clean public copy, synthetic data and [browser checks](../../../_shared/05_test/browser-checks.md). Keep the writer out of the independent verdict.
+**Process.** Someone who did not write the code uses a clean public copy, made-up data and the [browser checks](../../../_shared/05_test/browser-checks.md).
 
-**Outputs** — `mytake-test-report.md` here, with one observed result and evidence reference per test.
+**Outputs.** `mytake-test-report.md` here: one observed result per contract row.
 
-**Human check** — Reproduce one failure and one success. Record any blocked claims before authorizing one rehearsal. [Return to the dossier](../CONTEXT.md).
+**Your decision.** Reproduce one success and one failure, then allow one rehearsal or send it back.

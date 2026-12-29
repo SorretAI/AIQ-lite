@@ -1,0 +1,83 @@
+# MyTake · Status
+
+## Now
+
+| Stage | Step | Whose turn | Next action |
+|---|---|---|---|
+| 04_execute | 02, share in and small fixes | Owner | The [review](04_execute/receipts/step-02-review.md) passed at `cf9bba12`. Go online and test on the phone, as in [the sheet](04_execute/steps/02-share-in.md#your-decision), then answer `approve`, `revise` or `hold` |
+
+## Stages
+
+| Stage | State |
+|---|---|
+| 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
+| 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119 |
+| 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
+| 04_execute | working; steps 00 and 01 approved, step 02 built and reviewed |
+| 05_test, 06_run, 07_debug | not started |
+
+## Decisions
+
+Your approvals. Product choices are in [decisions.md](decisions.md). An agent adds a line only after Luisfe answers. No line means no approval. A line starts with `02_contract`, `03_resolve` or `04_execute, step 01` and so on.
+
+Merges approve single steps inside 04_execute: yes
+
+`05_test` needs a separate `04_execute, whole candidate` line.
+
+| Date | Stage or step | Exact commit | Decision | Who | Reason, limits and next |
+|---|---|---|---|---|---|
+| 28 December 2026 | 01_init: scope v7 | `b4bd0f5` | approve | Luisfe | Scope only. Later files not covered |
+| 28 December 2026 | Contract, plan and sheets in the earlier private place | `8d5fa0a` there | approve (merge) | Luisfe | The earlier place only. The moved version needs a new answer |
+| 28 December 2026 | Step 00, in the earlier private place | `2e154b4` there | approve (merge) | Luisfe | That step only |
+| 28 December 2026 | Move MyTake back into AIQ-Lite | none, given in chat | approve | Luisfe | The move and public milestone 1 only |
+| 29 December 2026 | 02_contract | `f8b7aaa` | revise | Luisfe | Simplified too far; describe the remix flow and use the Builder blueprint structure |
+| 29 December 2026 | 02_contract | `bd3e0ad` | revise | Luisfe | Add the search for other angles, the truth check, more picture and video services, and the existing tools, step by step |
+| 29 December 2026 | 01_init: blueprint and spec | `29c7cf18` | approve | Luisfe | "Approve all" |
+| 29 December 2026 | 02_contract | `29c7cf18` | approve | Luisfe | "Approve all", asked with the architect's limit on AI media of real people named. Steps 13 to 15 need their own approval |
+| 29 December 2026 | 03_resolve: plan and OpenCode prompt | `29c7cf18` | approve | Luisfe | "Approve all". Next: sheet and build of step 02. Nothing is pushed without a further yes |
+| 29 December 2026 | 04_execute, step 01 | `29c7cf18` | approve | Luisfe | "Approve all". Bugs B002 to B007 are fixed first in step 02 |
+
+### Commit IDs changed on 29 December
+
+The author address on 10 commits was replaced before the first push, as Luisfe asked. Every file in them stayed the same. The decisions above keep the old IDs, and this is not a new approval.
+
+| Old ID | New ID | Used for |
+|---|---|---|
+| `29c7cf18` | `92e24827` | Approvals of blueprint, contract, plan and step 01 |
+| `cf9bba12` | `9d22160e` | Review of step 02 |
+
+## Steps
+
+`built` means the code exists, not that it is approved.
+
+| Step | Status | Branch, date, model | Notes |
+|---|---|---|---|
+| [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
+| [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
+| [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). [Review](04_execute/receipts/step-02-review.md) passed. Not tried on a phone or online. [Bugs](07_debug/bugs.md) B008 to B010, minor |
+| 03 | todo | | Helper and search. Sheet not written yet |
+| 04 | todo | | Read, other angles, truth check. Sheet not written yet |
+| 05 | todo | | Your angle and the draft. Sheet not written yet |
+| 06 | todo | | New picture. Sheet not written yet |
+| 07 | todo | | Landing page online with promo and counts screen. Sheet not written yet |
+| 08 | todo | | Share out. Sheet not written yet |
+| 09 | todo | | Fetch and transcript. Milestone 2. Sheet not written yet |
+| 10 | todo | | Script and reusable footage. Milestone 2. Sheet not written yet |
+| 11 | todo | | New video, page and share. Milestone 2. Sheet not written yet |
+| 12 | todo | | Picture to video. Milestone 2. Sheet not written yet |
+
+Steps 13 to 15 (milestone 3) are only outlined in the [plan](03_resolve/mytake-plan.md#milestone-3-your-own-media-machine-then-grow-and-sell).
+
+## Code check, 29 December
+
+| Code | What happens under the rewritten contract |
+|---|---|
+| Step 00 | All files stay |
+| Step 01 | All files stay. Step 02 fixes the try count, the made-up address header, control sizes, focus after sign in and out, errors as JSON and the key command. One unused branch goes. The caller address is checked after going online |
+
+- Checked by Claude: the code of steps 00 and 01. This is not an approval.
+- Not done: no phone check, nothing online, no AI, image or download call.
+
+## Try it
+
+In the [app folder](04_execute/mytake/AGENTS.md): `npm ci`, `npm run migrate`, `npm run owner-key -- --local`, `npm run dev`. Open `http://localhost:8787`, sign in, reload, sign out.

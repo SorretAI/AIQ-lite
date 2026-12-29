@@ -4,7 +4,7 @@ status: draft
 ---
 # AIQ-Lite context hub
 
-AIQ-Lite is a documentation-only workspace for designing and reviewing MyTake, the first story-sharing workflow in AIQ-Lite. It accepts a news item or feed share, develops a user angle, prepares a message, card, carousel or original reel, drafts a landing page, and defines manual sharing with aggregate click feedback. This tree contains plans only. Each working stage requires human approval before the next stage.
+This folder holds the plans for designing and reviewing MyTake, the first story-sharing workflow in AIQ-Lite. It accepts a shared story or reel, takes the person's angle, makes a new picture or video and a short landing page with the source link, and defines manual sharing with anonymous counts. The [MyTake contract](../agents/builder/outputs/orchestration/takemix/02_contract/mytake-contract.md) is the rule the code follows. The app code is in the [MyTake dossier](../agents/builder/outputs/orchestration/takemix/CONTEXT.md), not here. Each working stage requires human approval before the next stage.
 
 ## Navigation
 

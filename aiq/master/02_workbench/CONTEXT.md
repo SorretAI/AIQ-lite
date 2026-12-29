@@ -6,7 +6,7 @@ stage: 02_workbench
 
 ## Inputs
 
-Read `../01_cloud/output/<story-id>/submission.json` and `source.md` from the same approved folder. Use [editing](../../../agents/builder/outputs/orchestration/takemix/02_contract/takemix-contract.md#editing), then only the selected [media](../../../agents/builder/outputs/orchestration/takemix/02_contract/media.md) or [page](../../../agents/builder/outputs/orchestration/takemix/02_contract/page-and-placement.md) rules.
+Read `../01_cloud/output/<story-id>/submission.json` and `source.md` from the same approved folder. Use the earlier, archived [editing](../../../agents/builder/outputs/orchestration/takemix/archive/02_contract/takemix-contract.md#editing), then only the selected [media](../../../agents/builder/outputs/orchestration/takemix/archive/02_contract/media.md) or [page](../../../agents/builder/outputs/orchestration/takemix/archive/02_contract/page-and-placement.md) rules.
 
 ## Process
 

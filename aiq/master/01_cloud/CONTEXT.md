@@ -6,7 +6,7 @@ stage: 01_cloud
 
 ## Inputs
 
-A person's shared URL, title or text and chosen language. Use [the library story](../../../agents/builder/outputs/orchestration/takemix/01_init/walkthrough.md) for the teaching run. Apply [capture rules](../../../agents/builder/outputs/orchestration/takemix/02_contract/takemix-contract.md#capture).
+A person's shared URL, title or text and chosen language. Use [the library story](../../../agents/builder/outputs/orchestration/takemix/archive/01_init/walkthrough.md) for the teaching run. Apply the earlier, archived [capture rules](../../../agents/builder/outputs/orchestration/takemix/archive/02_contract/takemix-contract.md#capture).
 
 ## Process
 

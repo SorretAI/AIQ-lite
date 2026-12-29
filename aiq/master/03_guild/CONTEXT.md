@@ -4,9 +4,11 @@ stage: 03_guild
 ---
 # Guild · Hand off and interpret the evidence
 
+MyTake is the tool [Builder builds](../../../agents/builder/outputs/orchestration/takemix/STATUS.md) and Guild may use once it works.
+
 ## Inputs
 
-Use `../02_workbench/output/<story-id>/review.json`, `media.md` and `page.md` from the same reviewed folder. Apply [placement and count rules](../../../agents/builder/outputs/orchestration/takemix/02_contract/page-and-placement.md).
+Use `../02_workbench/output/<story-id>/review.json`, `media.md` and `page.md` from the same reviewed folder. Apply the earlier, archived [placement and count rules](../../../agents/builder/outputs/orchestration/takemix/archive/02_contract/page-and-placement.md).
 
 ## Process
 

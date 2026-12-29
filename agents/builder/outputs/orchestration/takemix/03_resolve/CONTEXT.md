@@ -2,14 +2,10 @@
 type: stage
 stage: 03_resolve
 ---
-# Resolve before writing code
+# 03_resolve · How it gets built
 
-**Entry check** — Read the [MyTake dossier](../CONTEXT.md) for the owner's decision on the exact contract revision and a separate Resolve assignment. Stop if either is pending. The [v5 contract](../02_contract/takemix-contract.md) and [earlier Resolve packet](sol-handoff.md) are references.
+**Inputs.** The approved [contract](../02_contract/mytake-contract.md) and the [global stage](../../../../03_resolve/CONTEXT.md).
 
-**Inputs** — Once both decisions are recorded, read the exact accepted contract and cases named in the assignment. Follow the [Builder Resolve contract](../../../../03_resolve/CONTEXT.md).
+**Files here.** [mytake-plan.md](mytake-plan.md): order, folders, tests, risks, rollback. [opencode-prompt.md](opencode-prompt.md): what Claude gives OpenCode, and the checks before and after. The [step sheets](../04_execute/steps/CONTEXT.md) sit in 04_execute.
 
-**Process** — Map one minimal patch and test per [work order](../02_contract/work-orders.md) where it applies to the accepted revision. Record unknowns and lifetimes.
-
-**Outputs** — `mytake-plan.md` here, after assignment.
-
-**Human check** — Review permissions, file ownership and testability. The owner names the first authorized Execute slice after accepting the plan. [Return to the dossier](../CONTEXT.md).
+**Your decision.** Answer `approve`, `revise` or `hold` on the [status page](../STATUS.md), after the contract.

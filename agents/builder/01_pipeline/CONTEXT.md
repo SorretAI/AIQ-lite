@@ -9,7 +9,7 @@ Use this catalog to resume a tool or find its next decision. Open the tool's `ST
 
 | Tool | Stage | Whose turn | Last worked | Status |
 |---|---|---|---|---|
-| MyTake | 01_init | Owner | 2026-12-28 | [Dossier](../outputs/orchestration/takemix/CONTEXT.md) |
+| MyTake | 04_execute | Owner | 2026-12-29 | [Status](../outputs/orchestration/takemix/STATUS.md) |
 
 ## Finished
 
@@ -38,4 +38,4 @@ The [cold walk](../outputs/_shared/05_test/builder-cold-walk.md) lists open gaps
 
 ## Earlier links
 
-The historical [`output/`](output/) shortcut points to the [original MyTake review cards](../outputs/orchestration/takemix/01_init/01_pipeline/README.md). Use the MyTake row above for its current assignment.
+An older private checker uses `output/` here. It points to MyTake's [review cards](../outputs/orchestration/takemix/archive/01_init/01_pipeline/README.md).
