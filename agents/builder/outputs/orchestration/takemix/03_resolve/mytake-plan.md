@@ -39,21 +39,21 @@ This order is the architect's proposal and waits with the contract. It brings yo
 | Step | Goal |
 |---|---|
 | 13 More services | Other picture and video services behind the same request |
-| 14 Rented GPU | MyTake starts it, a ComfyUI workflow runs without a screen, the results come back, and it turns off. Suggested: ComfyUI alone. SwarmUI and Pinokio are compared in its sheet |
+| 14 Rented GPU | An image with a ComfyUI workflow is prepared in Kaggle. MyTake starts the GPU, the workflow runs without a screen, the results come back, and it turns off. Suggested: ComfyUI alone. SwarmUI and Pinokio are compared in its sheet |
 | 15 Grow and sell | More promo tests, platform versions, page editor, looks, scheduling, levels, payment, other people. Will be split. Payment and customer sheets stay private |
 
 These steps need more contract rows and your approval first.
 
 ## Your tools, joined step by step
 
-| Tool (outside this repository) | Joins | Checked so far |
-|---|---|---|
-| Search | 03 | Its server answers on your computer; earlier real searches are on record |
-| Keywords | 03 | Runs without a connection; useful for English only; slow to start |
-| Browser run by a program | 04, 07 | Starts; not connected yet |
-| Pictures | 06 | Has made real pictures through Cloudflare |
-| Reels | 09, 10 | Finds and downloads reusable footage; no transcript, no video making |
-| Rented GPU with ComfyUI | 14 | Still to be built |
+| Tool (outside this repository) | Joins |
+|---|---|
+| Search, keywords | 03 |
+| Browser run by a program | 04, 07 |
+| Pictures | 06 |
+| Reels | 09, 10 |
+| Lobster and C++ drawing programs, still to be built | 11 |
+| Kaggle-prepared ComfyUI image on a rented GPU, still to be built | 14 |
 
 ## What you are needed for
 
@@ -61,8 +61,8 @@ These steps need more contract rows and your approval first.
 |---|---|
 | 02 | Approve step 01 first; run the sign-in key command and the deploy to a free `workers.dev` address; share four things from your phone |
 | 03 | Type the helper's key and settings on your computer; keep it on |
-| 04 | One real link |
-| 05 | Cloudflare account for the AI model; choose a subscription if you want one; write "My style" |
+| 04 | Cloudflare account for the AI model; one real link |
+| 05 | Choose a subscription if you want one; write "My style" |
 | 06 | One look at a real picture |
 | 07 | Yes to deploy on AIQueue.net |
 | 09 | Decide whether the code for reels and paid features may be public; install yt-dlp, ffmpeg and speech to text |
@@ -70,7 +70,7 @@ These steps need more contract rows and your approval first.
 
 **Address for the phone test:** share only works from an installed app on a secure (HTTPS) address. You chose a free `workers.dev` address on your Cloudflare account, deployed by you. Step 02 fixes the sign-in faults, goes online first and then checks how the caller's address is read. Until that check passes online, all callers share one count, so a stranger can lock sign-in for 15 minutes.
 
-The Cloudflare AI models run on Cloudflare even while you develop on your computer, so steps 05 and 06 need your account. Tests use fakes.
+The Cloudflare AI models run on Cloudflare even while you develop on your computer, so steps 04 to 06 need your account. Tests use fakes.
 
 ## What the next sheets must settle
 
@@ -93,7 +93,7 @@ Step 03:
 Step 04:
 
 - The content security policy (which outside content a page may load) against showing the publisher's picture.
-- Which model proposes search words, groups the links and writes the ideas, before step 05 adds the full writing interface.
+- Which Cloudflare text model writes the gist, proposes search words, groups the links and writes the ideas. Step 05 adds the other providers and "My style".
 - How a date reaches the evidence list.
 
 ## Folder map and where code goes
@@ -132,7 +132,7 @@ Tests are written before code, with fake outside services, fake tools and fictio
 | Search results are thin, wrong or biased | Links are shown, no verdict; you can edit the words and search again |
 | A search tool is slow or stops | Time limit per job; the story goes on without it |
 | Found media is not really free to use | License, author and link are kept; unclear means link only |
-| An AI picture passes as news about a real person | Drawn style only, AI label |
+| An AI picture passes as news about a real person | Drawn style only (architect's limit), AI label |
 | TikTok or Instagram terms likely forbid downloads (not verified) | Not offered to customers until decided |
 | Download stops working | Job fails with a reason; no evasion |
 | Fetched text tries to command the AI or the helper | It is data; the AI has no tools; the helper starts only listed programs |

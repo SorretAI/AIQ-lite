@@ -14,7 +14,7 @@ Covers milestones 1 (article), 2 (reel) and the outline of 3. Needs your `approv
 - **Component / Stage:** MyTake, in `agents/builder/outputs/orchestration/takemix/04_execute/mytake/`; promoted, on your written yes, to `aiq/master/02_workbench/tools/mytake/`. Parts: (a) web app and server on one Cloudflare Worker (a small online program) with a database (D1) and file storage (R2); (b) home helper, a program on your computer that runs your own tools.
 - **Language & Version:** TypeScript for the Worker; plain HTML, CSS and JavaScript for screens; JavaScript on Node 24 or 26 for the helper and for building.
 - **Executable / Entry Point:** `src/index.ts`, `public/index.html` and, from step 03, `helper/index.mjs`.
-- **Dependencies:** `wrangler`, `vitest`, `typescript`, `@cloudflare/vitest-plugin` (versions in `package.json`). A Cloudflare text model (TBD, step 05). On your computer, joined step by step: a search tool with its own search server, a keyword tool, an image tool, a program-run browser, a reel tool, yt-dlp, speech to text (TBD), ffmpeg, drawing programs in Lobster and C++, and your AI company's own program. Versions are pinned in the sheet that adds each one.
+- **Dependencies:** `wrangler`, `vitest`, `typescript`, `@cloudflare/vitest-plugin` (versions in `package.json`). A Cloudflare text model (chosen in the sheet of step 04). On your computer, joined step by step: a search tool with its own search server, a keyword tool, an image tool, a program-run browser, a reel tool, yt-dlp, speech to text (TBD), ffmpeg, drawing programs in Lobster and C++, and your AI company's own program. Versions are pinned in the sheet that adds each one.
 - **Permissions & Restrictions:** The Worker never downloads videos. The helper only makes outgoing requests; your computer opens no port. Your tools are private and stay outside this repository. The app knows only the [tool requests](#tool-requests) below.
 
 ## 2. Single Responsibility & Transformation
@@ -30,11 +30,11 @@ Covers milestones 1 (article), 2 (reel) and the outline of 3. Needs your `approv
 
 1. MyTake posts nothing by itself.
 2. Pages and videos credit the source. The page's source link cannot be removed.
-3. The publisher's picture is shown to you as reference. An AI description of what it shows may feed the new picture's prompt. The photo itself is not published or altered, unless its license allows reuse (rule 6).
+3. The publisher's picture is shown to you as reference. An AI description of what it shows may feed the new picture's prompt. The photo itself is never published, altered or sent to an image service as a reference picture.
 4. No footage from the shared reel in your new video. It uses only the idea, with credit.
 5. The truth check shows evidence with links and says "not confirmed" when that is so. It never says "true" or "fake". You decide what to publish.
 6. Found pictures and footage are copied only when their license allows reuse, with author, license and link kept. Everything else is only linked.
-7. Stories about real people are allowed: their names, and reusable real photos and footage with credit. An AI picture or video of a real person is clearly drawn, never realistic, and no AI voice imitates one.
+7. Real people are allowed: their names, their story, and reusable real photos and footage with credit. **Architect's limit, not Luisfe's wish:** an AI picture or video of a real person is clearly drawn, never realistic, and no AI voice imitates one. Luisfe answered "we can do real people why not"; the reason for the limit is in the [decisions](../decisions.md#recommended-not-confirmed).
 8. Pictures and videos made with AI say so on the page and in the video.
 9. Words are your own or an edited AI draft, never a copy of the source. 12 copied words in a row warn you.
 10. Blocks and paywalls are not evaded, also not with the program-run browser.
@@ -48,6 +48,8 @@ Covers milestones 1 (article), 2 (reel) and the outline of 3. Needs your `approv
 18. Website or personal text is shown as text, never run as code.
 19. Later offers: terms are kept privately and need Luisfe's approval. Pages outlive a pass; editing locks.
 20. Public repository: no secrets, private tool names or paths, customer details, sales text or prices beyond the $1 pass. Agents never read or ask for secrets. Code for reels and paid features is not published until Luisfe decides, before step 09.
+
+**Added by the architect.** Luisfe did not ask for these; approving the contract accepts them: the limit in rule 7, the AI labels (8), the copied-words warning (9), the yes for each paid call (11), the helper's safety rules (13, 14), the accessibility list (16), words on screen in videos, the report button, the size and count limits in section 3 and the time limits in section 5.
 
 ## 3. Input & Output Contract
 
@@ -85,7 +87,7 @@ Covers milestones 1 (article), 2 (reel) and the outline of 3. Needs your `approv
 | Gist or concept | Gist up to 600 characters; concept: hook, points, structure |
 | Evidence | Other reports with title, site, link and date if known, grouped as supports, contradicts or background. One line: how many other sites report it, or "not confirmed". You can move or remove a link |
 | Angle ideas | 3 to 5, each one sentence with the links it came from. You pick one, change it or write your own |
-| Found media | Link, author, license and source. Marked "may be reused" or "link only". License unknown means link only |
+| Found media | Link, author, license and source. Marked "may be reused" or "link only". License unknown means link only. For articles, found pictures are links only until step 10 adds the license check |
 | New picture | From words about story, angle and reference; redo or use your own |
 | New video | Vertical, from new pictures, code-made moving graphics and reusable footage with credit; words on screen. You edit script, scenes and cover picture and remake it. Later also moving shots made from a picture. Voice: TBD |
 | Page | Gist, take, picture or video with its description and AI label, source title and link, credits, report button, promo "Powered by AIQ" in at least two versions. Its button opens the public AIQ-Lite repository page until you pick another. You can take the page down |
@@ -115,20 +117,21 @@ What the app sends to a tool on your computer through the helper, and what it ta
 | `search` | one query, language, time range, category | up to 10 results: title, link, summary, date if known | 03 |
 | `page` | one public link | the text of a page that needs a real browser | 04 |
 | `write` | gist or concept, evidence, take, style, language | editable text | 05 |
-| `image` | provider, model, prompt, width, height, seed, variants, reference pictures | PNG or JPEG files, provider, model | 06 |
+| `image` | provider, model, prompt, style, `real_person` yes or no, width, height, seed, variants, reference pictures (your own only) | PNG or JPEG files, provider, model | 06 |
 | `page_check` | one MyTake page link | loads or not, broken parts | 07 |
-| `reel` | one reel link | transcript; the video stays on the computer | 09 |
+| `reel` | one reel link, fetched with yt-dlp or a similar script | transcript; the video stays on the computer | 09 |
 | `footage` | one query | links with author and license | 10 |
 | `draw`, `video` | scenes, pictures, words, size | an MP4 video | 11 |
 | `image_to_video` | one picture, prompt, seconds | an MP4 clip, provider, cost | 12 |
+| `gpu` | workflow name, prompt, pictures, longest run time | pictures or MP4 clips, minutes used, cost, and that the GPU is off | 14 |
 
 Job status: `waiting`, `working`, `done` or `failed` with a reason.
 
 ### Interface Rules
 
 - JSON is canonical. Text given to a writing AI and command results use TOON (compact text) where possible.
-- One writing interface. Providers: a Cloudflare text model (default), "Copy prompt" and paste back, or your own subscription through the helper once its terms are checked (step 05).
-- One image interface. First your image tool with Cloudflare's models. Others join behind the same request, chosen for cost: Hugging Face, MuAPI or fal.ai, then a ComfyUI workflow on a rented GPU. Without any, "Copy picture prompt" and bring the result back as your own picture.
+- One writing interface. Providers: a Cloudflare text model (default), "Copy prompt" and paste back, or your own subscription through the helper once its terms are checked (step 05). The subscription writes and rewrites the page text, scripts, scenes and picture prompts. If its program can also make pictures, it joins the image interface; if not, copy the prompt into its app.
+- One image interface. First your image tool with Cloudflare's models. Others join behind the same request, chosen for cost: Hugging Face, MuAPI or fal.ai, then your own media machine: MyTake starts a rented GPU with an image and ComfyUI workflow prepared in Kaggle, much like FreeFlow Studio does (step 14). Without any, "Copy picture prompt" and bring the result back as your own picture.
 - Commands print results to `stdout` and diagnostics to `stderr`.
 - **Side effects:** page fetch; search words to your search server, which passes them to search engines; text and style to the chosen AI; publisher's picture to an AI for its description; prompt to the image service; reel download to a private folder; publishing on your yes.
 - **Provenance:** drafts, pictures and videos record source link, provider, model and date. Evidence and found media record the query and when it was found.
@@ -156,7 +159,7 @@ Job status: `waiting`, `working`, `done` or `failed` with a reason.
 | Search finds nothing | "Not confirmed. No other reports found." Angle ideas come from the story alone |
 | Keyword tool on a Spanish or very short story | Skipped; the AI's search words are used |
 | License missing or unclear | Link only |
-| A prompt asks for a realistic real person | Refused with `real_person_realistic`; a drawn version is offered. You tick "shows a real person"; a name found in the story ticks it for you. It can miss a name |
+| Picture of a real person (rule 7) | You tick "shows a real person"; a name found in the story ticks it for you. Then only drawn styles are sent; another style is refused with `real_person_realistic` and a drawn one is offered. It can miss a name |
 | AI or image down, or free allowance used up | Say so; offer the copy prompt or your own picture. No paid fallback |
 | Paid service asked for while the limit is 0 | Refused with `paid_off`; nothing is sent |
 | Download or transcription fails | Job `failed` with a reason. No workaround of blocks |
@@ -172,9 +175,9 @@ Known risk: TikTok and Instagram terms likely forbid downloads (not verified). N
 ## 6. Reference Implementation
 
 - **Reference:** Computer-tested, not approved: [`src/`](../04_execute/mytake/src/index.ts) (sign-in, errors), [`scripts/lib/axi.mjs`](../04_execute/mytake/scripts/lib/axi.mjs) (commands). Home helper: `NONE`.
-- **Your tools, outside this repository:** the keyword tool ran without a connection on two short fictional stories, in 13 to 17 seconds; the English phrases were usable but repetitive, the Spanish ones poor. The search tool's planner accepted its result. Single searches take language, time range and category; its many-at-once mode does not, so MyTake sends single searches. No live search was run in this check. The image tool has made real pictures through Cloudflare. The reel tool finds and downloads reusable footage, with TikTok and Instagram switched off, and has no transcript or video making. The browser tool starts and is not connected to anything.
+- **Your tools, outside this repository:** inspected on 29 December against the [tool requests](#tool-requests). The keyword and search tools fit together without a live search. MyTake sends one search at a time, because only that way can it set language, time range and category.
 - **Patterns to Reuse:** JSON errors, origin check, hashed keys, fake-service tests.
-- **Known Limitations:** Unverified: phone sharing, installing, yt-dlp, AI terms, model quality, cost, whether search results carry dates. Not built anywhere yet: the truth check, speech to text, page publishing, code-made graphics, the rented GPU. The address guard cannot see the final address. B002 to B007 remain until step 02.
+- **Known Limitations:** Unverified: phone sharing, installing, yt-dlp, AI terms, model quality, cost, whether search results carry dates. Not built anywhere yet: the truth check, speech to text, page publishing, code-made graphics, the Kaggle-prepared image and the rented GPU part. The address guard cannot see the final address. B002 to B007 remain until step 02.
 
 ## 7. Verification & Definition of Done
 
@@ -188,18 +191,29 @@ Sheets name tests first. `npm test` uses fakes, also for every tool on your comp
 | Happy path | 06: make, redo, use own | New picture with AI label; publisher's photo not on the page |
 | Happy path | 07: preview, publish, open on another device | Matches preview, source link, two promo versions; counts screen moves; take down works |
 | Happy path | 08: share, then cancel once | Link once; nothing sent by itself |
-| Happy path | 09: one real reel | Transcript and concept; original private, gone after 7 days |
+| Happy path | 09: one real reel | Transcript and concept; original only on your computer |
 | Happy path | 10, 11: edit, watch, remake | New vertical video, your words and cover, reused footage credited, none from the shared reel, page live |
 | Happy path | 12: one picture, after your yes to the cost | A short clip; cost recorded |
 | Invalid input | 04: `npm test`, home network address | `address_refused`, nothing stored |
 | Invalid input | 03: `npm test`, a job naming an unlisted tool | Job `failed`; no program started |
 | Refusal | 04: `npm test`, no other report found | `not_confirmed`; the words "true" and "fake" never appear as a verdict |
-| Refusal | 06: `npm test`, realistic picture of a real person | `real_person_realistic`, no request sent |
+| Refusal | 06: `npm test`, `real_person` yes with a photo style | `real_person_realistic`, no request sent |
+| Refusal | 06: `npm test`, publisher's photo as reference picture | Refused, no request sent |
+| Refusal | 06: `npm test`, free allowance used up | Stops, copy prompt offered, no paid call |
 | Refusal | 06, 12: `npm test`, paid service with limit 0 | `paid_off`, no request sent |
 | Refusal | 10: `npm test`, footage without a license | Link only, no file saved |
 | Edge case | 04: a page that refuses | Paste box; no evasion |
 | Edge case | 04: computer off | `waiting` shown; you can go on |
-| Integration | 03: `npm test`, `npm run helper -- --check` and one real search from the phone | Results come back; no open port |
+| Edge case | 09: `npm test` with a fake clock, original 7 days old | Deleted |
+| Security | 03: `npm test`, search words with shell signs such as `; rm` | Passed as one plain argument; no shell |
+| Security | 04, 05: `npm test`, page text that gives orders to the AI; text with HTML | Kept as data; shown as text |
+| Security | 05: `npm test`, writing program started by the helper | Empty folder, tools off, else refused |
+| Rules | 05: `npm test`, 12 words copied from the source | Warning shown |
+| Rules | 07: `npm test`, page without its source link; same publish twice; counts request | Refused; one page; no visitor data stored, unknown not shown as 0 |
+| Rules | 06, 07, 11: `npm test`, AI picture or video | AI label present |
+| Accessibility and help | 02, 04 to 08, 11: `npm test` for sizes and labels; you check keyboard, 320 px and 200% zoom | All reachable; help in English and Spanish |
+| Integration | 03: `npm run helper -- --check`, by Claude | Says which tools start |
+| Integration | 03: one real search from the phone, by you | Results come back; no open port |
 | Integration | 08 and 11: phone to helper to page | One real article and one real reel end to end |
 | Build / Lint | `npm test`, `npm run check` | All pass |
 

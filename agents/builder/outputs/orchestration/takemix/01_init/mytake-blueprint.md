@@ -47,7 +47,7 @@ No footage from the shared reel goes in your new video. It uses only the idea, w
 
 ## Real people
 
-Stories about real people are fine: names, and real photos or footage whose license allows reuse, with credit. AI pictures of a real person are clearly drawn, like a cartoon, and labeled. A realistic one would show a scene that never happened, and nobody published that.
+Stories about real people are fine: names, and real photos or footage whose license allows reuse, with credit. One limit is the architect's, not yours: AI pictures of a real person are clearly drawn, like a cartoon, and labeled. A realistic one would show a scene that never happened, and nobody published that. Approving the contract accepts this limit.
 
 ## Where things run
 
@@ -59,13 +59,13 @@ Stories about real people are fine: names, and real photos or footage whose lice
 
 - A text model on Cloudflare, by default.
 - Or you copy a prompt into your AI app and paste the answer back.
-- Or your own paid subscription (Claude, ChatGPT, Grok or another), through that company's own program on your computer, for your own use, once its terms are checked (step 05).
+- Or your own paid subscription (Claude, ChatGPT, Grok or another), through that company's own program on your computer, for your own use, once its terms are checked (step 05). It writes and rewrites text, scripts and picture prompts. If its program can make pictures too, it joins the picture services.
 
 ## Which service makes pictures and videos
 
 1. Cloudflare, within its free allowance.
 2. Other services chosen for cost: Hugging Face, MuAPI or fal.ai. They stay off until you choose one and set a daily limit.
-3. Your own media machine: a rented GPU that MyTake starts, a ComfyUI workflow that runs without a screen, then off again. SwarmUI and Pinokio are the other options. This still has to be built.
+3. Your own media machine: much like FreeFlow Studio, MyTake starts a rented GPU with an image and ComfyUI workflow you prepared in Kaggle, runs it without a screen, and turns it off again. SwarmUI and Pinokio are the other options. This still has to be built.
 
 ## Milestones
 
@@ -85,7 +85,7 @@ A free level, a $1 seven-day pass and higher levels stay planned. Offer terms ar
 
 - Posting by itself.
 - Verdicts such as "true" or "fake".
-- Realistic AI pictures, videos or voices of real people.
+- Realistic AI pictures, videos or voices of real people (architect's limit).
 - Sharing your AI login with anyone.
 - Getting past paywalls or website blocks.
 - Reader profiles, a social feed or comments.

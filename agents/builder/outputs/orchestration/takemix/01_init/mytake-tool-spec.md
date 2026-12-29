@@ -34,7 +34,7 @@ The five parts of the spec. The idea is in the [blueprint](mytake-blueprint.md).
 | Who produces the input | You, the linked website and the search results |
 | Who uses the output | You, and whoever opens the page |
 | Scope | Milestone 1: article to live page. Milestone 2: reel to new video and page. Milestone 3 in outline |
-| Exclusions | Posting by itself, verdicts of true or fake, realistic AI media of real people, getting past blocks, reader profiles, a social feed, shared logins, payment and other users (milestone 3) |
+| Exclusions | Posting by itself, verdicts of true or fake, realistic AI media of real people (architect's limit), getting past blocks, reader profiles, a social feed, shared logins, payment and other users (milestone 3) |
 
 ## 3. Type and deployment
 
