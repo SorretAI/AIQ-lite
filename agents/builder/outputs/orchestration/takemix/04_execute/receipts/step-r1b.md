@@ -15,6 +15,12 @@
 
 By hand, in a temporary home folder: `serve` answers; a second `serve` says `already_running`, exit 0; unknown options give exit 2 with the valid list; a call with no header, with an `Origin` or with another Host gets 403; text without a link gets `no_reel_link`. On the running app, signed out, `/api/reel` answers `forbidden`.
 
+## First real download, 29 December
+
+Luisfe said yes to `setup --programs-only` and to starting the helper, then pressed "Use this" on one public TikTok, 82 seconds, in Spanish. Result: `done`, with title, author, hook, 5 points and the whole transcript. No sign-in and no cookies. The original stays on this computer, folder 0700 and file 0600. No icon and no daily clean-up were added.
+
+One video only. Instagram, short links and a refused video were not tried for real.
+
 ## Departures from the sheet
 
 - While working, the button is off by `aria-disabled` and ignored clicks, so keyboard focus is not lost.
@@ -22,12 +28,13 @@ By hand, in a temporary home folder: `serve` answers; a second `serve` says `alr
 
 ## Gaps
 
-- **No real download yet.** It first needs `setup --programs-only`, which waits for Luisfe's yes.
-- The signed-in page was tested with a fake page only, not in a real browser.
+- The transcript has a few misheard words, mostly local names. The words cannot be corrected on the page yet.
+- Some points are cut mid-sentence, because they follow the transcript's line breaks. This gap is from R1.
+- The page itself was not seen by the reviewer: only the helper's answer was checked.
 - The helper does not start by itself after a restart of the computer.
 - Clear hides a result, but a reload brings it back while the helper runs.
 - The built-in browser could not register the offline worker (`sw.js`). The same error was there before this step; not looked into.
 
 ## Decision
 
-Pending: `approve`, `revise` or `hold`, after the real download.
+Pending: `approve`, `revise` or `hold`.

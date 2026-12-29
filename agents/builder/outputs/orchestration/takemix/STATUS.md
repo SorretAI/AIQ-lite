@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | R1b, first real try | Owner | "Use this" now starts R1; built and reviewed. Say yes to `setup --programs-only`, then press the button for the one approved download. The full `setup` (icon, daily clean-up) still needs its own yes |
+| 04_execute | R1b, your decision | Owner | "Use this" starts R1, and the first real TikTok worked. Answer `approve`, `revise` or `hold` for R1b. The full `setup` (icon, daily clean-up) still needs its own yes |
 
 ## Stages
 
@@ -13,7 +13,7 @@
 | 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
 | 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119. [Change 01](02_contract/mytake-contract-change-01.md), reels first, and [change 02](02_contract/mytake-contract-change-02.md), "Use this" starts R1, are approved and win where they differ |
 | 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md). New order: R1 to R5 first |
-| 04_execute | working; steps 00, 01 and 02 approved. R1 built and approved. R1b built, first real try waits for a yes |
+| 04_execute | working; steps 00, 01 and 02 approved. R1 built and approved. R1b built, first real try worked, waits for approval |
 | 05_test, 06_run, 07_debug | not started |
 
 ## Decisions
@@ -61,7 +61,7 @@ The author address on 10 commits was replaced before the first push, as Luisfe a
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
 | [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). [Review](04_execute/receipts/step-02-review.md) passed. Approved 29 December. Tried on a phone by cable, not online. [Bugs](07_debug/bugs.md) B008 to B010, minor |
 | [R1](04_execute/steps/r1-take-in.md) | built | 29 Dec, Claude Sonnet 5.6 | Take in: link to transcript. Sheet approved 29 December. [Receipt](04_execute/receipts/step-r1.md) with the review. Approved 29 December, no real download yet. The code is in a private repository, commit `fa45b4ad` there |
-| [R1b](04_execute/steps/r1b-use-this.md) | built | 29 Dec, Claude Sonnet 5.6 | "Use this" starts R1. [Receipt](04_execute/receipts/step-r1b.md) with the review. No real download yet |
+| [R1b](04_execute/steps/r1b-use-this.md) | built | 29 Dec, Claude Sonnet 5.6 | "Use this" starts R1. [Receipt](04_execute/receipts/step-r1b.md) with the review. One real TikTok worked. Not approved yet |
 | R2 | todo | | Your take. Sheet not written yet |
 | R3 | todo | | New video. Sheet not written yet |
 | R4 | todo | | TikTok, through Postiz. Sheet not written yet |
