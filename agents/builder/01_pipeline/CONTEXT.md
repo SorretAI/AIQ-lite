@@ -1,6 +1,40 @@
 ---
-type: compatibility
+type: pipeline-guide
 ---
-# Earlier planning links
+# What is being built
 
-The earlier private document checker uses `output/`. It points to the [current review cards](../outputs/orchestration/takemix/01_init/01_pipeline/README.md). Edit the cards in the MyTake dossier. This shortcut adds no stage.
+Open this first, then the tool's own status. This is a guide, not an eighth stage. Each row is a short copy of the tool's `STATUS.md`. If they disagree, `STATUS.md` wins: correct the row and say so. A row never approves anything.
+
+## Being built
+
+| Tool | Stage | Whose turn | Last worked | Status |
+|---|---|---|---|---|
+| MyTake | 01_init | Owner | 2026-12-28 | [Dossier](../outputs/orchestration/takemix/CONTEXT.md) |
+
+## Finished
+
+Tools promoted to Master. Later work on them starts in [07 Debug, after promotion](../07_debug/CONTEXT.md#after-promotion).
+
+| Tool | Open change | Whose turn | Last worked | Status |
+|---|---|---|---|---|
+| None yet | | | | |
+
+Link to the tool's `STATUS.md` once it has one. Until then, link to its dossier. Init adds the row. [Closing a stage](../rules.md#close-a-stage) updates it. Master moves it to Finished at promotion.
+
+## Continue a tool
+
+1. If the owner names a tool, use that row. If they say "the latest tool", take the row under Being built with the newest "Last worked" date. If two share that date, ask which one.
+2. Open its status. Read "Now", the stage summaries and the latest decision lines.
+3. Tell the owner the tool, its stage, what is done and the next action.
+4. If it is the owner's turn, ask for that decision and stop.
+5. Otherwise open that stage in [Builder routing](../CONTEXT.md) and read only the inputs it names.
+
+For a fix or an addition to a finished tool, open its status, then [07 Debug, after promotion](../07_debug/CONTEXT.md#after-promotion).
+
+## Work on the Builder itself
+
+The [cold walk](../outputs/_shared/05_test/builder-cold-walk.md) lists open gaps in these instructions and the next retest.
+
+## Earlier links
+
+An older private checker uses `output/` here. It points to MyTake's [review cards](../outputs/orchestration/takemix/01_init/01_pipeline/README.md).
