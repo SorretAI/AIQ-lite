@@ -6,7 +6,7 @@ OpenCode runs headless: without a screen and with nobody to answer it. It only w
 
 Claude checks all of this. If one fails, OpenCode is not started.
 
-1. [`STATUS.md`](../STATUS.md) has an `approve` line for `02_contract`, `03_resolve` and `04_execute, step 01`, each with no later `revise` or `hold`. From step 09 it also needs one for `04_execute, milestone 2`, whose reason says where that code may live.
+1. [`STATUS.md`](../STATUS.md) has an `approve` line for `02_contract`, `03_resolve` and `04_execute, step 01`, each with no later `revise` or `hold`. From step 09 it also needs one for `04_execute, milestone 2`, whose reason says where that code may live. If that is not this public repository, OpenCode is not started here.
 2. The step's sheet exists in [`04_execute/steps/`](../04_execute/steps/CONTEXT.md).
 3. `jj status` in the MyTake workspace shows no changes. Nobody else writes there.
 4. The permission file below is in place, and a try-out in a scratch folder with the same rules showed that `npm test` ran and that a denied command, a denied file and a file outside the folder were refused. Repeat the try-out when the OpenCode version changes.

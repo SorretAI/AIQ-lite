@@ -172,7 +172,7 @@ Chosen on 29 December, after reading the first contract.
 | Question | When it must be answered |
 |---|---|
 | Do you approve `02_contract`, `03_resolve` and step 01? | Before step 02 |
-| How many free AI texts and pictures a day? | Steps 05 and 06 |
+| How many free AI texts and pictures a day? | Steps 04 and 06 |
 | Which AI subscription first, and do its terms allow this use? | Step 05 |
 | May the code for reels and paid features be public? | Before step 09 |
 | Which paid service first? | Before step 12 |

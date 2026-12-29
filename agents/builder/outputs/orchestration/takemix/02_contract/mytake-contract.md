@@ -49,7 +49,7 @@ Covers milestones 1 (article), 2 (reel) and the outline of 3. Needs your `approv
 19. Later offers: terms are kept privately and need Luisfe's approval. Pages outlive a pass; editing locks.
 20. Public repository: no secrets, private tool names or paths, customer details, sales text or prices beyond the $1 pass. Agents never read or ask for secrets. Code for reels and paid features is not published until Luisfe decides, before step 09.
 
-**Added by the architect.** Luisfe did not ask for these; approving the contract accepts them: the limit in rule 7, the AI labels (8), the copied-words warning (9), the yes for each paid call (11), the helper's safety rules (13, 14), the accessibility list (16), words on screen in videos, the report button, the size and count limits in section 3 and the time limits in section 5.
+**Added by the architect.** Luisfe did not ask for these; approving the contract accepts them: the limit in rule 7, the AI labels (8), the copied-words warning (9), the yes for each paid call (11), the helper's safety rules (13, 14), the accessibility list (16), help in two languages (17), words on screen in videos, the report button, the size and count limits in section 3 and the time limits in section 5.
 
 ## 3. Input & Output Contract
 
@@ -125,6 +125,8 @@ What the app sends to a tool on your computer through the helper, and what it ta
 | `image_to_video` | one picture, prompt, seconds | an MP4 clip, provider, cost | 12 |
 | `gpu` | workflow name, prompt, pictures, longest run time | pictures or MP4 clips, minutes used, cost, and that the GPU is off | 14 |
 
+`draw`, `video`, `image_to_video` and `gpu` carry `style` and `real_person` too, and rule 7 holds for them as for `image`. Reusable real footage is cut and captioned, not turned into new AI scenes of that person.
+
 Job status: `waiting`, `working`, `done` or `failed` with a reason.
 
 ### Interface Rules
@@ -139,7 +141,7 @@ Job status: `waiting`, `working`, `done` or `failed` with a reason.
 ## 4. CLI, Configuration & Failure Semantics
 
 - **Commands / Flags:** `npm run dev`, `npm test`, `npm run check`, `npm run migrate`, `npm run owner-key -- --local` or `--remote`. From step 03: `npm run helper` (home view, changes nothing), `npm run helper -- --run` (collects jobs until stopped), `npm run helper -- --once` (at most one job), `npm run helper -- --check` (says which tools start). New routes: set per step sheet.
-- **Environment:** Cloudflare account with database, file and AI bindings. `config/` holds public settings, the promo button target, the free daily count per service (TBD, steps 05 and 06) and the paid daily limit, 0. Helper settings and its key sit in a file on your computer outside this repository; the example file holds fictional values. You type secrets.
+- **Environment:** Cloudflare account with database, file and AI bindings. `config/` holds public settings, the promo button target, the free daily count per service (TBD, text in step 04, pictures in step 06) and the paid daily limit, 0. Helper settings and its key sit in a file on your computer outside this repository; the example file holds fictional values. You type secrets.
 - **Exit Codes:** 0 success, 1 failure, 2 wrong usage.
 - **Invalid Input:** Rejected with a JSON error. Nothing new is stored; your words and pictures stay.
 - **Partial Failure:** Keep what succeeded; retry the failed part. If some searches fail, show the others and say how many failed. No half page goes live.
@@ -197,7 +199,7 @@ Sheets name tests first. `npm test` uses fakes, also for every tool on your comp
 | Invalid input | 04: `npm test`, home network address | `address_refused`, nothing stored |
 | Invalid input | 03: `npm test`, a job naming an unlisted tool | Job `failed`; no program started |
 | Refusal | 04: `npm test`, no other report found | `not_confirmed`; the words "true" and "fake" never appear as a verdict |
-| Refusal | 06: `npm test`, `real_person` yes with a photo style | `real_person_realistic`, no request sent |
+| Refusal | 06, 11, 12: `npm test`, `real_person` yes with a photo style | `real_person_realistic`, no request sent |
 | Refusal | 06: `npm test`, publisher's photo as reference picture | Refused, no request sent |
 | Refusal | 06: `npm test`, free allowance used up | Stops, copy prompt offered, no paid call |
 | Refusal | 06, 12: `npm test`, paid service with limit 0 | `paid_off`, no request sent |
@@ -208,6 +210,8 @@ Sheets name tests first. `npm test` uses fakes, also for every tool on your comp
 | Security | 03: `npm test`, search words with shell signs such as `; rm` | Passed as one plain argument; no shell |
 | Security | 04, 05: `npm test`, page text that gives orders to the AI; text with HTML | Kept as data; shown as text |
 | Security | 05: `npm test`, writing program started by the helper | Empty folder, tools off, else refused |
+| Rules | 07: `npm test`, post history before you turn it on | Nothing recorded |
+| Refusal | 12: `npm test`, paid call without your yes to its cost | No request sent |
 | Rules | 05: `npm test`, 12 words copied from the source | Warning shown |
 | Rules | 07: `npm test`, page without its source link; same publish twice; counts request | Refused; one page; no visitor data stored, unknown not shown as 0 |
 | Rules | 06, 07, 11: `npm test`, AI picture or video | AI label present |
