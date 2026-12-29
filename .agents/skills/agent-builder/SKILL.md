@@ -12,7 +12,7 @@ Use for AIQ and AIQ-Lite tool builds, workspace builds, and assigned Builder-sta
 1. Read the repository root `AGENTS.md`. Then follow the authoritative Builder entry named there or present at `agents/builder/AGENTS.md` or `aiq/agents/builder/AGENTS.md`, plus its `CONTEXT.md` router.
 2. Before writing, verify the active checkout, revision and working changes. Use the version control and status commands the repository's `AGENTS.md` names. AIQ-Lite uses Jujutsu (`jj`), not plain Git, for every commit, bookmark and push.
 3. If the selected Builder entry is a redirect stub, follow its verified pointer once and record the actual path and topology. Report a missing or broken pointer instead of guessing.
-4. If the Builder has a pipeline guide at `01_pipeline/CONTEXT.md`, open it first, then the tool's own status. Follow the current approved assignment and matching stage contract. Read a dossier and its matched stage/card only when the active topology has a dossier. Otherwise use the current stage contract and approved assignment. Read only named inputs and recheck current state from files. Do not search broadly or carry forward a prior stage claim.
+4. Use the Builder entry to select the matching stage. To resume a tool, use the pipeline guide if present, then open that tool's `STATUS.md` or its dossier `CONTEXT.md` if no status file exists. Follow the current approved assignment and matching stage contract. Read a dossier and its matched stage/card only when the active topology has a dossier. Otherwise use the current stage contract and approved assignment. Read only named inputs and recheck current state from files. Do not search broadly or carry forward a prior stage claim.
 5. Use filenames, review forms and artifact layout named by the active stage. Do not create parallel templates or copy example outputs as new artifacts.
 
 ## Keep the active topology's paths
@@ -46,6 +46,7 @@ Use the exact earlier revision and human decision required by the active router.
   | Claude Code | Subagent on Haiku (`model: haiku`) | Subagent on Sonnet (`model: sonnet`) | Main session |
   | OpenCode | Only the inputs its step sheet names | One approved `04_execute` step, on the model the operator names | Not assigned. Return to the main session |
 
+- In Claude Code, always delegate the first two columns. Use one writer per set of files.
 - OpenCode is a separate builder. Give it one step sheet, its own branch and the allowed paths. It returns a receipt with the model used, the checks run and the gaps. A different agent reviews it. It never approves, merges or starts the next step.
 - Give every recipient the applicable instructions, exact paths, inputs, done condition and evidence requirements. Confirm receipt and verify the result independently.
 - If a named model is unavailable, report that and continue already-authorized work. Never switch models silently or add an approval requirement.

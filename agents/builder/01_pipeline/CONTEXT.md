@@ -3,7 +3,7 @@ type: pipeline-guide
 ---
 # What is being built
 
-Open this first, then the tool's own status. This is a guide, not an eighth stage. Each row is a short copy of the tool's `STATUS.md`. If they disagree, `STATUS.md` wins: correct the row, commit only this file at once with `jj commit agents/builder/01_pipeline/CONTEXT.md -m "<message>"`, and say so. A row never approves anything.
+Use this catalog to resume a tool or find its next decision. Open the tool's `STATUS.md` when it exists, or its dossier `CONTEXT.md` for an older tool. The tool record governs its status. If the row disagrees, correct it, commit only this file at once with `jj commit agents/builder/01_pipeline/CONTEXT.md -m "<message>"`, and say so. A row never approves anything.
 
 ## Being built
 
@@ -24,7 +24,7 @@ Link to the tool's `STATUS.md` once it has one. Until then, link to its dossier.
 ## Continue a tool
 
 1. If the owner names a tool, use that row. If they say "the latest tool", take the row under Being built with the newest "Last worked" date. If two share that date, ask which one.
-2. Open its status. Read "Now", the stage summaries and the latest decision lines.
+2. Open its status or older dossier. Read the current assignment, stage summaries and latest recorded decisions.
 3. Tell the owner the tool, its stage, what is done and the next action.
 4. If it is the owner's turn, ask for that decision and stop.
 5. If it is the Reviewer's turn, arrange the separate review first. The writer never does it.
