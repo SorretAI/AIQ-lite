@@ -4,14 +4,14 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | 03, not started | Builder | Luisfe asked for a new order: reels first, and working from the computer. Write that as a short contract change, then stop for Luisfe's decision. No code before it |
+| 02_contract | Change 01, review | Reviewer | Reels first, from the computer. The [draft](02_contract/mytake-contract-change-01.md) needs a separate check, then Luisfe's `approve`, `revise` or `hold`. No code before it |
 
 ## Stages
 
 | Stage | State |
 |---|---|
 | 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
-| 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119 |
+| 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119. [Change 01](02_contract/mytake-contract-change-01.md) is a draft and not approved |
 | 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
 | 04_execute | working; steps 00, 01 and 02 approved |
 | 05_test, 06_run, 07_debug | not started |

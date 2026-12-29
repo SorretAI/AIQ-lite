@@ -166,6 +166,11 @@ Chosen on 29 December, after reading the first contract.
 | 117 | 29 Dec | The phone test uses a free `workers.dev` address. Luisfe runs the deploy. | current | [plan](03_resolve/mytake-plan.md#order-and-dependencies) |
 | 118 | 29 Dec | Downloaded originals of reels are deleted after 7 days. | current | [contract](02_contract/mytake-contract.md#5-edge-cases--constraints) |
 | 119 | 29 Dec | The Builder change with exact commits per approval goes to `master` first, by pull request. | current | [Builder rules](../../../rules.md) |
+| 120 | 29 Dec | Reels come before articles. | open: waits with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
+| 121 | 29 Dec | MyTake is used from the computer first, with the phone shown on it. A phone-only version comes later. | open: waits with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
+| 122 | 29 Dec | The new video is all new (confirms row 99), with the person's own recorded voice. | open: waits with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
+| 123 | 29 Dec | The code for reels is private. This answers row 116. | open: waits with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
+| 124 | 29 Dec | Postiz posts after Luisfe's yes: TikTok first, then, with one more yes, Instagram, Facebook and X for one set of accounts. Takes over from "drafts only" in row 38. | open: waits with change 01 | [change 01](02_contract/mytake-contract-change-01.md) |
 
 ## Open
 
@@ -173,7 +178,8 @@ Chosen on 29 December, after reading the first contract.
 |---|---|
 | How many free AI texts and pictures a day? | Steps 04 and 06 |
 | Which AI subscription first, and do its terms allow this use? | Step 05 |
-| May the code for reels and paid features be public? | Before step 09 |
+| May the code for paid features be public? For reels: private, row 123 | Before the first paid feature |
+| Where does Postiz run, and which accounts go first? | Step R4 |
 | Which paid service first? | Before step 12 |
 | Decision 41 says the $1 pass works on the phone alone, but searching, pictures and reels need a computer and pages need the online site. Which holds? | Step 15 |
 
