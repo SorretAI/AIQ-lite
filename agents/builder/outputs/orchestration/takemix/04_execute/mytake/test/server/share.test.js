@@ -53,6 +53,17 @@ describe("share fallback and caller check", () => {
     expect(await refused.json()).toEqual({ error: "bad_origin" });
   });
 
+  it("T-e POST /shareX and POST /share/x without origin give 403", async () => {
+    for (const path of ["/shareX", "/share/x"]) {
+      const response = await exports.default.fetch(`http://localhost${path}`, {
+        method: "POST",
+        redirect: "manual"
+      });
+      expect(response.status).toBe(403);
+      expect(await response.json()).toEqual({ error: "bad_origin" });
+    }
+  });
+
   it("S02-T18 /api/caller-check is 403 for others; the owner gets both answers and never the address", async () => {
     const signedOut = await exports.default.fetch("http://localhost/api/caller-check");
     expect(signedOut.status).toBe(403);

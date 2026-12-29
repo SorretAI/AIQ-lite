@@ -189,3 +189,21 @@ test("S02-E1 help page is linked from the main page and covers opening, signing 
   }
   assert.ok(readPublic("help.js").length > 0);
 });
+
+test("R7 Help and Back to MyTake links are at least 44px high", () => {
+  const blocks = cssBlocks(readPublic("style.css"));
+  const linkBlock = blocks.find((block) => {
+    const covers = block.selectors.some((selector) => ["main a", "p a", "a"].includes(selector));
+    return covers && (pxValue(block.body, "min-height") ?? 0) >= 44;
+  });
+  assert.ok(linkBlock, "links in main need min-height of at least 44px");
+  assert.match(linkBlock.body, /display\s*:\s*(inline-flex|flex|inline-block|block)/i);
+  assert.match(readPublic("index.html"), /<a\b[^>]*href=["']\/help["']/i);
+  assert.match(readPublic("help.html"), /<a\b[^>]*href=["']\/["']/i);
+});
+
+test("R10 Spanish callerUnknown reads No se puede saber aquí", () => {
+  const sandbox = { window: {} };
+  vm.runInNewContext(readPublic("strings.js"), sandbox);
+  assert.equal(sandbox.window.MYTAKE_STRINGS.es.callerUnknown, "No se puede saber aquí");
+});

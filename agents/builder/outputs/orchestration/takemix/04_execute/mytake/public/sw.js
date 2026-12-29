@@ -1,9 +1,10 @@
 import { readShare } from "./intake.js";
 import { SHELL, routeFor } from "./sw-route.js";
 
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2;
 const CACHE_NAME = `mytake-${CACHE_VERSION}`;
-let pendingShare = null;
+const pendingShares = [];
+let nextShareSequence = 0;
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -45,7 +46,14 @@ async function shellAnswer(request) {
 }
 
 async function shareAnswer(request) {
-  pendingShare = await readShare(request);
+  const sequence = nextShareSequence;
+  nextShareSequence += 1;
+  const result = await readShare(request);
+  pendingShares.push({ sequence, result });
+  pendingShares.sort((a, b) => a.sequence - b.sequence);
+  if (pendingShares.length > 5) {
+    pendingShares.splice(0, pendingShares.length - 5);
+  }
   return Response.redirect(new URL("/?shared=1", self.location.origin).href, 303);
 }
 
@@ -54,8 +62,9 @@ self.addEventListener("message", (event) => {
   if (!data || data.type !== "take-share") return;
   const port = event.ports && event.ports[0];
   if (!port) return;
-  const result = pendingShare;
-  pendingShare = null;
+  const newest = pendingShares.length ? pendingShares[pendingShares.length - 1] : null;
+  const result = newest ? newest.result : null;
+  pendingShares.length = 0;
   port.postMessage(result);
 });
 

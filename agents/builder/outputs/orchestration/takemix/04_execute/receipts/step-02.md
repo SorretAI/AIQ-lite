@@ -9,7 +9,7 @@
   - Changed: `public/index.html`, `public/app.js`, `public/strings.js`, `public/style.css`, `public/_headers`
   - Added: `public/manifest.webmanifest`, `public/sw.js`, `public/sw-route.js`, `public/intake.js`, `public/help.html`, `public/help.js`
   - Changed: `scripts/owner-key.mjs`, `scripts/owner-key.test.mjs`
-  - Added: `scripts/app.test.mjs`, `scripts/public.test.mjs`
+  - Added: `scripts/app.test.mjs`, `scripts/public.test.mjs`, `scripts/sw.test.mjs`
   - Changed: `test/server/auth.test.js`
   - Added: `test/server/share.test.js`, `test/free/intake.test.js`, `test/free/sw-route.test.js`
   - Added: `D/04_execute/receipts/step-02.md`
@@ -182,3 +182,131 @@ Revert the step 02 commit(s) added by Claude. No commit was made by this run.
 4. In the phone menu: find "Install app" or "Add to Home screen" and note which one appears.
 5. Share one item each from the news feed, Chrome, TikTok and Instagram into MyTake. Press "Copy what arrived" each time and keep the four results for the next receipt, without anything private.
 6. Check bug rows B002 to B007 and the step 02 changes before merging.
+
+## Review repair (step 02)
+
+No disagreement with any review item. All items fixed.
+
+Repair files changed:
+
+- `public/app.js`
+- `public/index.html`
+- `public/style.css`
+- `public/strings.js`
+- `public/sw.js` (`CACHE_VERSION` raised from 1 to 2)
+- `scripts/app.test.mjs`
+- `scripts/public.test.mjs`
+- `scripts/sw.test.mjs` (new)
+- `test/server/share.test.js`
+- `D/04_execute/receipts/step-02.md`
+
+### Each review item
+
+- **R1** `Use this` keeps old title/link; new item must be `{title: "", text: <pasted>, url: ""}`.  
+  Failing before fix (`scripts/app.test.mjs`): `AssertionError ... + 'Old title' - '(empty)'`.  
+  Passing after fix: `✔ R1 Use this replaces an earlier share with pasted text and empty title and link`.
+
+- **R2** Blank paste must change nothing, also not in `sessionStorage`; say "Paste something first."  
+  Failing before fix: `AssertionError ... + '{"title":"Old title","text":"","url":"https://old.example/item"}' - '{"title":"Old title","text":"Old text","url":"https://old.example/item"}'`.  
+  Passing after fix: `✔ R2 empty or blank paste changes nothing and says Paste something first.`
+
+- **R3** Offline `/api/me` failure shows connect message and "Try again"; waiting item does not say "Sign in to see what you shared".  
+  Failing before fix: `AssertionError ... + '' - "Can't connect. Check your connection and try again."`.  
+  Passing after fix: `✔ R3 /api/me failure shows connect message and Try again; waiting item does not say Sign in to see`.
+
+- **R4** Lost new share replaces and removes older stored item from page and `sessionStorage`.  
+  Failing before fix: `AssertionError ... + '{"title":"Old title","text":"Old text","url":"https://old.example/item"}' - null`.  
+  Passing after fix: `✔ R4 a lost new share replaces an older stored item and removes it everywhere`.
+
+- **R5** Signed-out lost message says sign in, then paste.  
+  Failing before fix: `AssertionError ... + '' - 'The share was lost. Sign in, then paste the link or text.'`.  
+  Passing after fix: `✔ R5 signed-out lost share tells the user to sign in then paste`.
+
+- **R6** Whitespace-only fields show `(empty)`; storage and copy stay exact.  
+  Failing before fix: `AssertionError ... + ' \n\t ' - '(empty)'`.  
+  Passing after fix: `✔ R6 whitespace-only fields show (empty) while storage and copy stay exact`.
+
+- **R7** Help and Back to MyTake links at least 44 px high.  
+  Failing before fix: `AssertionError [ERR_ASSERTION]: links in main need min-height of at least 44px`.  
+  Passing after fix: `✔ R7 Help and Back to MyTake links are at least 44px high`.
+
+- **R8** Clear moves focus to paste box; Use this says "Text added." in `copy-status`; old "Copied" never remains after paste or clear.  
+  Failing before fix: `AssertionError ... + 'Copied what arrived.' - 'Text added.'`.  
+  Passing after fix: `✔ R8 Use this says Text added, Clear focuses paste, and old Copied never stays`.
+
+- **R9** `signed-out-share` has `role="status"`; `share-lost` and `shared-refused` stay in page with filled or empty text.  
+  Failing before fix: `AssertionError ... The input did not match /\brole=["']status["']/i. Input: '<p id="signed-out-share" hidden data-string="signInToSee">'`.  
+  Passing after fix: `✔ R9 signed-out-share is a status; share-lost and shared-refused stay with filled or empty text`.
+
+- **R10** Spanish `callerUnknown` is "No se puede saber aquí"; all new English texts have natural Spanish in `strings.js`.  
+  Failing before fix: `AssertionError ... + 'Aquí no se sabe' - 'No se puede saber aquí'`.  
+  Passing after fix: `✔ R10 Spanish callerUnknown reads No se puede saber aquí`.
+
+- **R11** `public/sw.js` keeps a list of at most 5 shares; each take gives newest and empties list.  
+  Failing before fix: `AssertionError ... actual Older / expected Newer` (slow older share overwrote newer one).  
+  Passing after fix: `✔ R11 two shares close together do not mix windows: take gives newest by arrival and empties list`.
+
+### Missing tests added
+
+- **T-a** R1 to R6 and R8 in `scripts/app.test.mjs`; fake element initial `hidden` states read from `public/index.html`. Failing outputs for R1 to R6 and R8 shown above before fixes; all pass after fixes.
+
+- **T-b** Clear/sign-out remove item from page and `sessionStorage`; Copy writes exactly three fields as JSON.  
+  Broken checks: removing `saveStored(null)` from Clear gave `+ '{"title":"Title","text":"Some text\\nline 2","url":"https://example.org/x"}' - null`; adding an extra copy field broke R6 and T-b with `... "extra":true` in clipboard JSON.  
+  Passing after fix: `✔ T-b Clear and sign-out remove item from page and sessionStorage; Copy writes exact JSON`.
+
+- **T-c** Every refusal code shows its own text.  
+  Broken check: mapping `too_long` to `refusedBadShare` gave `AssertionError [ERR_ASSERTION]: too_long ... + 'Your share could not be read.' - 'Your title, text or link is too long.'`.  
+  Passing after fix: `✔ T-c every refusal code shows its own text on the page`.
+
+- **T-d** New `scripts/sw.test.mjs` loads `public/sw.js` with fake `self`, `caches` and `fetch`.  
+  Broken checks: redirect `?shared=0` gave `actual '?shared=0' expected '?shared=1'`; broken cache fallback gave `actual 'broken fallback' expected 'cached home page'`; deleting current cache too gave `actual [ 'other-cache' ] expected [ 'mytake-2', 'other-cache' ]`.  
+  Passing after fixes: three `✔ T-d ...` tests (share kept/handed once/forgotten, clean 303, not cached, `/api/me` not answered; offline `/` from cache; activate deletes only older `mytake-` caches).
+
+- **T-e** `test/server/share.test.js`: `POST /shareX` and `POST /share/x` without origin give 403.  
+  Broken check (`url.pathname === "/share"` changed to `startsWith("/share")` for a moment): `AssertionError: expected 303 to be 403`.  
+  Passing after restore: `T-e POST /shareX and POST /share/x without origin give 403` (inside final `npm test` run).
+
+### Final repair commands
+
+`npm test` (in `<app folder>`):
+
+```text
+ Test Files  7 passed (7)
+      Tests  25 passed (25)
+
+✔ ... R1 ... R11 ... T-b ... T-c ...
+✔ T-d a posted share is kept, handed over once, forgotten, redirected cleanly, not cached, and /api/me is not answered
+✔ T-d with the network down / comes from the cache
+✔ T-d activating deletes only older mytake- caches
+✔ R11 two shares close together do not mix windows: take gives newest by arrival and empties list
+ℹ tests 37
+ℹ pass 37
+ℹ fail 0
+```
+
+`npm run check` (in `<app folder>`): passed, exiting 0 with generated types and no `tsc` errors.
+
+## Review repair 2 (step 02)
+
+No disagreement with the review item. Item fixed.
+
+- **R12** `share-lost` must start empty in `public/index.html`, have no `data-string`, and stay empty after `public/app.js` starts until `/api/me` answers; only `public/app.js` fills it. Test reads every visible `role="status"` element from `public/index.html` and checks the fake page before `/api/me` answers.
+  - Files changed: `public/index.html` (empty `share-lost`, removed `data-string`; `shareLost` and `shareLostSignedOut` keys stay in `strings.js`), `scripts/app.test.mjs` (R12 test and fake page support for HTML text, `data-string` attrs and pending `/api/me`), `D/04_execute/receipts/step-02.md`. `public/app.js` unchanged. `CACHE_VERSION` stays 2.
+  - Failing before fix (`npm test` in `<app folder>`):
+
+    ```text
+    ✖ R12 every visible status element starts empty with no data-string; share-lost stays empty before /api/me answers (1.805278ms)
+      AssertionError [ERR_ASSERTION]: share-lost must be empty in HTML
+      + actual - expected
+
+      + 'The share was lost. Paste a link or text below.'
+      - ''
+
+      at TestContext.<anonymous> (file:///.../scripts/app.test.mjs:671:12)
+    ℹ tests 38
+    ℹ pass 37
+    ℹ fail 1
+    ```
+
+  - Passing after fix (`npm test` in `<app folder>`): `Test Files  7 passed (7)`, `Tests  25 passed (25)`, `✔ R12 every visible status element starts empty with no data-string; share-lost stays empty before /api/me answers (3.701742ms)`, `ℹ tests 38`, `ℹ pass 38`, `ℹ fail 0`.
+  - `npm run check` (in `<app folder>`): passed, exit 0, generated types, no `tsc` errors.

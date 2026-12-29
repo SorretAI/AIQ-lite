@@ -17,8 +17,9 @@
     <h1 data-string="title">MyTake</h1>
     <p><a href="/help" data-string="helpLink">Help</a></p>
     <p id="status" role="status"></p>
-    <p id="share-lost" role="status" hidden data-string="shareLost">The share was lost. Paste a link or text below.</p>
-    <p id="signed-out-share" hidden data-string="signInToSee">Sign in to see what you shared.</p>
+    <button id="try-again" type="button" hidden data-string="tryAgain">Try again</button>
+    <p id="share-lost" role="status"></p>
+    <p id="signed-out-share" role="status" hidden data-string="signInToSee">Sign in to see what you shared.</p>
     <form id="sign-in-form" hidden>
       <label for="key" data-string="keyLabel">Sign-in key</label>
       <input id="key" name="key" type="password" autocomplete="current-password" required>
@@ -28,7 +29,7 @@
     <section id="signed-in-part" hidden>
       <h2 id="signed-in-heading" tabindex="-1" data-string="sharedHeading">What your phone sent</h2>
       <p id="shared-empty" data-string="nothingShared">Nothing shared yet.</p>
-      <p id="shared-refused" role="status" hidden></p>
+      <p id="shared-refused" role="status"></p>
       <dl id="shared-fields" hidden>
         <dt data-string="fieldTitle">Title</dt>
         <dd id="shared-title" class="raw"></dd>

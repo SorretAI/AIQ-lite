@@ -9,6 +9,33 @@ const stringsSource = readFileSync(
   fileURLToPath(new URL("../public/strings.js", import.meta.url)),
   "utf8"
 );
+const indexHtml = readFileSync(
+  fileURLToPath(new URL("../public/index.html", import.meta.url)),
+  "utf8"
+);
+
+function initialElementData(html) {
+  const data = {};
+  for (const match of html.matchAll(/<[a-z][^>]*>/gi)) {
+    const tag = match[0];
+    const idMatch = tag.match(/\bid=["']([^"']+)["']/i);
+    if (!idMatch) continue;
+    const id = idMatch[1];
+    const tagNameMatch = tag.match(/^<([a-z0-9-]+)/i);
+    const tagName = tagNameMatch[1];
+    const rest = html.slice(match.index + tag.length);
+    const closeIndex = rest.search(new RegExp(`</${tagName}\\s*>`, "i"));
+    let inner = closeIndex >= 0 ? rest.slice(0, closeIndex) : "";
+    if (inner.includes("<")) inner = "";
+    const dataStringMatch = tag.match(/\bdata-string=["']([^"']+)["']/i);
+    data[id] = {
+      hidden: /\bhidden\b/i.test(tag),
+      text: inner,
+      dataString: dataStringMatch ? dataStringMatch[1] : null
+    };
+  }
+  return data;
+}
 
 function loadStrings() {
   const sandbox = { window: {} };
@@ -74,31 +101,14 @@ function jsonResponse(data, status = 200) {
 
 function createHarness(options = {}) {
   const elements = {};
-  const ids = [
-    "status",
-    "sign-in-form",
-    "key",
-    "sign-out",
-    "signed-out-share",
-    "signed-in-part",
-    "signed-in-heading",
-    "shared-empty",
-    "shared-fields",
-    "shared-title",
-    "shared-text",
-    "shared-url",
-    "shared-refused",
-    "copy-shared",
-    "clear-shared",
-    "copy-status",
-    "paste-text",
-    "use-paste",
-    "checks-section",
-    "check-caller",
-    "checker-status",
-    "share-lost"
-  ];
-  for (const id of ids) elements[id] = new FakeElement(id);
+  const initial = initialElementData(indexHtml);
+  for (const [id, info] of Object.entries(initial)) {
+    const attrs = info.dataString ? { "data-string": info.dataString } : {};
+    const element = new FakeElement(id, attrs);
+    element.hidden = info.hidden;
+    element.textContent = info.text;
+    elements[id] = element;
+  }
 
   const document = {
     documentElement: { lang: "en" },
@@ -111,11 +121,9 @@ function createHarness(options = {}) {
       return [];
     }
   };
-  const dataStringElements = Object.keys(loadStrings().en).map((key) => {
-    const element = new FakeElement(`label-${key}`, { "data-string": key });
-    element.ownerDocument = document;
-    return element;
-  });
+  const dataStringElements = Object.entries(initial)
+    .filter(([, info]) => info.dataString)
+    .map(([id]) => elements[id]);
   for (const element of Object.values(elements)) element.ownerDocument = document;
 
   const location = {
@@ -172,6 +180,7 @@ function createHarness(options = {}) {
 
   let signedIn = options.signedIn === true;
   const calls = [];
+  const clipboardTexts = [];
   const worker = options.worker || {
     postMessage(message, transfer) {
       if (options.noWorkerAnswer) return;
@@ -196,6 +205,10 @@ function createHarness(options = {}) {
   async function fetchMock(url, init = {}) {
     calls.push({ url, init });
     if (url === "/api/me") {
+      if (options.mePending) return new Promise(() => {});
+      const shouldFail =
+        typeof options.meFails === "function" ? options.meFails() : options.meFails === true;
+      if (shouldFail) throw new Error("offline");
       return jsonResponse({ level: signedIn ? "owner" : "free", signed_in: signedIn });
     }
     if (url === "/api/login") {
@@ -241,7 +254,12 @@ function createHarness(options = {}) {
     sessionStorage,
     navigator: {
       language: options.language || "en",
-      serviceWorker: options.noServiceWorker ? undefined : serviceWorker
+      serviceWorker: options.noServiceWorker ? undefined : serviceWorker,
+      clipboard: {
+        async writeText(text) {
+          clipboardTexts.push(text);
+        }
+      }
     },
     fetch: fetchMock,
     URL,
@@ -274,6 +292,7 @@ function createHarness(options = {}) {
     history,
     sessionStorage,
     calls,
+    clipboardTexts,
     timers,
     runTimers,
     flush,
@@ -401,4 +420,289 @@ test("S02-T18 page caller check sends the made-up header and reports each answer
     const headerKey = Object.keys(headers).find((key) => key.toLowerCase() === "cf-connecting-ip");
     assert.equal(headerKey && headers[headerKey], "203.0.113.7", item.name);
   }
+});
+
+test("R1 Use this replaces an earlier share with pasted text and empty title and link", async () => {
+  const app = createHarness({
+    signedIn: true,
+    search: "?shared=1",
+    shareResult: {
+      ok: true,
+      item: { title: "Old title", text: "Old text", url: "https://old.example/item" }
+    }
+  });
+  app.run();
+  await app.flush();
+  assert.equal(app.elements["shared-title"].textContent, "Old title");
+  app.elements["paste-text"].value = "New pasted text";
+  await app.elements["use-paste"].dispatch("click");
+  await app.flush();
+  assert.equal(app.elements["shared-title"].textContent, "(empty)");
+  assert.equal(app.elements["shared-text"].textContent, "New pasted text");
+  assert.equal(app.elements["shared-url"].textContent, "(empty)");
+  assert.deepEqual(JSON.parse(app.sessionStorage.getItem("mytake-shared")), {
+    title: "",
+    text: "New pasted text",
+    url: ""
+  });
+});
+
+test("R2 empty or blank paste changes nothing and says Paste something first.", async () => {
+  const item = { title: "Old title", text: "Old text", url: "https://old.example/item" };
+  const app = createHarness({
+    signedIn: true,
+    search: "?shared=1",
+    shareResult: { ok: true, item }
+  });
+  app.run();
+  await app.flush();
+  const before = app.sessionStorage.getItem("mytake-shared");
+  for (const blank of ["", "   ", "\n\t \n"]) {
+    app.elements["paste-text"].value = blank;
+    await app.elements["use-paste"].dispatch("click");
+    await app.flush();
+    assert.equal(app.sessionStorage.getItem("mytake-shared"), before, JSON.stringify(blank));
+    assert.equal(app.elements["shared-title"].textContent, item.title);
+    assert.equal(app.elements["shared-text"].textContent, item.text);
+    assert.equal(app.elements["shared-url"].textContent, item.url);
+    assert.equal(app.elements["copy-status"].textContent, "Paste something first.");
+  }
+});
+
+test("R3 /api/me failure shows connect message and Try again; waiting item does not say Sign in to see", async () => {
+  let fail = true;
+  const app = createHarness({
+    signedIn: false,
+    search: "?shared=1",
+    shareResult: { ok: true, item: { title: "Waiting", text: "Body", url: "" } },
+    meFails: () => fail
+  });
+  app.run();
+  await app.flush();
+  assert.equal(
+    app.elements["status"].textContent,
+    "Can't connect. Check your connection and try again."
+  );
+  assert.equal(app.elements["try-again"].hidden, false);
+  assert.equal(app.elements["signed-out-share"].hidden, true);
+  assert.notEqual(app.elements["signed-out-share"].textContent, "Sign in to see what you shared.");
+  const meCalls = () => app.calls.filter((call) => call.url === "/api/me").length;
+  assert.equal(meCalls(), 1);
+  fail = false;
+  await app.elements["try-again"].dispatch("click");
+  await app.flush();
+  assert.equal(meCalls(), 2);
+  assert.equal(app.elements["try-again"].hidden, true);
+  assert.equal(app.elements["status"].textContent, "Not signed in.");
+  assert.equal(app.elements["signed-out-share"].hidden, false);
+  assert.equal(app.elements["signed-out-share"].textContent, "Sign in to see what you shared.");
+});
+
+test("R4 a lost new share replaces an older stored item and removes it everywhere", async () => {
+  const old = { title: "Old title", text: "Old text", url: "https://old.example/item" };
+  const stored = JSON.parse(JSON.stringify({ ...old }));
+  const lost = createHarness({ signedIn: true, search: "?shared=lost" });
+  lost.sessionStorage.setItem("mytake-shared", JSON.stringify(stored));
+  lost.run();
+  await lost.flush();
+  assert.equal(lost.sessionStorage.getItem("mytake-shared"), null);
+  assert.equal(lost.elements["shared-fields"].hidden, true);
+  assert.equal(lost.elements["shared-title"].textContent, "");
+  assert.equal(lost.elements["shared-text"].textContent, "");
+  assert.equal(lost.elements["shared-url"].textContent, "");
+  assert.equal(
+    lost.elements["share-lost"].textContent,
+    "The share was lost. Paste a link or text below."
+  );
+
+  const silent = createHarness({
+    signedIn: true,
+    search: "?shared=1",
+    noWorkerAnswer: true
+  });
+  silent.sessionStorage.setItem("mytake-shared", JSON.stringify(stored));
+  silent.run();
+  await silent.flush();
+  silent.runTimers();
+  await silent.flush();
+  assert.equal(silent.sessionStorage.getItem("mytake-shared"), null);
+  assert.equal(silent.elements["shared-fields"].hidden, true);
+  assert.equal(silent.elements["shared-title"].textContent, "");
+  assert.equal(silent.elements["shared-text"].textContent, "");
+});
+
+test("R5 signed-out lost share tells the user to sign in then paste", async () => {
+  const app = createHarness({ signedIn: false, search: "?shared=lost" });
+  app.run();
+  await app.flush();
+  assert.equal(
+    app.elements["share-lost"].textContent,
+    "The share was lost. Sign in, then paste the link or text."
+  );
+  assert.equal(app.elements["share-lost"].hidden, false);
+});
+
+test("R6 whitespace-only fields show (empty) while storage and copy stay exact", async () => {
+  const item = { title: " \n\t ", text: "  keep  \n", url: "   " };
+  const app = createHarness({
+    signedIn: true,
+    search: "?shared=1",
+    shareResult: { ok: true, item }
+  });
+  app.run();
+  await app.flush();
+  assert.equal(app.elements["shared-title"].textContent, "(empty)");
+  assert.equal(app.elements["shared-text"].textContent, item.text);
+  assert.equal(app.elements["shared-url"].textContent, "(empty)");
+  assert.deepEqual(JSON.parse(app.sessionStorage.getItem("mytake-shared")), item);
+  await app.elements["copy-shared"].dispatch("click");
+  await app.flush();
+  assert.deepEqual(app.clipboardTexts, [JSON.stringify(item)]);
+});
+
+test("R8 Use this says Text added, Clear focuses paste, and old Copied never stays", async () => {
+  const app = createHarness({
+    signedIn: true,
+    search: "?shared=1",
+    shareResult: { ok: true, item: { title: "Old", text: "Body", url: "" } }
+  });
+  app.run();
+  await app.flush();
+  await app.elements["copy-shared"].dispatch("click");
+  await app.flush();
+  assert.equal(app.elements["copy-status"].textContent, "Copied what arrived.");
+  app.elements["paste-text"].value = "Fresh";
+  await app.elements["use-paste"].dispatch("click");
+  await app.flush();
+  assert.equal(app.elements["copy-status"].textContent, "Text added.");
+  await app.elements["copy-shared"].dispatch("click");
+  await app.flush();
+  assert.equal(app.elements["copy-status"].textContent, "Copied what arrived.");
+  await app.elements["clear-shared"].dispatch("click");
+  await app.flush();
+  assert.equal(app.elements["copy-status"].textContent, "");
+  assert.equal(app.document.activeElement, app.elements["paste-text"]);
+});
+
+test("R9 signed-out-share is a status; share-lost and shared-refused stay with filled or empty text", async () => {
+  const tag = (id) => {
+    const match = indexHtml.match(new RegExp(`<[^>]+id=["']${id}["'][^>]*>`, "i"));
+    return match ? match[0] : "";
+  };
+  assert.match(tag("signed-out-share"), /\brole=["']status["']/i);
+
+  const fresh = createHarness({ signedIn: true });
+  fresh.run();
+  await fresh.flush();
+  assert.equal(fresh.elements["share-lost"].hidden, false);
+  assert.equal(fresh.elements["share-lost"].textContent, "");
+  assert.equal(fresh.elements["shared-refused"].hidden, false);
+  assert.equal(fresh.elements["shared-refused"].textContent, "");
+
+  const lost = createHarness({ signedIn: true, search: "?shared=lost" });
+  lost.run();
+  await lost.flush();
+  assert.equal(lost.elements["share-lost"].hidden, false);
+  assert.equal(
+    lost.elements["share-lost"].textContent,
+    "The share was lost. Paste a link or text below."
+  );
+
+  const refused = createHarness({
+    signedIn: true,
+    search: "?shared=1",
+    shareResult: { ok: false, code: "has_file" }
+  });
+  refused.run();
+  await refused.flush();
+  assert.equal(refused.elements["shared-refused"].hidden, false);
+  assert.equal(
+    refused.elements["shared-refused"].textContent,
+    "Your share included a file. Share a link or text instead."
+  );
+});
+
+test("T-b Clear and sign-out remove item from page and sessionStorage; Copy writes exact JSON", async () => {
+  const item = { title: "Title", text: "Some text\nline 2", url: "https://example.org/x" };
+  const app = createHarness({
+    signedIn: true,
+    search: "?shared=1",
+    shareResult: { ok: true, item }
+  });
+  app.run();
+  await app.flush();
+  await app.elements["copy-shared"].dispatch("click");
+  await app.flush();
+  assert.deepEqual(app.clipboardTexts, [
+    JSON.stringify({ title: item.title, text: item.text, url: item.url })
+  ]);
+  await app.elements["clear-shared"].dispatch("click");
+  await app.flush();
+  assert.equal(app.sessionStorage.getItem("mytake-shared"), null);
+  assert.equal(app.elements["shared-fields"].hidden, true);
+  assert.equal(app.elements["shared-title"].textContent, "");
+  assert.equal(app.elements["shared-text"].textContent, "");
+  assert.equal(app.elements["shared-url"].textContent, "");
+
+  app.elements["paste-text"].value = "New text";
+  await app.elements["use-paste"].dispatch("click");
+  await app.flush();
+  assert.notEqual(app.sessionStorage.getItem("mytake-shared"), null);
+  await app.elements["sign-out"].dispatch("click");
+  await app.flush();
+  assert.equal(app.sessionStorage.getItem("mytake-shared"), null);
+  assert.equal(app.elements["shared-fields"].hidden, true);
+  assert.equal(app.elements["shared-title"].textContent, "");
+  assert.equal(app.elements["shared-text"].textContent, "");
+  assert.equal(app.elements["shared-url"].textContent, "");
+});
+
+test("R12 every visible status element starts empty with no data-string; share-lost stays empty before /api/me answers", async () => {
+  let checked = 0;
+  for (const match of indexHtml.matchAll(/<([a-z][a-z0-9-]*)\b([^>]*\brole=["']status["'][^>]*)>/gi)) {
+    const tagName = match[1];
+    const attrs = match[2];
+    if (/\bhidden\b/i.test(attrs)) continue;
+    checked += 1;
+    const id = (attrs.match(/\bid=["']([^"']+)["']/i) || [])[1] || "status";
+    const rest = indexHtml.slice(match.index + match[0].length);
+    const closeIndex = rest.search(new RegExp(`</${tagName}\\s*>`, "i"));
+    const inner = closeIndex >= 0 ? rest.slice(0, closeIndex) : "";
+    assert.equal(inner.trim(), "", `${id} must be empty in HTML`);
+    assert.doesNotMatch(attrs, /\bdata-string\b/i, `${id} must have no data-string`);
+  }
+  assert.ok(checked > 0, "expected at least one visible status element");
+
+  const app = createHarness({ signedIn: false, mePending: true });
+  app.run();
+  assert.equal(app.elements["share-lost"].textContent, "", "share-lost must be empty right after app.js starts");
+  await app.flush();
+  assert.equal(app.elements["share-lost"].textContent, "", "share-lost must stay empty before /api/me answers");
+});
+
+test("T-c every refusal code shows its own text on the page", async () => {
+  const strings = loadStrings().en;
+  const codes = {
+    has_file: "refusedHasFile",
+    repeated: "refusedRepeated",
+    unknown_field: "refusedUnknownField",
+    too_large: "refusedTooLarge",
+    too_long: "refusedTooLong",
+    bad_share: "refusedBadShare",
+    empty: "refusedEmpty"
+  };
+  const seen = new Set();
+  for (const [code, key] of Object.entries(codes)) {
+    const app = createHarness({
+      signedIn: true,
+      search: "?shared=1",
+      shareResult: { ok: false, code }
+    });
+    app.run();
+    await app.flush();
+    assert.equal(app.elements["shared-refused"].textContent, strings[key], code);
+    assert.equal(app.elements["shared-refused"].hidden, false, code);
+    seen.add(app.elements["shared-refused"].textContent);
+  }
+  assert.equal(seen.size, Object.keys(codes).length);
 });

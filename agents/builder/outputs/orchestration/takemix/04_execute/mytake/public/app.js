@@ -7,6 +7,7 @@
   const input = byId("key");
   const signOut = byId("sign-out");
   const status = byId("status");
+  const tryAgain = byId("try-again");
   const signedOutShare = byId("signed-out-share");
   const signedInPart = byId("signed-in-part");
   const signedInHeading = byId("signed-in-heading");
@@ -28,6 +29,7 @@
   const SHARE_TIMEOUT = 3000;
 
   let signedIn = false;
+  let offline = false;
   let shared = null;
   let lost = false;
 
@@ -154,18 +156,23 @@
   }
 
   function displayField(value) {
-    return value === "" ? strings.emptyField || "" : value;
+    return value.trim() === "" ? strings.emptyField || "" : value;
   }
 
   function renderShareView() {
     const hasWaiting = shared !== null;
-    signedOutShare.hidden = !(!signedIn && hasWaiting);
+    const showSignedOut = !signedIn && hasWaiting && !offline;
+    signedOutShare.hidden = !showSignedOut;
+    signedOutShare.textContent = showSignedOut ? strings.signInToSee || "" : "";
     signedInPart.hidden = !signedIn;
-    shareLost.hidden = !lost;
+    shareLost.textContent = lost
+      ? (signedIn ? strings.shareLost || "" : strings.shareLostSignedOut || "")
+      : "";
     if (!signedIn) {
       sharedEmpty.hidden = false;
+      sharedEmpty.textContent = strings.nothingShared || "";
       sharedFields.hidden = true;
-      sharedRefused.hidden = true;
+      sharedRefused.textContent = "";
       sharedTitle.textContent = "";
       sharedText.textContent = "";
       sharedUrl.textContent = "";
@@ -189,7 +196,6 @@
       sharedText.textContent = "";
       sharedUrl.textContent = "";
     }
-    sharedRefused.hidden = !isRefused;
     sharedRefused.textContent = isRefused ? refusedMessage(shared.code) : "";
     copyShared.hidden = !hasItem;
     clearShared.hidden = !(shared || lost);
@@ -202,6 +208,8 @@
       const response = await fetch("/api/me");
       if (!response.ok) throw new Error("failed");
       const me = await response.json();
+      offline = false;
+      tryAgain.hidden = true;
       if (me.signed_in) {
         signedIn = true;
         form.hidden = true;
@@ -214,15 +222,17 @@
         status.textContent = strings.signedOut || "";
       }
     } catch {
+      offline = true;
       signedIn = false;
       form.hidden = true;
       signOut.hidden = true;
-      status.textContent = "";
+      tryAgain.hidden = false;
+      status.textContent = strings.connectFailed || "";
     }
     renderShareView();
     if (focusTarget === "heading" && signedIn) {
       if (signedInHeading) signedInHeading.focus();
-    } else if (focusTarget === "key" && !signedIn) {
+    } else if (focusTarget === "key" && !signedIn && !offline) {
       input.focus();
     }
   }
@@ -237,6 +247,8 @@
     shared = readStored();
     if (sharedParam === "lost") {
       lost = true;
+      shared = null;
+      saveStored(null);
       cleanAddress();
     } else if (sharedParam === "1") {
       cleanAddress();
@@ -250,12 +262,16 @@
             url: typeof result.item.url === "string" ? result.item.url : ""
           }
         };
+        lost = false;
         saveStored(shared);
       } else if (result && result.ok === false && typeof result.code === "string") {
         shared = { ok: false, code: result.code };
+        lost = false;
         saveStored(shared);
       } else {
         lost = true;
+        shared = null;
+        saveStored(null);
       }
     }
     await refresh(null);
@@ -324,17 +340,27 @@
     pasteText.value = "";
     copyStatus.textContent = "";
     renderShareView();
+    pasteText.focus();
   });
 
   usePaste.addEventListener("click", () => {
-    const base = shared && shared.ok === true ? shared.item : { title: "", text: "", url: "" };
+    const text = pasteText.value;
+    if (text.trim() === "") {
+      copyStatus.textContent = strings.pasteFirst || "";
+      return;
+    }
     shared = {
       ok: true,
-      item: { title: base.title, text: pasteText.value, url: base.url }
+      item: { title: "", text, url: "" }
     };
     lost = false;
     saveStored(shared);
+    copyStatus.textContent = strings.textAdded || "";
     renderShareView();
+  });
+
+  tryAgain.addEventListener("click", () => {
+    refresh(null).catch(() => {});
   });
 
   checkCaller.addEventListener("click", async () => {

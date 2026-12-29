@@ -60,6 +60,13 @@ a.button,
   cursor: pointer;
 }
 
+main a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+}
+
 label {
   display: block;
   margin-top: 12px;
