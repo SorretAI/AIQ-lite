@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `src/index.ts`, `public/intake.js`, `public/app.js`, `public/index.html`, `public/_headers` and the list of files under `public/`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `public/intake.js`, `public/app.js`, `public/index.html`, `public/_headers` and the list of files under `public/`.
 
 ## Steps
 
@@ -33,7 +33,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-04.md` in the contract's receipt format. Add: what Chrome on the phone offered (install or shortcut), and whether the share menu lists MyTake. Do not write the device or tailnet name.
+- `D/04_execute/receipts/step-04.md` in the [receipt format](reference.md#receipt-format). Add: what Chrome on the phone offered (install or shortcut), and whether the share menu lists MyTake. Do not write the device or tailnet name.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 04: installable app, share target and offline`
 
@@ -53,6 +53,7 @@ Change only these files. A file the step needs that is not listed means STOP.
 - S04-T6: the worker's route function never answers `/p/abc` or `/api/me` from the cache.
 - S04-T7, in `test/free/help.test.js`: every help key in `strings.js` has text in English and in Spanish, and a missing one fails (refusal).
 - S04-T8: the help page has an entry for each install step, the share entry names copy and paste, and both help files are in `PRECACHE`.
+- S04-T9, in `test/free/sharetarget.test.js`: the manifest, read as text, has the `share_target` of step 7, `start_url` `./`, `display` `standalone` and two icons that exist, and `index.html` links the manifest.
 
 **Allowed case:** a shared text with a link inside gives one link (S04-T1).
 

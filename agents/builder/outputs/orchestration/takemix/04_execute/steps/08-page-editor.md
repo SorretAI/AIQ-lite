@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/auth.ts`, `src/limits.ts`, `src/sources.ts`, `src/fetch-page.ts`, `public/intake.js`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/auth.ts`, `src/limits.ts`, `src/sources.ts`, `src/fetch-page.ts`, `public/intake.js`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
 
 ## Steps
 
@@ -52,7 +52,7 @@ CREATE TABLE reports (
 
 2. Write tests first. `public/summary.js`: `copiedRun(summary, description, size)` returns the first run of `size` words in a row found in both, or null. Ignore case and punctuation. Use 12. The person types the summary. Warn, and let them change it.
 3. `POST /api/media?kind=picture|preview|loop` takes the raw file. Check type by first bytes: PNG, JPEG, WebP for pictures (5 MiB), JPEG under 600,000 bytes for preview, MP4 for loop (20 MiB). Store in `BUCKET` under the media id. Return `{id, url}`. `GET /media/:id` serves it with its type and `X-Content-Type-Options: nosniff`, only if its page is live or the caller is owner. Support one byte range with 206.
-4. `POST /api/pages` takes `{source_id, language, source_title, summary, hook, take, question, alt, media, confirm}`. `confirm` must be true. Check all contract limits again on the server. `media` is a list of media ids that are not yet on a page. Set their `page_slug`. `user_id` is the signed-in buyer, else null. The slug is 10 characters from `abcdefghjkmnpqrstuvwxyz23456789`. Return `{slug, url, delete_key}`. Store only the key's hash. The page script keeps the key with the draft in IndexedDB.
+4. `POST /api/pages` takes `{source_id, language, source_title, summary, hook, take, question, alt, media, confirm}`. `confirm` must be true. Check all [limits](reference.md#limits) again on the server. `media` is a list of media ids that are not yet on a page. Set their `page_slug`. `user_id` is the signed-in buyer, else null. The slug is 10 characters from `abcdefghjkmnpqrstuvwxyz23456789`. Return `{slug, url, delete_key}`. Store only the key's hash. The page script keeps the key with the draft in IndexedDB.
 5. `blocks` is a JSON list of `{id, hidden}` with ids `media`, `summary`, `source`, `take`, `question`. Default order as written. `source` can never be hidden or removed.
 6. `PUT /api/pages/:slug` (`page_edit`) changes summary, hook, take, question, alt, `source_title` and `blocks`. The owner may edit any page. Anyone else only a page with their own `user_id`. The original link never changes.
 7. `GET /p/:slug`: `renderPage(page, media, source, site)` in `src/page-html.ts`, escaping every value with `escapeHtml`. It shows the summary, the original title, site name and link, the take, the picture or loop (`controls muted playsinline loop`), the thumbnail only when `show_thumbnail` is 1 with "Picture: SITE", a "Make your own take" link to `/?from=SLUG`, a report form and preview tags `og:title`, `og:description`, `og:url`, `og:image` (the preview media), `twitter:card`.
@@ -60,7 +60,7 @@ CREATE TABLE reports (
 9. `GET /p/:slug/thumbnail` answers 404 unless the page is live and `show_thumbnail` is 1. Then it reuses the step 02 safe fetch. `GET /api/pages/:slug/source` returns `{url, title}`. `app.js` uses it for `?from=`, then `parseShared` and `checkUrl` as usual.
 10. `DELETE /api/pages/:slug` with header `X-Delete-Key` or an owner session removes its files from `BUCKET`, its media rows, and sets `status` to `down`. `POST /api/pages/:slug/takedown` only sets `down`. A down page answers 410.
 11. `POST /api/pages/:slug/reports` reads a normal form (`reason`, `note`), counts 5 per hour per caller and returns a thank-you page. `GET /api/reports` and `GET /api/pages` are for the owner.
-12. `public/publish.js`: uploads media, asks "This page will be public. Publish?", publishes, then puts the page address in the message only when `public_origin` is not empty. Otherwise keep the article link and say "This page is only on your computer". It also exports `deletePage(fetcher, slug, deleteKey)`, which sends `DELETE /api/pages/SLUG` with header `X-Delete-Key`. A published draft on the phone shows a "Delete my page" button that asks first, calls it, and removes the stored key only on 204.
+12. `public/publish.js`: `pageData(draft, source)` gives the fields that both the preview and the publish request use. It uploads media, asks "This page will be public. Publish?", publishes, then puts the page address in the message only when `public_origin` is not empty. Otherwise keep the article link and say "This page is only on your computer". It also exports `deletePage(fetcher, slug, deleteKey)`, which sends `DELETE /api/pages/SLUG` with header `X-Delete-Key`. A published draft on the phone shows a "Delete my page" button that asks first, calls it, and removes the stored key only on 204.
 13. `public/plus/editor.js`: move blocks up and down, hide `media` and `question`, edit the shown source title, save, and list your pages with Take down.
 14. Preview before publishing. A **Preview page** button shows the page as it will look (blocks in order: media, summary, source, take, question) from the draft on the phone, with `textContent`. Preview sends no request, publishes nothing and counts nothing. The publish question comes after it.
 15. Page address on the picture and reel. The owner's domain is AIQueue.net and it is set in `config/site.json` as `public_origin` (step 10). After the page exists, and only when `public_origin` is not empty, render the pictures and the reel again with the short page address (host and path, no `https://`) on the image and on the last reel frame. `shortAddress(url)` in `public/cards.js` returns it. Share or save these new files.
@@ -74,7 +74,7 @@ CREATE TABLE reports (
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-08.md` in the contract's receipt format. Add: one refusal and the page headers from `curl -I`.
+- `D/04_execute/receipts/step-08.md` in the [receipt format](reference.md#receipt-format). Add: one refusal and the page headers from `curl -I`.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 08: pages, reports and editor`
 
@@ -100,6 +100,8 @@ Change only these files. A file the step needs that is not listed means STOP.
 - S08-T12, in `test/free/publish.test.js`: the preview is built with no request and no publish call (refusal).
 - S08-T13, in `test/free/cards.test.js` and `test/free/motion.test.js`: `shortAddress("https://aiqueue.net/p/abcdefghjk")` is `aiqueue.net/p/abcdefghjk`, and it is drawn on the picture and in the last reel segment.
 - S08-T14: with an empty `public_origin` no page address is drawn (refusal).
+- S08-T15, in `test/free/publish.test.js` and `test/server/pages.test.js`: the preview and the publish request come from `pageData(draft, source)`, and the published page shows each of its fields.
+- S08-T16, in `test/server/pages.test.js`: a `PUT` that also sends `url` or `source_id` leaves the page's original link unchanged (refusal).
 
 **Allowed case:** a published page shows the take and the original link once (S08-T1).
 

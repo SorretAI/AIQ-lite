@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `config/site.json`, `src/index.ts`, `src/sources.ts`, `src/access.ts`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `config/site.json`, `src/index.ts`, `src/sources.ts`, `src/access.ts`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
 
 ## Steps
 
@@ -25,7 +25,7 @@
 | linkedin | post, carousel, loop | 3000 | In the post. Carousel means several images |
 | threads | post, loop | 500 | A link attachment works only on text posts |
 
-3. `public/platforms.js`: `countText(platformId, text)`, `textFor(platform, draft, link)`, `fits(platform, text)`. Count code points. For `x`, count each link as 23 and write `check first` beside that rule.
+3. `public/platforms.js`: `countText(platformId, text)`, `textFor(platform, draft, link)`, `fits(platform, text)` and `formatSize(format)`, which gives the pixel size: post and carousel 1080 by 1350, still, reel and loop 1080 by 1920, preview 1200 by 630. Count code points. For `x`, count each link as 23 and write `check first` beside that rule.
 4. Voice sheets. Each file has the same five headings: Length, Tone, Format, Hashtags, Link. Write these, in plain words:
 
 | id | Length | Tone | Format | Hashtags | Link |
@@ -53,7 +53,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-09.md` in the contract's receipt format. Add: a table of platform, `check first` or `checked`, and what the share menu delivered.
+- `D/04_execute/receipts/step-09.md` in the [receipt format](reference.md#receipt-format). Add: a table of platform, `check first` or `checked`, and what the share menu delivered.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 09: seven platforms and voices`
 
@@ -74,6 +74,9 @@ Change only these files. A file the step needs that is not listed means STOP.
 - S09-T7, in `test/free/history.test.js`: with history off, nothing is stored (refusal).
 - S09-T8: a canceled share is never `shared` (refusal).
 - S09-T9: a destination with no record reads `not_known`, never 0.
+- S09-T10, in `test/free/platforms.test.js`: every format of every platform has the pixel size of step 3, and an unknown format has none (refusal).
+- S09-T11, in `test/free/platforms.test.js`: each platform's `link_advice` is the text in the table of step 2.
+- S09-T12, in `test/server/voices.test.js`: no file under `src/` or `public/`, read as text, names an AI service host: `api.openai.com`, `api.anthropic.com`, `generativelanguage.googleapis.com`, `api.mistral.ai`, `api.cohere.com` or `openrouter.ai` (refusal).
 
 **Allowed case:** the rewrite prompt holds the voice sheet and the take (S09-T5).
 

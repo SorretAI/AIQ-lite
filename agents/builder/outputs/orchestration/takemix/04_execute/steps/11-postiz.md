@@ -10,7 +10,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `src/index.ts`, `src/bindings.d.ts`, `src/access.ts`, `src/limits.ts`, `src/media.ts`, `migrations/0001_sign_in.sql`, `vitest.config.ts`, `public/app.js` and `RUNBOOK.md`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `src/bindings.d.ts`, `src/access.ts`, `src/limits.ts`, `src/media.ts`, `migrations/0001_sign_in.sql`, `vitest.config.ts`, `public/app.js` and `RUNBOOK.md`.
 
 ## Steps
 
@@ -52,7 +52,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-11.md` in the contract's receipt format. Add: which platforms accepted a draft, which were not tried, and no address or key.
+- `D/04_execute/receipts/step-11.md` in the [receipt format](reference.md#receipt-format). Add: which platforms accepted a draft, which were not tried, and no address or key.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 11: send drafts to Postiz`
 

@@ -8,14 +8,14 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `package.json`, `public/looks.js`, `public/cards.js`, `public/share.js`, `public/sw.js`, `scripts/lib/axi.mjs`, `THIRD-PARTY.md` and, if step 06 is built, `public/plus/looks/`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `package.json`, `public/looks.js`, `public/cards.js`, `public/share.js`, `public/sw.js`, `scripts/lib/axi.mjs`, `THIRD-PARTY.md` and, if step 06 is built, `public/plus/looks/`.
 
 ## Steps
 
 1. Run `npm install --save-exact mediabunny@1.66.8`. It is under MPL-2.0. Add it to `THIRD-PARTY.md`.
 2. `scripts/vendor.mjs` copies `node_modules/mediabunny/dist/bundles/mediabunny.min.mjs` to `public/vendor/` unchanged. It uses `runCli` with a 30 second limit and exports `vendor(from, to, {force})`. A missing target is copied, an equal one is left alone with `status: unchanged`, and a different one exits 1 unless `--force` is given. Write `scripts/vendor.test.mjs` first. Add the script `"vendor": "node scripts/vendor.mjs"`, run it and commit the copy.
 3. Write the tests first.
-4. `public/motion.js`: `loopPlan()` returns `{fps: 30, seconds: 3}`. `reelPlan(draft)` returns segments hook 3 s, card text 5 s, question or invitation 3 s, at 30 frames a second. `canMakeVideo(lib, width, height)` uses `lib.canEncodeVideo("avc", {width, height})` and returns false on any error. `makeVideo(lib, canvas, drawFrame, seconds)` returns a `Blob`. `lib` is passed in so tests use a fake.
+4. `public/motion.js`: `loopPlan()` returns `{fps: 30, seconds: 3}`. `reelPlan(draft)` returns segments hook 3 s, card text 5 s, question or invitation 3 s, at 30 frames a second. `canMakeVideo(lib, width, height)` uses `lib.canEncodeVideo("avc", {width, height})` and returns false on any error. `makeVideo(lib, canvas, drawFrame, seconds)` returns a `Blob`. `lib` is passed in so tests use a fake. `exportReel(lib, canvas, drawFrame, draft, still)` returns `{kind: "video", blob}`, or `{kind: "still", blob}` from `still()` when `canMakeVideo` is false or `makeVideo` fails.
 5. The calls, with `lib` from `import("./vendor/mediabunny.min.mjs")`: `new Output({format: new Mp4OutputFormat({fastStart: "in-memory"}), target: new BufferTarget()})`, `new CanvasSource(canvas, {codec: "avc", bitrate: QUALITY_HIGH})`, `output.addVideoTrack(src, {frameRate: 30})`, `await output.start()`, for each frame draw then `await src.add(i / 30, 1 / 30)`, then `await output.finalize()`. Size 1080 by 1920.
 6. `drawLook(ctx, look, palette, image, t)` gets `t` from 0 to 1. Code-drawn looks move gently and the frame at 1 equals the frame at 0. A rendered look (step 06, if present) plays its `loop.mp4`: set `video.currentTime`, wait for `seeked`, then draw. Own pictures move by a slow zoom.
 7. When video cannot be made, say so plainly and offer the 1080 by 1920 still. Show progress and a Cancel button. Honor reduced motion by not playing previews on their own.
@@ -30,7 +30,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-07.md` in the contract's receipt format. Add: phone result as works, fails or not tried. Never call desktop success a phone success.
+- `D/04_execute/receipts/step-07.md` in the [receipt format](reference.md#receipt-format). Add: phone result as works, fails or not tried. Never call desktop success a phone success.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 07: loops, reels and still fallback`
 
@@ -50,6 +50,8 @@ Change only these files. A file the step needs that is not listed means STOP.
 - S07-T6: `ffmpegArgs` equals the list above.
 - S07-T7, in `scripts/vendor.test.mjs`: a different target is not replaced without `--force` (refusal), and `--bogus` exits 2.
 - S07-T8, in `scripts/make-webp.test.mjs`: an existing output without `--force` exits 1 before `ffmpeg` runs, and `--bogus` exits 2 (refusal).
+- S07-T9, in `test/free/motion.test.js`: `makeVideo` with a fake library adds one video track and no audio track (refusal).
+- S07-T10, in `test/free/motion.test.js`: `exportReel` returns the still when the fake library says no or throws while encoding, and the video otherwise.
 
 **Allowed case:** frames are written at 30 a second and the video is finished once (S07-T4).
 

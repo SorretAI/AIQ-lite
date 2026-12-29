@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `public/drafts.js`, `public/message.js`, `public/share.js`, `public/app.js`, `public/sw.js` and `test/free/offline.test.js`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `public/drafts.js`, `public/message.js`, `public/share.js`, `public/app.js`, `public/sw.js` and `test/free/offline.test.js`.
 
 ## Steps
 
@@ -16,7 +16,7 @@
 2. Sizes: image post and each carousel card 1080 by 1350 PNG. Still 1080 by 1920 PNG. Link preview 1200 by 630 JPEG under 600,000 bytes, lowering quality from 0.85 until it fits.
 3. `public/looks.js`: `await drawLook(ctx, look, palette, image)` draws `image` if given, else the look's drawing function, at the canvas size.
 4. `public/cards.js`: `layoutText(ctx, text, box)` returns `{fits, size, lines}` with a smallest size of 40. Also `cardPlan(draft, index, total)`, `await drawCard(ctx, draft, index, total, {look, palette, image})` with `total` 1 or 3, `makeStill(...)`, `makeLinkPreview(...)`, `shortLink(url)` (host and start of path, cut with `…`), `contrast(hexA, hexB)` and `checkPicture(bytes)` returning `{ok, type, width, height, reason}`.
-5. Content: post shows hook, card text, site name and short link. Carousel card 1 hook, card 2 card text, card 3 the question or an invitation to read the original, plus site name and link. Each picture carries "My take" or "Mi opinión". Put all text on a solid panel inside a 72 pixel margin, contrast at least 4.5 to 1. Text wraps, then shrinks to no less than 40 pixels, else say it does not fit and block export. Pictures need a hook.
+5. Content: post shows hook, card text, site name and short link. Carousel card 1 hook, card 2 card text, card 3 the question or an invitation to read the original, plus site name and link. Each picture carries "My take" or "Mi opinión". Put all text on a solid panel inside a 72 pixel margin, contrast at least 4.5 to 1. Text wraps, then shrinks to no less than 40 pixels, else say it does not fit and block export. Pictures need a hook. The still shows the hook and the take, with the same label. A long take follows the same rule: it wraps, then shrinks to no less than 40 pixels, else say it does not fit and block the still.
 6. Own picture: PNG or JPEG, at most 5 MiB and 16 megapixels, checked by first bytes, read size from the header before decoding, redrawn with `createImageBitmap` keeping orientation so location data is removed. Store only the redrawn copy in `draft.picture`. Refuse SVG and other files. The person confirms they may use it. Ask for a picture description (`alt`).
 7. Use no `Math.random` or dates in drawings. Use a small seeded generator. System fonts only.
 8. Three starter looks, each with two palettes. Draw with paths and fills. No emoji, no clip art, no stock two-color gradient as the picture.
@@ -34,7 +34,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-05.md` in the contract's receipt format. Add: which checks ran on a phone and which only on a desktop.
+- `D/04_execute/receipts/step-05.md` in the [receipt format](reference.md#receipt-format). Add: which checks ran on a phone and which only on a desktop.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 05: looks, pictures and sharing`
 
@@ -52,6 +52,7 @@ Change only these files. A file the step needs that is not listed means STOP.
 - S05-T4: the plan for one card and for three cards holds the parts above, labeled in both languages.
 - S05-T5: an SVG, a text file named `.png`, or a 20 megapixel header is refused (refusal).
 - S05-T6: the precache test of step 04 still passes.
+- S05-T7, in `test/free/cards.test.js`: the still draws the hook and the take, and a take too long for it gives `fits` false and blocks the still (refusal).
 
 **Allowed case:** a post and three cards hold their parts in both languages (S05-T4).
 

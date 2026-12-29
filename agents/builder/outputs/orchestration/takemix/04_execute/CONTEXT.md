@@ -2,12 +2,14 @@
 type: stage
 stage: 04_execute
 ---
-# Implement one accepted slice
+# 04_execute · Build one step at a time
 
-**Inputs.** The [status page](../STATUS.md), one [step sheet](steps/CONTEXT.md) and the [build contract](../02_contract/mytake-contract.md). Follow the [global stage](../../../../04_execute/CONTEXT.md).
+**Inputs.** The [status page](../STATUS.md), the [contract](../02_contract/mytake-contract.md), one [step sheet](steps/CONTEXT.md), the [build reference](steps/reference.md) and the [global stage](../../../../04_execute/CONTEXT.md).
 
-**Process.** Build one step on its own branch with the [OpenCode prompt](../03_resolve/opencode-prompt.md). Start step 02 only when `02_contract` and `03_resolve` each have an `approve` line under Decisions on the status page.
+**State.** Paused after step 01. Steps 00 and 01 were written before the contract was approved.
 
-**Outputs.** The candidate in [`mytake/`](mytake/AGENTS.md) and one receipt per step in `receipts/` ([00](receipts/step-00.md), [01](receipts/step-01.md) and its [review](receipts/step-01-review.md)).
+**Process.** Build one step on its own branch with the [prompt](../03_resolve/opencode-prompt.md). Step 02 starts only after `approve` lines for `02_contract`, `03_resolve` and step 01.
 
-**Human check.** Inspect the file list, one allowed case and one refusal. Answer `approve`, `revise` or `hold`; a merge approves that step only. [Return to the dossier](../CONTEXT.md).
+**Outputs.** Code in [`mytake/`](mytake/AGENTS.md). One receipt per step in `receipts/` ([00](receipts/step-00.md), [01](receipts/step-01.md) and its [review](receipts/step-01-review.md)).
+
+**Your decision.** Check the file list, one allowed case and one refusal. Answer `approve`, `revise` or `hold`.

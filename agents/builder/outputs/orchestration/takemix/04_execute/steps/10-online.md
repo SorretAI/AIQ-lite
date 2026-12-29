@@ -10,7 +10,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `wrangler.jsonc`, `config/site.json`, `migrations/`, `scripts/owner-key.mjs`, its test and `scripts/lib/axi.mjs`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `wrangler.jsonc`, `config/site.json`, `migrations/`, `scripts/owner-key.mjs`, its test and `scripts/lib/axi.mjs`.
 
 ## Steps
 
@@ -27,7 +27,8 @@
 11. LUISFE, restore drill (test data only): publish a test page, note the time, take it down, then `npx wrangler d1 time-travel restore mytake --timestamp=TIME CFG`. Expected: the page is live again. Take it down again.
 12. LUISFE, rollback drill: `npx wrangler deployments list CFG`, then `npx wrangler rollback CFG`, run the smoke test, then deploy again.
 13. LUISFE: in the Cloudflare dashboard confirm the plan is free and no usage alert or charge shows. Free limits: 100,000 requests a day, 10 ms of processor time each, D1 5 GB, R2 10 GB.
-14. LUISFE, caller address check: the limits tell callers apart by the `CF-Connecting-IP` header, which is trusted only if Cloudflare sets it itself. This is unverified until this step. Send six wrong keys to the online address, each request with a different made-up `CF-Connecting-IP` header and the right `Origin`. Expected: the sixth answers 429. If it answers 401, STOP and record a bug.
+14. Turn on the caller address, off since step 02: `wrangler.online.jsonc` sets the variable `TRUST_CF_IP` to `"true"`, and `callerKey` reads the `CF-Connecting-IP` header only then. Test both cases; S02-T13 stays as it is. Do this before the deploy of step 8.
+15. LUISFE, caller address check: the header is trusted only if Cloudflare sets it itself. This is unverified until this step. Send six wrong keys to the online address, each request with a different made-up `CF-Connecting-IP` header and the right `Origin`. Expected: the sixth answers 429. If it answers 401, STOP and record a bug.
 
 ### Stop if
 
@@ -38,7 +39,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-10.md` in the contract's receipt format. Add: smoke output, drill results, and "spending: zero" only if Luisfe confirmed it. No account ids or keys.
+- `D/04_execute/receipts/step-10.md` in the [receipt format](reference.md#receipt-format). Add: smoke output, drill results, and "spending: zero" only if Luisfe confirmed it. No account ids or keys.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 10: owner-only online setup and runbook`
 
@@ -46,7 +47,7 @@
 
 Change only these files. A file the step needs that is not listed means STOP.
 
-`D/04_execute/mytake/wrangler.online.jsonc`, `D/04_execute/mytake/config/site.json`, `D/04_execute/mytake/scripts/owner-key.mjs`, `D/04_execute/mytake/scripts/owner-key.test.mjs`, `D/04_execute/mytake/scripts/smoke.mjs`, `D/04_execute/mytake/scripts/smoke.test.mjs`, `D/04_execute/mytake/RUNBOOK.md`.
+`D/04_execute/mytake/wrangler.online.jsonc`, `D/04_execute/mytake/config/site.json`, `D/04_execute/mytake/scripts/owner-key.mjs`, `D/04_execute/mytake/scripts/owner-key.test.mjs`, `D/04_execute/mytake/scripts/smoke.mjs`, `D/04_execute/mytake/scripts/smoke.test.mjs`, `D/04_execute/mytake/RUNBOOK.md`, `D/04_execute/mytake/src/limits.ts`, `D/04_execute/mytake/src/auth.ts`, `D/04_execute/mytake/src/bindings.d.ts`, `D/04_execute/mytake/test/server/auth.test.js`.
 
 ## Done when
 

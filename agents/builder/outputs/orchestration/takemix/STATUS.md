@@ -1,73 +1,70 @@
 # MyTake · Status
 
-This is the only status page. The [decision record](02_contract/02_decisions/decision-log.md) says what was decided about the product.
-
 ## Now
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute, milestone 1 | Waiting for you. Nothing is building. | You (Luisfe) | 1. Check step 01 and merge the move pull request. 2. Reply `approve`, `revise` or `hold` for `02_contract` and `03_resolve`. Step 02 starts after both. |
+| 02_contract | none, nothing is building | You (Luisfe) | Waiting for Luisfe's answer on [02_contract](02_contract/mytake-contract.md), with the [01_init spec](01_init/mytake-tool-spec.md), the [03_resolve plan](03_resolve/mytake-plan.md) and [step 01](04_execute/receipts/step-01.md) |
 
-**`02_contract` and `03_resolve` need your yes on the moved contract and plan.** You approved them in their earlier place. Since then they moved here, and dropped decisions were put back. Until you answer `approve`, OpenCode does not start step 02.
-
-## Decisions
-
-An agent adds a line only after Luisfe answers. No line means no approval. Each answer is `approve`, `revise` or `hold`. A line for a Builder stage starts with its folder name, for example `02_contract`.
-
-Merges approve single steps inside 04_execute: yes
-
-`05_test` needs a separate `04_execute, whole candidate` line that only Luisfe's own answer gives. There is no such line yet.
-
-| Date | Stage or step | Exact commit | Decision | Who | Reason, limits and next |
-|---|---|---|---|---|---|
-| 28 December 2026 | 01_init: scope v7 | `b4bd0f5` | approve | Luisfe | Scope only. No building, hosting or spending. The tool spec file was written later and is not covered |
-| 28 December 2026 | Contract, plan and sheets in the earlier private place | `8d5fa0a` there | approve (merge) | Luisfe | The earlier place only. The moved version needs a new answer |
-| 28 December 2026 | Step 00, in the earlier private place | `2e154b4` there | approve (merge) | Luisfe | That step only |
-| 28 December 2026 | Move MyTake back into AIQ-Lite | none, given in chat | approve | Luisfe | The move and building milestone 1 in public. No Builder stage moves with it |
+One answer may cover all four: `approve`, `revise` or `hold`. Each is recorded as its own line under Decisions. Merging the tidy-up pull request only keeps the files.
 
 ## Stages
 
-| Stage | Status | What it is here |
-|---|---|---|
-| 01_init | approved (scope v7) | [Scope v7](01_init/mytake-scope-v7.md). The moved [tool spec](01_init/mytake-tool-spec.md) file is pending |
-| 02_contract | needs your yes | [Contract](02_contract/mytake-contract.md) |
-| 03_resolve | needs your yes | [Plan](03_resolve/mytake-plan.md), with the step order, and the [OpenCode prompt](03_resolve/opencode-prompt.md) |
-| 04_execute | steps 00 and 01 built in the earlier place | [Step sheets](04_execute/steps/CONTEXT.md), one step at a time, below |
-| 05_test | not started | A separate reviewer tests the whole milestone |
-| 06_run | not started | You use it for real |
-| 07_debug | not started | Fix, retest, return to Master |
+| Stage | State |
+|---|---|
+| 01_init | scope approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) rewritten from it, waiting with the contract |
+| 02_contract | waiting for you: [contract](02_contract/mytake-contract.md) |
+| 03_resolve | waiting for the contract: [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
+| 04_execute | paused after step 01; code written before the contract was approved |
+| 05_test, 06_run, 07_debug | not started |
 
-A merge never moves a tool to the next Builder stage. Luisfe's merge approves one small step inside 04_execute.
+## Decisions
 
-**After 07_debug** and a written `approve`, the code moves from `04_execute/mytake/` to `aiq/master/02_workbench/tools/mytake/`, leaving a pointer. There is one copy only, and Guild uses it from there.
+Your approvals. Product choices are in [decisions.md](decisions.md). An agent adds a line only after Luisfe answers. No line means no approval. A line starts with `02_contract`, `03_resolve` or `04_execute, step 01` and so on.
 
-## Steps of stage 04
+Merges approve single steps inside 04_execute: yes
 
-Status is `todo`, `built` or `skipped` (only you, only steps 06 and 11). On `master`, `built` means you approved the step by merging it.
+`05_test` needs a separate `04_execute, whole candidate` line.
 
-| Step | Status | Branch | Date | Model | Notes |
+| Date | Stage or step | Exact commit | Decision | Who | Reason, limits and next |
 |---|---|---|---|---|---|
-| [00 Workspace](04_execute/steps/00-workspace.md) | built | earlier place | 2026-12-28 | DeepSeek V4.1 Flash 1214 | Approved. [Receipt](04_execute/receipts/step-00.md) |
-| [01 Sign-in](04_execute/steps/01-sign-in.md) | built | earlier place | 2026-12-28 | DeepSeek V4.1 Flash 1214 | built; merging the move pull request approves it. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), two [bugs](07_debug/bugs.md). Your computer checks are still to run |
-| [02 Capture](04_execute/steps/02-capture.md) | todo | | | | Fixes B002 and B003 first |
-| [03 Take](04_execute/steps/03-take.md) | todo | | | | |
-| [04 Phone](04_execute/steps/04-phone.md) | todo | | | | |
-| [05 Pictures](04_execute/steps/05-pictures.md) | todo | | | | |
-| [06 Workstation looks](04_execute/steps/06-workstation-looks.md) | todo | | | | Adds screens for paid levels to public code |
-| [07 Motion](04_execute/steps/07-motion.md) | todo | | | | |
-| [08 Page and editor](04_execute/steps/08-page-editor.md) | todo | | | | Adds screens for paid levels to public code |
-| [09 Seven platforms](04_execute/steps/09-platforms.md) | todo | | | | Adds screens for paid levels to public code |
-| [10 Online](04_execute/steps/10-online.md) | todo | | | | Milestone 2, not started. Needs its own `approve` |
-| [11 Postiz](04_execute/steps/11-postiz.md) | todo | | | | Milestone 2, not started. Needs its own `approve` |
+| 28 December 2026 | 01_init: scope v7 | `b4bd0f5` | approve | Luisfe | Scope only. Later files not covered |
+| 28 December 2026 | Contract, plan and sheets in the earlier private place | `8d5fa0a` there | approve (merge) | Luisfe | The earlier place only. The moved version needs a new answer |
+| 28 December 2026 | Step 00, in the earlier private place | `2e154b4` there | approve (merge) | Luisfe | That step only |
+| 28 December 2026 | Move MyTake back into AIQ-Lite | none, given in chat | approve | Luisfe | The move and public milestone 1 only |
 
-## Milestones
+## Steps
 
-| Milestone | Steps | State |
+`built` means the code exists, not that it is approved.
+
+| Step | Status | Branch, date, model | Notes |
+|---|---|---|---|
+| [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
+| [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Needs your approval after the contract. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
+| [02](04_execute/steps/02-capture.md) | todo | | Fixes B002 to B007 first |
+| [03](04_execute/steps/03-take.md) | todo | | |
+| [04](04_execute/steps/04-phone.md) | todo | | |
+| [05](04_execute/steps/05-pictures.md) | todo | | |
+| [06](04_execute/steps/06-workstation-looks.md) | todo | | Publishes paid-level screens |
+| [07](04_execute/steps/07-motion.md) | todo | | |
+| [08](04_execute/steps/08-page-editor.md) | todo | | |
+| [09](04_execute/steps/09-platforms.md) | todo | | |
+| [10](04_execute/steps/10-online.md) | todo | | Milestone 2, needs `approve` |
+| [11](04_execute/steps/11-postiz.md) | todo | | Milestone 2, needs `approve` |
+
+## Code check, 29 December
+
+| Code | Against the contract | What happens |
 |---|---|---|
-| 1 · The app on your phone | 00 to 09 | waiting for you |
-| 2 · Online and Postiz | [10](04_execute/steps/10-online.md) and [11](04_execute/steps/11-postiz.md) | not started, needs its own `approve` |
-| 3 · Customers and payment | 12 to 15, private sheets | not started, needs its own `approve` |
+| Step 00 | matches | All files stay |
+| Step 01 | matches, apart from small changes | All files stay. [Step 02](04_execute/steps/02-capture.md) fixes the try count, the made-up address header, control sizes, focus after sign in and out, errors as JSON and the key command. Nothing goes except one unused branch |
 
-## Check step 01 on your computer
+- Checked by Claude: the contract, the step sheets and the code of steps 00 and 01. This is not an approval.
+- Contract: each guardrail now names a test, a check by eye or Claude's review.
+- Sheets 02, 04, 05, 07, 08 and 09 gained tests for promises that had none.
+- Now declared: the DNS lookup, “Install” may only add a shortcut, and two sign-in gaps until step 02.
+- Not done: no phone check. Guardrail 17 gets its test in milestone 3.
 
-From the [app folder](04_execute/mytake/AGENTS.md): `npm ci`, `npm run migrate`, `npm run owner-key -- --local`, `npm run dev`, then sign in, reload and sign out.
+## Try it
+
+In the [app folder](04_execute/mytake/AGENTS.md): `npm ci`, `npm run migrate`, `npm run owner-key -- --local`, `npm run dev`. Open `http://localhost:8787`, sign in, reload, sign out.

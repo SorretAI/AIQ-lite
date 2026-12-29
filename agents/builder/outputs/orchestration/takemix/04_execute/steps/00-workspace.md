@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet and the app folder's `.gitignore`. This step is built. The sheet is kept as its record.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet and the app folder's `.gitignore`. This step is built. The sheet is kept as its record.
 
 ## Steps
 
@@ -86,7 +86,7 @@ Expected from `curl`: `{"ok":true,"app":"mytake"}`. Do not put `npm run dev` in 
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-00.md` in the contract's receipt format. Add: output of `node -v`, the installed versions from `npm ls --depth=0` and the `curl` answer.
+- `D/04_execute/receipts/step-00.md` in the [receipt format](reference.md#receipt-format). Add: output of `node -v`, the installed versions from `npm ls --depth=0` and the `curl` answer.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 00: workspace and health route`
 

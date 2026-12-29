@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `package.json`, `vitest.config.ts`, `src/index.ts`, `wrangler.jsonc`, `tsconfig.json`, `public/index.html`, `public/style.css`, `config/site.json`, `scripts/fixtures-server.mjs` and `test/fixtures/` (step 00).
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `package.json`, `vitest.config.ts`, `src/index.ts`, `wrangler.jsonc`, `tsconfig.json`, `public/index.html`, `public/style.css`, `config/site.json`, `scripts/fixtures-server.mjs` and `test/fixtures/` (step 00).
 
 ## Steps
 
@@ -17,7 +17,7 @@ Do Part A first, then Part B.
 ### Part A: command standard
 
 A1. Run `npm version 0.1.0 --no-git-tag-version`. It sets the version in `package.json` and `package-lock.json`. Then set the `test` script to `WRANGLER_SEND_METRICS=false CLOUDFLARE_CF_FETCH_ENABLED=false vitest run && node --test scripts/*.test.mjs`.
-A2. Write `scripts/axi.test.mjs` first (S01-T12, S01-T13) and see it fail with `node --test scripts/axi.test.mjs`. Then create `scripts/lib/axi.mjs`, which follows [Script commands](../../02_contract/mytake-contract.md#script-commands) with `node:` modules only:
+A2. Write `scripts/axi.test.mjs` first (S01-T12, S01-T13) and see it fail with `node --test scripts/axi.test.mjs`. Then create `scripts/lib/axi.mjs`, which follows [Script commands](reference.md#script-commands) with `node:` modules only:
     - `toon(object)` returns TOON text. A string, number, boolean or null is `key: value`. A list of plain values is `key[2]: a,b`. A list of flat objects with the same keys is `key[2]{a,b}:` followed by one row each, indented two spaces. An empty list is `key[0]:`. Quote a string that is empty, has outer spaces, starts with `-`, reads as a number, `true`, `false` or `null`, or holds a comma, colon, quote, backslash, bracket, brace or line break, and escape `\\`, `\"`, `\n`, `\r` and `\t`. Nested objects and other control characters throw.
     - `runCli({url, name, help, options, maxArgs, timeoutMs}, main)` runs `main({values, args})` only when Node started the file at `url`, not on import, that is when `realpathSync(process.argv[1]) === fileURLToPath(url)`. `options` is the form `parseArgs` from `node:util` takes, with `strict` on. `runCli` adds `--help` and `--version` to them. `--help` prints the text `help` as it is, not TOON. The version is read from `package.json`. `maxArgs` is how many plain arguments the command takes and defaults to 0: set `allowPositionals` and count them. It prints what `main` returns with `toon`, and prints nothing when `main` returns `undefined`. It prints a thrown error as `error:` and `help:` lines. An unknown or extra argument exits 2 and is named. Other errors exit 1. A `timeoutMs` of null means no limit, else it exits 1 when the time passes. Set `process.exitCode` instead of cutting the output off. Only the time limit ends the process itself, after its message is written.
     - `UsageError`, which `main` throws for exit 2.
@@ -56,7 +56,7 @@ CREATE TABLE settings (
 2. In `vitest.config.ts` use `defineConfig(async () => ...)`, call `readD1Migrations("./migrations")`, imported from `@cloudflare/vitest-plugin`, pass it to `cloudflareTest` as `miniflare: { bindings: { TEST_MIGRATIONS, ALPHA_ONLY: "true" } }` and add `setupFiles: ["./test/setup.js"]`. `test/setup.js` calls `applyD1Migrations(env.DB, env.TEST_MIGRATIONS)`, importing from `cloudflare:test` and `env` from `cloudflare:workers`.
 3. Write the tests below. Then write the code.
 4. `src/http.ts`: `json(data, status)`, `error(code, status)`, `readJson(request, maxBytes)` (check the real body size, not only the header; too large gives 413 `too_large`, bad JSON gives 400 `bad_json`; the limit is 32 KiB), `sameOrigin(request)` (true when the `Origin` header exists and `new URL(origin).host === new URL(request.url).host`), `sha256Hex(text)`, `randomId(bytes)` (base64url from `crypto.getRandomValues`).
-5. `src/access.ts`: `LEVELS`, `FEATURES` exactly as in the contract table, `allows(level, feature, site)`. When `site.alpha_only` is true, `capture` and `publish` need `owner`. An unknown level or feature is refused. `siteFor(env)` returns `config/site.json` with `alpha_only` true when the file says so or `env.ALPHA_ONLY` is `"true"`, so the variable can only make it stricter. Every server check uses `siteFor`. Tests set it, so they do not depend on the file. `src/bindings.d.ts` declares `interface Env { ALPHA_ONLY?: string }`.
+5. `src/access.ts`: `LEVELS`, `FEATURES` exactly as in the [build reference table](reference.md#features-and-levels), `allows(level, feature, site)`. When `site.alpha_only` is true, `capture` and `publish` need `owner`. An unknown level or feature is refused. `siteFor(env)` returns `config/site.json` with `alpha_only` true when the file says so or `env.ALPHA_ONLY` is `"true"`, so the variable can only make it stricter. Every server check uses `siteFor`. Tests set it, so they do not depend on the file. `src/bindings.d.ts` declares `interface Env { ALPHA_ONLY?: string }`.
 6. `src/limits.ts`: `hit(db, key, max, windowSeconds)` adds one and returns false when the window already holds `max`. `peek(db, key, max, windowSeconds)` checks without adding. `callerKey(request)` returns SHA-256 of the `CF-Connecting-IP` header, or of `local`.
 7. `src/auth.ts`: `login(request, env)`, `logout(request, env)`, `currentUser(request, env)` returning `{level, userId}` (`free` when no valid session), `sessionCookie(value, hostname, maxAge)`. Cookie name `mytake_session`, `HttpOnly; SameSite=Lax; Path=/; Max-Age=2592000`, plus `Secure` unless hostname is `localhost` or `127.0.0.1`. Store only the SHA-256 of the cookie value. Compare hashes without stopping at the first difference.
 8. Login order: check origin, then `peek` the failed count (429), then compare. Only a wrong key calls `hit`. A new login deletes expired sessions.
@@ -76,7 +76,7 @@ CREATE TABLE settings (
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-01.md` in the contract's receipt format. Add: the migration output. Never write the key or any part of it.
+- `D/04_execute/receipts/step-01.md` in the [receipt format](reference.md#receipt-format). Add: the migration output. Never write the key or any part of it.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 01: database, levels and owner sign-in`
 

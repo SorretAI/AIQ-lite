@@ -2,12 +2,12 @@
 type: stage
 stage: 06_run
 ---
-# Rehearse one approved target
+# 06_run · Use it for real, once
 
-**Inputs** — `../05_test/mytake-test-report.md`, [rehearsal card](../01_init/01_pipeline/06-run.md) and a dated target-specific authorization. Follow the [global stage](../../../../06_run/CONTEXT.md).
+**Inputs.** `../05_test/mytake-test-report.md`, the [contract](../02_contract/mytake-contract.md), your dated permission for one target and action, and the [global stage](../../../../06_run/CONTEXT.md).
 
-**Process** — Check the candidate revision. Observe first use on the named device or run the separately approved service trial. Stop on any unexpected side effect.
+**Process.** Check the code version. Watch first use on the named phone or run the one approved online trial. Stop on any unexpected effect.
 
-**Outputs** — `mytake-live-report.md` here with redacted attempt, time, target class, actual result, cleanup and gaps.
+**Outputs.** `mytake-live-report.md` here: what was tried, when, the real result, cleanup and gaps, with nothing private.
 
-**Human check** — Check the actual handoff, media playback or hosting receipt for this scope. A live publication is a new decision. [Return to the dossier](../CONTEXT.md).
+**Your decision.** Check what you received against the report. Publishing anything live is a new decision.

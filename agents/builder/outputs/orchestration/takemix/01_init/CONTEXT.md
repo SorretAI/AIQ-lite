@@ -2,14 +2,12 @@
 type: stage
 stage: 01_init
 ---
-# Review the free product and its campaign workflow
+# 01_init · What MyTake is
 
-**28 December 2026.** Luisfe approved [scope v7](mytake-scope-v7.md) with "Yes to all". Init is done for revision 7. The [tool specification](mytake-tool-spec.md) points to the parts. Current status is on the [status page](../STATUS.md). The v6 documents are replaced by scope v7 and kept for history.
+**Inputs.** The product request, the [approved scope](../archive/01_init/mytake-scope-v7.md) and the [global stage](../../../../01_init/CONTEXT.md).
 
-**Inputs.** The product request, [Init rules](../../../../01_init/CONTEXT.md), [approved v5 scope](01_pipeline/00-scope.md), [approved trace r1](01_pipeline/01-trace.md) and [selected directions through 02.5](../02_contract/02_decisions/CONTEXT.md).
+**Files here.** [Blueprint](mytake-blueprint.md): what it is and for whom. [Tool spec](mytake-tool-spec.md): the five parts.
 
-**Process.** Reopen Init only when an approved input changes. Earlier, scope v6 and walkthrough r2 were approved on 28 December 2026. See the [old checkpoint](STATE_01.md), [review queue](01_pipeline/README.md) and [recommendations](mytake-tool-spec-v6.md#recommendations).
+**State.** The scope was approved on 28 December 2026. The blueprint and spec were rewritten from it and wait with the contract.
 
-**Earlier outputs, replaced by scope v7.** [Blueprint v6](mytake-blueprint-v6.md), [five-part specification v6](mytake-tool-spec-v6.md) and [walkthrough r2](mytake-walkthrough-r2.md). Language and AI notes: [Lobster](lobster-STATE_01.md), [Goose](goose-STATE_01.md), [Blender](blender-STATE_01.md), [C](c-STATE_01.md), [Rust](rust-STATE_01.md) and [AI generation](genai-STATE_01.md). Preserve the [v5 blueprint](takemix-blueprint.md), [spec](takemix-tool-spec.md) and [trace](walkthrough.md) at their existing paths.
-
-**Human check.** Done for [scope v7](../02_contract/02_decisions/v7-00-scope.md). The [build contract](../02_contract/mytake-contract.md) is where behavior is now bound. Scope approval alone allows no hosting or spending. Return to the [dossier](../CONTEXT.md).
+**Your decision.** Answer together with [02_contract](../02_contract/CONTEXT.md), on the [status page](../STATUS.md).

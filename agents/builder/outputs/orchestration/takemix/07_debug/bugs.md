@@ -7,6 +7,10 @@ Luisfe writes a row on `master`. IDs are B001, B002 and so on. Status is `open`,
 | B001 | 00 | Review of step 00: sent the path `//[` to the fixtures server | `new URL` throws and the server crashes | 404 and the server keeps running | fixed, awaiting merge (step 01, test S01-T17) |
 | B002 | 01 | Review of step 01: sent 30 wrong keys in parallel | All answered 401, none 429. The count is read and written in separate statements (`src/auth.ts` lines 44 and 58, `src/limits.ts` lines 16 to 21) | Five 401, then 429. Count in one SQL statement before comparing | open: step 02 fixes it first |
 | B003 | 01 | Review of step 01: measured the sign-in controls | 21 px high with 13 px text (`public/style.css`) | At least 44 px high with 16 px text | open: step 02 fixes it first |
+| B004 | 01 | Code check, 29 December: read `callerKey` (`src/limits.ts`) | A caller can send a made-up `CF-Connecting-IP` header and start a new count | One count for all until step 10 checks the header | open: step 02 fixes it first |
+| B005 | 01 | Code check, 29 December: read `public/app.js` | After sign in or out the focused control is hidden and focus is not moved | Focus on the new content | open: step 02 fixes it first |
+| B006 | 01 | Code check, 29 December: read `src/index.ts` | An unexpected error is thrown on, not answered as JSON | 500 `{"error":"failed"}` | open: step 02 fixes it first |
+| B007 | 01 | Code check, 29 December: read `scripts/owner-key.mjs` | It runs `npx`, which can download a package | The installed `node_modules/.bin/wrangler` | open: step 02 fixes it first |
 
 ## To verify
 

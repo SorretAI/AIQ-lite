@@ -8,17 +8,22 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/limits.ts`, `src/bindings.d.ts`, `vitest.config.ts`, `config/site.json`, the pages in `public/` (step 01) and `test/fixtures/`.
+[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/limits.ts`, `src/bindings.d.ts`, `vitest.config.ts`, `config/site.json`, the pages in `public/` (step 01), `test/fixtures/`, `src/auth.ts`, `scripts/owner-key.mjs` and its test.
 
 ## Steps
 
-### Fix first: bugs B002 and B003 from the step 01 review
+### Fix first: small changes to step 01
 
-Do these before step 1. Write the three tests first and see them fail. When they pass, set both rows of `D/07_debug/bugs.md` to `fixed, awaiting merge`.
+Do these before step 1. Write tests S02-T10 to T17 first; each must fail before its change, except T11. When they pass, set the rows B002 to B007 of `D/07_debug/bugs.md` to `fixed, awaiting merge`.
 
 F1. `src/limits.ts`: `hit` adds one and reads the new count in one SQL statement (`INSERT ... ON CONFLICT(key) DO UPDATE ... RETURNING count`), starting a new window when the old one has passed. It returns false when the new count is above `max`.
 F2. `src/auth.ts`: `login` calls `hit` before it compares the key and answers 429 when it returns false. After a right key it takes that one attempt back with a single `UPDATE`. This replaces step 8 of the step 01 sheet. The tests of step 01 stay as they are.
 F3. `public/style.css`: every input, button, select and textarea has text of at least 16px and is at least 44px high.
+F4. `src/limits.ts`: `callerKey` ignores the `CF-Connecting-IP` header, because a caller can make it up. Every caller counts as `local` until [step 10](10-online.md) turns the header on. This replaces that part of step 6 of the step 01 sheet.
+F5. `public/app.js`: after a sign in, focus moves to the sign-out button. After a sign out, it moves to the key box. Loading the page moves no focus.
+F6. `src/auth.ts`: `currentUser` treats every session that is not `owner` as signed out. Remove the unused `buyer` branch; it returns in milestone 3.
+F7. `src/index.ts`: an unexpected error answers 500 `{"error":"failed"}`, with no detail.
+F8. `scripts/owner-key.mjs`: run the app folder's `node_modules/.bin/wrangler`, never `npx`, which can download a package. Export `wranglerPath()`. A missing file exits 1 and says to run `npm ci`. This replaces `npx` in step 10 of the step 01 sheet.
 
 ### Article capture
 
@@ -57,8 +62,8 @@ CREATE TABLE sources (
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-02.md` in the contract's receipt format. Add: the refusal shown, and the sentence "The address guard cannot see which address the Worker connects to."
-- `D/07_debug/bugs.md`: the rows of B002 and B003.
+- `D/04_execute/receipts/step-02.md` in the [receipt format](reference.md#receipt-format). Add: the refusal shown, and the sentence "The address guard cannot see which address the Worker connects to."
+- `D/07_debug/bugs.md`: the rows of B002 to B007.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 02: safe article capture`
 
@@ -66,7 +71,7 @@ CREATE TABLE sources (
 
 Change only these files. A file the step needs that is not listed means STOP.
 
-`D/04_execute/mytake/migrations/0002_sources.sql`, `D/04_execute/mytake/public/intake.js`, `D/04_execute/mytake/src/resolve.ts`, `D/04_execute/mytake/src/fetch-page.ts`, `D/04_execute/mytake/src/meta.ts`, `D/04_execute/mytake/src/sources.ts`, `D/04_execute/mytake/src/index.ts`, `D/04_execute/mytake/src/bindings.d.ts`, `D/04_execute/mytake/vitest.config.ts`, `D/04_execute/mytake/public/index.html`, `D/04_execute/mytake/public/app.js`, `D/04_execute/mytake/public/strings.js`, `D/04_execute/mytake/public/style.css`, `D/04_execute/mytake/test/free/intake.test.js`, `D/04_execute/mytake/test/server/resolve.test.js`, `D/04_execute/mytake/test/server/fetch-page.test.js`, `D/04_execute/mytake/test/server/sources.test.js`. For bugs B002 and B003: `D/04_execute/mytake/src/auth.ts`, `D/04_execute/mytake/src/limits.ts`, `D/04_execute/mytake/test/server/auth.test.js`, `D/04_execute/mytake/test/free/style.test.js`, `D/04_execute/mytake/public/style.css` and `D/07_debug/bugs.md`.
+`D/04_execute/mytake/migrations/0002_sources.sql`, `D/04_execute/mytake/public/intake.js`, `D/04_execute/mytake/src/resolve.ts`, `D/04_execute/mytake/src/fetch-page.ts`, `D/04_execute/mytake/src/meta.ts`, `D/04_execute/mytake/src/sources.ts`, `D/04_execute/mytake/src/index.ts`, `D/04_execute/mytake/src/bindings.d.ts`, `D/04_execute/mytake/vitest.config.ts`, `D/04_execute/mytake/public/index.html`, `D/04_execute/mytake/public/app.js`, `D/04_execute/mytake/public/strings.js`, `D/04_execute/mytake/public/style.css`, `D/04_execute/mytake/test/free/intake.test.js`, `D/04_execute/mytake/test/server/resolve.test.js`, `D/04_execute/mytake/test/server/fetch-page.test.js`, `D/04_execute/mytake/test/server/sources.test.js`. For the fixes: `D/04_execute/mytake/scripts/owner-key.mjs`, `D/04_execute/mytake/scripts/owner-key.test.mjs`, `D/04_execute/mytake/scripts/app.test.mjs`, `D/04_execute/mytake/src/auth.ts`, `D/04_execute/mytake/src/limits.ts`, `D/04_execute/mytake/test/server/auth.test.js`, `D/04_execute/mytake/test/free/style.test.js`, `D/04_execute/mytake/public/style.css` and `D/07_debug/bugs.md`.
 
 ## Done when
 
@@ -82,6 +87,11 @@ Change only these files. A file the step needs that is not listed means STOP.
 - S02-T10, in `test/server/auth.test.js`: 30 wrong keys sent at the same time get exactly five 401 and twenty-five 429 (refusal, B002).
 - S02-T11: six sign-ins with the right key in a row all return 200.
 - S02-T12, in `test/free/style.test.js`: `style.css` gives controls `font-size` of at least 16px and `min-height` of at least 44px (B003).
+- S02-T13, in `test/server/auth.test.js`: after five wrong keys, a sixth with a new made-up `CF-Connecting-IP` header gets 429 (refusal).
+- S02-T14, in `test/server/auth.test.js`: a stored `buyer` session reads as `free` and not signed in (refusal).
+- S02-T15, in `test/server/auth.test.js`: with a database that throws, `POST /api/login` answers 500 and exactly `{"error":"failed"}` (refusal).
+- S02-T16, in `scripts/app.test.mjs`: run `public/app.js` with `node:vm` and a fake page that answers any id. Focus moves to the sign-out button after sign in and to the key box after sign out, and not on load.
+- S02-T17, in `scripts/owner-key.test.mjs`: `wranglerPath()` is the app folder's `node_modules/.bin/wrangler`, and the script never says `npx`. `wrangler` is not run.
 
 **Allowed case:** the fixture article gives its title and site name (S02-T1).
 

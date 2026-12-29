@@ -2,12 +2,10 @@
 type: stage
 stage: 03_resolve
 ---
-# Resolve before writing code
+# 03_resolve · How it gets built
 
-**Inputs.** The [build contract](../02_contract/mytake-contract.md) and its tests. Follow the [global stage](../../../../03_resolve/CONTEXT.md).
+**Inputs.** The approved [contract](../02_contract/mytake-contract.md) and the [global stage](../../../../03_resolve/CONTEXT.md).
 
-**Process.** Check dependencies and rights, one file owner per change, tests and rollback. Escalate any contract change.
+**Files here.** [mytake-plan.md](mytake-plan.md): order, folders, tests, risks, rollback. [opencode-prompt.md](opencode-prompt.md): what you paste into OpenCode. The [step sheets](../04_execute/steps/CONTEXT.md) sit in 04_execute.
 
-**Outputs.** The [plan](mytake-plan.md), [step sheets](../04_execute/steps/CONTEXT.md) (kept in stage 04) and [OpenCode prompt](opencode-prompt.md). The [stage 1 prompt](mytake-stage-1-opencode-prompt.md) is replaced, and the [Sol handoff](sol-handoff.md) is retired v5 material.
-
-**Human check.** Luisfe's written `approve`, recorded on the [status page](../STATUS.md). [Return to the dossier](../CONTEXT.md).
+**Your decision.** Answer `approve`, `revise` or `hold` on the [status page](../STATUS.md), after the contract.

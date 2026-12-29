@@ -9,7 +9,7 @@ Thanks for helping. AIQ-Lite is early: most of the repository is Markdown, the [
 - Describe how sharing should work on an iPhone.
 - Fix a broken link or a typo.
 
-Start with the [README](README.md), then the [walkthrough](agents/builder/outputs/orchestration/takemix/01_init/walkthrough.md). The [workspace conventions](CONTEXT.md) explain how folders are organized.
+Start with the [README](README.md), then the [MyTake blueprint](agents/builder/outputs/orchestration/takemix/01_init/mytake-blueprint.md). The [workspace conventions](CONTEXT.md) explain how folders are organized.
 
 ## Report a problem or idea
 
@@ -22,7 +22,7 @@ Start with the [README](README.md), then the [walkthrough](agents/builder/output
 3. Use relative links and lowercase kebab-case names for new files. Check that the links you touched still open.
 4. Open a pull request against `master`. Explain what changed, why, and how you checked it.
 
-For a structural change or a new feature, open an issue first. The design moves through [review cards](agents/builder/outputs/orchestration/takemix/01_init/01_pipeline/README.md), and only the maintainer approves one. Please don't mark a card approved or edit a past decision in a pull request.
+For a structural change or a new feature, open an issue first. The design moves through a spec, a contract and a plan in the [MyTake folder](agents/builder/outputs/orchestration/takemix/CONTEXT.md), and only the maintainer approves them. Please don't add an approval line or edit a past decision in a pull request.
 
 AI-assisted changes are welcome. Point your agent to [AGENTS.md](AGENTS.md) and review its work before you submit it.
 

@@ -7,7 +7,7 @@ Use [the output index](outputs/CONTEXT.md) to select a dossier. `D` means `agent
 
 | Stage | Result the human reads |
 |---|---|
-| [01_init](01_init/CONTEXT.md) | Blueprint, five-part spec and the [pre-contract paper walkthrough](outputs/orchestration/takemix/01_init/01_pipeline/README.md) |
+| [01_init](01_init/CONTEXT.md) | Blueprint, five-part spec and the pre-contract paper walkthrough |
 | [02_contract](02_contract/CONTEXT.md) | Seven-part contract and testable boundaries |
 | [03_resolve](03_resolve/CONTEXT.md) | Paths, dependencies, test plan and rollback |
 | [04_execute](04_execute/CONTEXT.md) | One candidate built in separately reviewed slices |
