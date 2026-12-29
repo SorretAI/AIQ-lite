@@ -3,7 +3,7 @@
   const POLL_MS = 2000;
   const TRIES = 3;
 
-  function create({ strings, button, changed }) {
+  function create({ strings, buttons, changed }) {
     const byId = (id) => document.getElementById(id);
     const status = byId("reel-status");
     const result = byId("reel-result");
@@ -14,6 +14,8 @@
     let timer;
     let working = false;
     let sending = false;
+    // True once this address answered that it has no reel route.
+    let missing = false;
     let lost = 0;
 
     const has = (key) => Object.prototype.hasOwnProperty.call(strings, key);
@@ -21,8 +23,10 @@
 
     function setWorking(value) {
       working = value;
-      if (value) button.setAttribute("aria-disabled", "true");
-      else button.removeAttribute("aria-disabled");
+      for (const button of buttons) {
+        if (value) button.setAttribute("aria-disabled", "true");
+        else button.removeAttribute("aria-disabled");
+      }
     }
 
     function clearResult() {
@@ -74,6 +78,8 @@
     async function ask(init) {
       try {
         const response = await fetch("/api/reel", init);
+        if (response.status === 404) missing = true;
+        else if (response.status === 200) missing = false;
         const data = await response.json();
         return { code: response.status, data: data || {} };
       } catch {
@@ -113,7 +119,7 @@
       if (mine !== turn) return;
       sending = false;
       // No such route here (MyTake opened online): the button only does what it did before.
-      if (code === 404) return;
+      if (code === 404) return changed();
       if (code === 200 && data.status === "working") wait(mine);
       else if (data.status === "failed") finish(say(data.reason_code));
       else finish(say(data.error || data.status));
@@ -125,7 +131,9 @@
       reset();
       const mine = turn;
       const { code, data } = await ask();
-      if (mine !== turn || code !== 200) return;
+      if (mine !== turn) return;
+      if (code === 404) changed();
+      if (code !== 200) return;
       if (data.status === "working") wait(mine);
       else if (data.status === "done" && data.reel) show(data.reel);
       else if (data.status === "failed") finish(say(data.reason_code));
@@ -136,6 +144,7 @@
       restore,
       hide: reset,
       working: () => working,
+      missing: () => missing,
       showing: () => status.textContent !== ""
     };
   }

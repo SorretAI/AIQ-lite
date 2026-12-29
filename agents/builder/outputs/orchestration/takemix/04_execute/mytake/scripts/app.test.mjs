@@ -1010,3 +1010,104 @@ test("R1b-C3 the status line is a status and the result is in the signed-in part
   assert.match(indexHtml, /<p id="reel-status" role="status"><\/p>/);
   assert.match(indexHtml, /<script src="\/reel\.js" defer><\/script>\s*<script src="\/app\.js" defer>/);
 });
+
+const LINK = "https://www.tiktok.com/@example/video/1";
+
+async function startShared(item, api = route({}), options = {}) {
+  return start(api, { search: "?shared=1", shareResult: { ok: true, item }, ...options });
+}
+
+async function useShared(app) {
+  await app.elements["use-shared"].dispatch("click");
+  await app.flush();
+}
+
+const sent = (api) => posts(api).map((call) => JSON.parse(call.init.body).text);
+const sharedOff = (app) => app.elements["use-shared"].getAttribute("aria-disabled") === "true";
+
+test("U1 Use this sits first beside the shared link and is described by the shared heading", () => {
+  assert.match(
+    indexHtml,
+    /<p>\s*<button id="use-shared" type="button" aria-describedby="signed-in-heading" data-string="useThis">Use this<\/button>\s*<button id="copy-shared"/
+  );
+});
+
+test("U1 use-shared shows only when signed in with a shared item, and Clear and sign out hide it", async () => {
+  const item = { title: "T", text: LINK, url: "" };
+  for (const id of ["clear-shared", "sign-out"]) {
+    const app = await startShared(item);
+    assert.equal(app.elements["use-shared"].hidden, false);
+    await app.elements[id].dispatch("click");
+    await app.flush();
+    assert.equal(app.elements["use-shared"].hidden, true, id);
+  }
+  const empty = await start(route({}));
+  assert.equal(empty.elements["use-shared"].hidden, true);
+  const signedOut = await startShared(item, route({}), { signedIn: false });
+  assert.equal(signedOut.elements["use-shared"].hidden, true);
+  const refused = await start(route({}), { search: "?shared=1", shareResult: { ok: false, code: "has_file" } });
+  assert.equal(refused.elements["use-shared"].hidden, true);
+});
+
+test("U2 use-shared sends the original text and link, each once, and leaves the item and paste box", async () => {
+  const cases = [
+    [{ title: "T", text: "  words  ", url: "" }, "  words  "],
+    [{ title: "T", text: "", url: LINK }, LINK],
+    [{ title: "T", text: " \n ", url: LINK }, LINK],
+    [{ title: "T", text: LINK, url: LINK }, LINK],
+    [{ title: "T", text: `look ${LINK}`, url: LINK }, `look ${LINK}`],
+    [{ title: "T", text: "look", url: LINK }, `look\n${LINK}`],
+    [{ title: LINK, text: "", url: "" }, LINK]
+  ];
+  for (const [item, expected] of cases) {
+    const api = route({});
+    const app = await startShared(item, api);
+    await app.elements["copy-shared"].dispatch("click");
+    await app.flush();
+    app.elements["paste-text"].value = "untouched";
+    await useShared(app);
+    assert.deepEqual(sent(api), [expected]);
+    assert.equal(app.elements["copy-status"].textContent, "");
+    assert.equal(app.elements["paste-text"].value, "untouched");
+    assert.deepEqual(JSON.parse(app.sessionStorage.getItem("mytake-shared")), item);
+    assert.equal(line(app), loadStrings().en.reelWorking);
+  }
+});
+
+test("U2 an item with nothing in it says paste first and sends nothing", async () => {
+  const api = route({});
+  const app = await startShared({ title: " ", text: "", url: "" }, api);
+  await useShared(app);
+  assert.deepEqual(sent(api), []);
+  assert.equal(app.elements["copy-status"].textContent, loadStrings().en.pasteFirst);
+});
+
+test("U3 both Use this buttons are off while a reel is worked on, then back", async () => {
+  const api = route({ get: [{ status: "none" }, DONE] });
+  const app = await startShared({ title: "", text: LINK, url: "" }, api);
+  app.elements["use-shared"].focus();
+  await useShared(app);
+  assert.equal(off(app), true);
+  assert.equal(sharedOff(app), true);
+  await useShared(app);
+  await use(app, "another");
+  assert.equal(posts(api).length, 1);
+  assert.equal(app.elements["use-shared"].hidden, false);
+  assert.equal(app.document.activeElement, app.elements["use-shared"]);
+  await app.poll();
+  assert.equal(off(app), false);
+  assert.equal(sharedOff(app), false);
+});
+
+test("U4 where the reel route answers 404, use-shared is hidden and Use this stays", async () => {
+  const gone = { http: 404, body: { error: "not_found" } };
+  const app = await startShared({ title: "", text: LINK, url: "" }, route({ post: gone, get: [gone] }));
+  assert.equal(app.elements["use-shared"].hidden, true);
+  await use(app, "pasted");
+  assert.equal(app.elements["use-shared"].hidden, true);
+  assert.equal(app.elements["use-paste"].hidden, false);
+
+  const late = await startShared({ title: "", text: LINK, url: "" }, route({ post: gone }));
+  await useShared(late);
+  assert.equal(late.elements["use-shared"].hidden, true);
+});

@@ -17,6 +17,7 @@
   const sharedText = byId("shared-text");
   const sharedUrl = byId("shared-url");
   const sharedRefused = byId("shared-refused");
+  const useShared = byId("use-shared");
   const copyShared = byId("copy-shared");
   const clearShared = byId("clear-shared");
   const copyStatus = byId("copy-status");
@@ -32,10 +33,22 @@
   let offline = false;
   let shared = null;
   let lost = false;
-  const reel = window.MYTAKE_REEL.create({ strings, button: usePaste, changed: () => showClear() });
+  const reel = window.MYTAKE_REEL.create({
+    strings,
+    buttons: [usePaste, useShared],
+    changed: () => {
+      showClear();
+      showUseShared();
+    }
+  });
 
   function showClear() {
     clearShared.hidden = !signedIn || !(shared || lost || reel.showing());
+  }
+
+  // Hidden without a reel route: the item is already on the page, so a click would show nothing.
+  function showUseShared() {
+    useShared.hidden = !signedIn || !(shared && shared.ok === true) || reel.missing();
   }
 
   document.documentElement.lang = lang;
@@ -181,6 +194,7 @@
       sharedTitle.textContent = "";
       sharedText.textContent = "";
       sharedUrl.textContent = "";
+      useShared.hidden = true;
       copyShared.hidden = true;
       clearShared.hidden = true;
       copyStatus.textContent = "";
@@ -202,6 +216,7 @@
       sharedUrl.textContent = "";
     }
     sharedRefused.textContent = isRefused ? refusedMessage(shared.code) : "";
+    showUseShared();
     copyShared.hidden = !hasItem;
     showClear();
     pasteText.hidden = false;
@@ -368,6 +383,20 @@
     copyStatus.textContent = strings.textAdded || "";
     renderShareView();
     reel.send(text);
+  });
+
+  useShared.addEventListener("click", () => {
+    if (reel.working() || !shared || shared.ok !== true) return;
+    const { title, text, url } = shared.item;
+    const parts = text.trim() === "" ? [] : [text];
+    if (url.trim() !== "" && !text.includes(url.trim())) parts.push(url);
+    const send = parts.join("\n") || (title.trim() === "" ? "" : title);
+    if (send === "") {
+      copyStatus.textContent = strings.pasteFirst || "";
+      return;
+    }
+    copyStatus.textContent = "";
+    reel.send(send);
   });
 
   tryAgain.addEventListener("click", () => {

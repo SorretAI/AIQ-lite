@@ -15,7 +15,7 @@ const CACHE_NAME = `mytake-${CACHE_VERSION}`;
 test("R1b-C5 the cache version went up with the new file", async () => {
   const { SHELL } = await import("../public/sw-route.js");
   assert.ok(SHELL.includes("/reel.js"));
-  assert.ok(CACHE_VERSION >= 3);
+  assert.ok(CACHE_VERSION >= 4);
 });
 
 function createEnv(options = {}) {
