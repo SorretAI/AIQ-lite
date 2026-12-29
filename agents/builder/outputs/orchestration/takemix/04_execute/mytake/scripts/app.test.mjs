@@ -1358,10 +1358,10 @@ test("R1c-C4 the progress stands under the button that was pressed", async () =>
   const item = { title: "", text: LINK, url: "" };
 
   const upper = await startShared(item);
-  assert.equal(within(upper, "reel-by-shared"), true, "a restore with a shared item");
+  assert.equal(within(upper, "reel-by-paste"), true, "a restore with a new share");
+  assert.equal(within(upper, "reel-by-shared"), false);
   await useShared(upper);
   assert.equal(within(upper, "reel-by-shared"), true);
-  assert.equal(within(upper, "reel-by-paste"), false);
 
   const lower = await start(route({}));
   await use(lower);
@@ -1392,6 +1392,7 @@ test("R1c-C5 every new code has its own plain line in English and Spanish", asyn
       await got.poll();
       assert.equal(line(got), strings[lang][`reel_${code}`], `${lang} GET ${code}`);
     }
+    assert.match(strings[lang].reel_paste_refused, lang === "en" ? /Copy it/ : /Cópialo/);
     const none = await start(route({ post: { status: "no_link" } }), { language: lang });
     await use(none);
     assert.equal(line(none), strings[lang].reel_no_link, lang);
@@ -1410,48 +1411,78 @@ test("R1c-C2 a page that only says it is a video does not say No speech found", 
 
 const SHARED = { title: "", text: LINK, url: "" };
 
-test("R1c-C3 a new share does not show the last finished result", async () => {
-  for (const older of [DONE, WALL]) {
-    const app = await startShared(SHARED, route({ get: [older] }));
-    assert.equal(line(app), "", older.status);
-    assert.equal(el(app, "reel-result").hidden, true, older.status);
-    assert.equal(el(app, "reel-paste").hidden, true, older.status);
-    assert.equal(off(app), false, older.status);
-    assert.equal(sharedOff(app), false, older.status);
+const inPlace = (app, id) => (el(app, id).children || []).includes(el(app, "reel-box"));
+
+test("R1c-C3 with a new share an older answer stands under the paste box", async () => {
+  const strings = loadStrings().en;
+  for (const [older, words] of [
+    [DONE, strings.reelDone],
+    [{ status: "failed", reason_code: "private" }, strings.reel_private],
+    [WORKING, strings.reelWorking]
+  ]) {
+    const app = await startShared(SHARED, route({ get: [older, DONE] }));
+    assert.equal(line(app), words, older.status);
+    assert.equal(inPlace(app, "reel-by-paste"), true, older.status);
+    assert.equal(inPlace(app, "reel-by-shared"), false, older.status);
+    const busy = older === WORKING;
+    assert.equal(off(app), busy, older.status);
+    assert.equal(sharedOff(app), busy, older.status);
+    if (!busy) continue;
+    await app.poll();
+    assert.equal(line(app), strings.reelDone);
+    assert.equal(off(app), false);
+    assert.equal(sharedOff(app), false);
   }
-  const app = await startShared(SHARED, route({ get: [WORKING, DONE] }));
-  assert.equal(line(app), loadStrings().en.reelWorking);
-  assert.ok(el(app, "reel-by-shared").children.includes(el(app, "reel-box")));
-  assert.equal(off(app), true);
-  assert.equal(sharedOff(app), true);
-  await app.poll();
-  assert.equal(line(app), loadStrings().en.reelDone);
-  assert.equal(textOf(app, "reel-title"), REEL.title);
 });
 
 test("R1c-C3 after Use this, a reload brings the same share's result back", async () => {
   const app = createHarness({ signedIn: true, reel: route({ get: [DONE] }).handler });
-  app.history.state = { used: true };
   app.sessionStorage.setItem("mytake-shared", JSON.stringify(SHARED));
+  app.sessionStorage.setItem("mytake-used", "1");
   app.run();
   await app.flush();
   assert.equal(line(app), loadStrings().en.reelDone);
   assert.equal(textOf(app, "reel-title"), REEL.title);
-  assert.ok(el(app, "reel-by-shared").children.includes(el(app, "reel-box")));
+  assert.equal(inPlace(app, "reel-by-shared"), true);
 });
 
-test("R1c-C3 each Use this button marks the history entry as used", async () => {
+test("R1c-C3 each Use this button sets mytake-used; a new share, Clear and sign out remove it", async () => {
   for (const press of [useShared, use]) {
-    const app = await startShared(SHARED);
-    const states = [];
-    const replace = app.history.replaceState;
-    app.history.replaceState = (state, title, url) => {
-      states.push(state);
-      replace(state, title, url);
-    };
-    await press(app);
-    assert.deepEqual(JSON.parse(JSON.stringify(states)), [{ used: true }], press.name);
+    for (const id of ["clear-shared", "sign-out"]) {
+      const app = await startShared(SHARED);
+      assert.equal(app.sessionStorage.getItem("mytake-used"), null);
+      await press(app);
+      assert.notEqual(app.sessionStorage.getItem("mytake-used"), null, press.name);
+      await el(app, id).dispatch("click");
+      await app.flush();
+      assert.equal(app.sessionStorage.getItem("mytake-used"), null, id);
+    }
   }
+  const app = createHarness({ signedIn: true, search: "?shared=1", shareResult: { ok: true, item: SHARED } });
+  app.sessionStorage.setItem("mytake-used", "1");
+  app.run();
+  await app.flush();
+  assert.equal(app.sessionStorage.getItem("mytake-used"), null);
+});
+
+test("R1c-C3 after Use this, a second visit shows the result under the shared item", async () => {
+  const first = await startShared(SHARED);
+  await useShared(first);
+  const second = createHarness({ signedIn: true, reel: route({ get: [DONE] }).handler });
+  for (const key of ["mytake-shared", "mytake-used"]) {
+    second.sessionStorage.setItem(key, first.sessionStorage.getItem(key));
+  }
+  second.run();
+  await second.flush();
+  assert.equal(line(second), loadStrings().en.reelDone);
+  assert.equal(inPlace(second, "reel-by-shared"), true);
+});
+
+test("R1c-C2 a video with no length but a transcript shows its hook and points", async () => {
+  const app = await restored({ ...REEL, kind: "video", seconds: null });
+  assert.equal(textOf(app, "reel-hook"), REEL.hook);
+  assert.deepEqual(el(app, "reel-points").children.map((item) => item.textContent), REEL.points);
+  assert.equal(el(app, "reel-picked").hidden, false);
 });
 
 // Counts how often the status line is brought into view.

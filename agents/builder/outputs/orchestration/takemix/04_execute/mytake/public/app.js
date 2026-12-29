@@ -27,6 +27,8 @@
   const checkCaller = byId("check-caller");
   const checkerStatus = byId("checker-status");
   const STORAGE_KEY = "mytake-shared";
+  // Set when Use this was pressed for the stored item.
+  const USED_KEY = "mytake-used";
   const SHARE_TIMEOUT = 3000;
 
   let signedIn = false;
@@ -98,6 +100,7 @@
 
   function saveStored(result) {
     try {
+      sessionStorage.removeItem(USED_KEY);
       if (!result) {
         sessionStorage.removeItem(STORAGE_KEY);
       } else if (result.ok === true) {
@@ -107,6 +110,22 @@
       }
     } catch {
       // Storage can be unavailable; the page still works for this visit.
+    }
+  }
+
+  function markUsed() {
+    try {
+      sessionStorage.setItem(USED_KEY, "1");
+    } catch {
+      // Without storage a reload puts the result under the paste box.
+    }
+  }
+
+  function wasUsed() {
+    try {
+      return sessionStorage.getItem(USED_KEY) !== null;
+    } catch {
+      return false;
     }
   }
 
@@ -250,10 +269,9 @@
       status.textContent = strings.connectFailed || "";
     }
     renderShareView();
-    const item = Boolean(shared && shared.ok === true);
-    // A shared item is fresh until Use this was pressed for it; the history entry remembers that over a reload.
-    const fresh = item && !(history.state && history.state.used);
-    if (signedIn) reel.restore(byId(item ? "reel-by-shared" : "reel-by-paste"), fresh);
+    // Until Use this was pressed for the shared item, an earlier result is about another link.
+    const used = Boolean(shared && shared.ok === true) && wasUsed();
+    if (signedIn) reel.restore(byId(used ? "reel-by-shared" : "reel-by-paste"));
     else reel.hide();
     if (focusTarget === "heading" && signedIn) {
       if (signedInHeading) signedInHeading.focus();
@@ -385,7 +403,7 @@
     saveStored(shared);
     copyStatus.textContent = strings.textAdded || "";
     renderShareView();
-    history.replaceState({ used: true }, "", location.href);
+    markUsed();
     reel.send(text, byId("reel-by-paste"));
   });
 
@@ -400,7 +418,7 @@
       return;
     }
     copyStatus.textContent = "";
-    history.replaceState({ used: true }, "", location.href);
+    markUsed();
     reel.send(send, byId("reel-by-shared"));
   });
 

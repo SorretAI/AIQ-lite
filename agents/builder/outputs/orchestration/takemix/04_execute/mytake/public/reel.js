@@ -101,8 +101,8 @@
       text.textContent = reel.text || strings.notGiven;
       const tooLong = reel.note === "too_long_for_transcript";
       // Only a video that was listened to can have "no speech": not after a failure, a long video, pasted text
-      // or a page that only says it is a video (its length is null).
-      const unheard = Boolean(failed || tooLong || reel.text || reel.seconds === null);
+      // or a page that only says it is a video (no length and no transcript).
+      const unheard = Boolean(failed || tooLong || reel.text || (reel.seconds === null && !reel.transcript));
       hook.textContent = reel.hook || strings.notGiven;
       const list = reel.points && reel.points.length ? reel.points : [strings.notGiven];
       points.replaceChildren(...list.map((point) => {
@@ -236,8 +236,7 @@
     });
 
     // After a reload or a sign-in. Says nothing unless there is a reel to speak of.
-    // fresh: a new share waits, so a finished reel is about another link and is not shown.
-    async function restore(place, fresh) {
+    async function restore(place) {
       if (working || sending) return;
       reset();
       stand(place);
@@ -247,7 +246,6 @@
       if (code === 404) changed();
       if (code !== 200) return;
       if (data.status === "working") wait(mine);
-      else if (fresh) return;
       else if (data.status === "done" && data.reel) done(data.reel);
       else if (data.status === "failed") failed(data);
     }
