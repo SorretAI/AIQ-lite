@@ -46,6 +46,7 @@ Use the exact earlier revision and human decision required by the active router.
   | Claude Code | Subagent on Haiku (`model: haiku`) | Subagent on Sonnet (`model: sonnet`) | Main session |
   | OpenCode | Only the inputs its step sheet names | One approved `04_execute` step, on the model the operator names | Not assigned. Return to the main session |
 
+- In Claude Code, always delegate the first two columns. Use one writer per set of files.
 - OpenCode is a separate builder. Give it one step sheet, its own branch and the allowed paths. It returns a receipt with the model used, the checks run and the gaps. A different agent reviews it. It never approves, merges or starts the next step.
 - Give every recipient the applicable instructions, exact paths, inputs, done condition and evidence requirements. Confirm receipt and verify the result independently.
 - If a named model is unavailable, report that and continue already-authorized work. Never switch models silently or add an approval requirement.

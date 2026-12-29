@@ -15,4 +15,6 @@ Master routes work to one specialist and takes the reviewed result back into the
 | Ingest, classify, index or synthesize documents | `../agents/aidoc/` | [AIDoc](../agents/aidoc/CONTEXT.md) |
 | Route an explicit personal wellbeing request | `../agents/wellness/` | [Wellness](../agents/wellness/CONTEXT.md). Keep personal records in a separately scoped private workflow. |
 
+If no row fits, or two fit equally, ask the owner before assigning anyone.
+
 Follow [the story workflow](CONTEXT.md) for Cloud → Workbench → Guild. When work crosses roles, use the [handoff contract](../handoff.md) to name the input revision, assignment, return and next decision. Human approval applies to the reviewed revision. Public examples use fictional stories.
