@@ -171,7 +171,6 @@ Chosen on 29 December, after reading the first contract.
 
 | Question | When it must be answered |
 |---|---|
-| Do you approve `02_contract`, `03_resolve` and step 01? | Before step 02 |
 | How many free AI texts and pictures a day? | Steps 04 and 06 |
 | Which AI subscription first, and do its terms allow this use? | Step 05 |
 | May the code for reels and paid features be public? | Before step 09 |
@@ -180,7 +179,7 @@ Chosen on 29 December, after reading the first contract.
 
 ## Recommended, not confirmed
 
-These are the architect's recommendations. None is a decision of Luisfe's. They wait with the contract.
+These are the architect's recommendations. They were approved together with the contract on 29 December 2026.
 
 - **AI pictures of real people are drawn, never realistic, and no AI voice imitates one.** Luisfe allowed real people because the news about them is already published (row 111). A realistic AI picture is a new scene that nobody published, and readers could take it for news.
 - Pictures and videos made with AI carry a label.
