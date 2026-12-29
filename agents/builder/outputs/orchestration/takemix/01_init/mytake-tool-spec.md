@@ -11,16 +11,13 @@ The five parts of the spec. The idea is in the [blueprint](mytake-blueprint.md).
 
 | Item | Value |
 |---|---|
-| Language | TypeScript for the server; plain HTML, CSS and JavaScript for the screens. No screen framework, no build step for pages |
-| Runtime | Node 24 or 26 on Linux or macOS for building and running; one Cloudflare Worker (a small server program) |
-| Entry point | `src/index.ts` for the server, `public/index.html` for the app |
-| Storage | D1 (database) and R2 (file storage), local first. Drafts in the phone's browser storage |
-| Build tools | `wrangler` 4.177.0, `vitest` 5.1.2, `typescript` 7.1.2, `@cloudflare/vitest-plugin` 1.13.2 |
-| Runtime package | Mediabunny 1.66.8, for video in the browser. Added in step 07 |
-| Outside programs | Tailscale (step 04); Blender, ffmpeg and a Lobster trial (step 06) |
-| Outside service | Cloudflare's public DNS service, asked from step 02 for the address of the linked website |
-| Allowed operations | Fetch a public web page the person asks for; store drafts, pages and media; open the share menu on a tap |
-| Forbidden operations | Posting by itself, calling an AI service, tracking readers, altering a publisher's photo, spending, deploying |
+| Parts | (a) A web app and its server on one Cloudflare Worker (a small online program), with D1 (database) and R2 (file storage). (b) The home helper: a command-line program on your computer |
+| Language | TypeScript for the Worker; plain HTML, CSS and JavaScript for screens. Helper language TBD |
+| Build tools | Node 24 or 26; `wrangler` 4.177.0, `vitest` 5.1.2, `typescript` 7.1.2, `@cloudflare/vitest-plugin` 1.13.2 |
+| Writing AI | One interface, swappable: Cloudflare Workers AI text model (default) or copy a prompt; your subscription through the helper from step 08. "My style" (saved tone, look, always and never) goes with every AI request |
+| Picture | A Cloudflare image model through one image interface (provider, model, prompt, width, height, seed, variants, reference pictures), or "Copy picture prompt" and bring the result back. fal.ai or others later |
+| On your computer | yt-dlp (downloader), a speech-to-text program (TBD), your AI company's own command-line program, ffmpeg (video maker) |
+| Domain | AIQueue.net |
 | Code while building | [`04_execute/mytake/`](../04_execute/mytake/AGENTS.md) |
 | Code after promotion | `aiq/master/02_workbench/tools/mytake/`, one copy only |
 
@@ -28,39 +25,40 @@ The five parts of the spec. The idea is in the [blueprint](mytake-blueprint.md).
 
 | Item | Value |
 |---|---|
-| Objective | Turn one article link and a person's own take into something they can share, with a page that keeps the original link |
-| Input | A link or shared text, the person's words, an optional own picture, their confirmations |
-| Process | Read the page's title and preview picture safely; save the draft on the phone; draw pictures and video; on a yes, publish a page |
-| Output | A message, pictures, a silent video, a web page and a delete key |
-| Who produces the input | The person, and the linked website for title and preview picture |
-| Who uses the output | The person who shares it, and whoever opens the page |
-| Scope | Milestone 1: the app on the owner's phone, steps 00 to 09 |
-| Exclusions | Online hosting, Postiz, customer copies and payment (milestones 2 and 3); accounts, sync, sound, feeds, comments |
+| Objective | Turn a shared article or reel plus your angle into your own page, picture or video that keeps the source link |
+| Input | A shared link or text, your angle and style, your edits and yes answers, an optional own picture |
+| Process | Read the page or fetch the reel; get the gist or concept; draft with an AI; make a new picture or video; publish a page on your yes |
+| Output | A landing page, a caption with its link, a new picture, for a reel a new vertical video you can edit and remake (no original footage), anonymous counts on a screen only you see |
+| Who produces the input | You, and the linked website |
+| Who uses the output | You, and whoever opens the page |
+| Scope | Milestone 1: article to live page. Milestone 2: reel to new video and page |
+| Exclusions | Posting by itself, getting past blocks, reader profiles, a social feed, shared logins, payment and other users (milestone 3) |
 
 ## 3. Type and deployment
 
 | Item | Value |
 |---|---|
-| Type | Web app that installs on an Android phone, with a few setup commands |
-| Where it runs | Your computer. The phone reaches it over Tailscale, a private network between your devices |
-| Later | Online for you (step 10), with drafts to Postiz (step 11). Customer copies are configuration, not a second code base |
-| Who is served first | The owner only. While the alpha lasts, fetching links and publishing need the owner's sign-in |
-| AXI (rules for commands that agents run) | Partial. The project's own commands follow them: help, version, clear exit codes, no prompts for agents, no overwrite without `--force`. The web app and outside tools are not covered |
+| Type | Installed web app with a share target (it appears in the phone's share list), plus a command-line helper |
+| Phones | Android first. iPhone later by a Shortcut |
+| Where it runs | The Worker on your Cloudflare account. The helper on your computer |
+| How they talk | The helper asks the Worker for jobs (outbound polling). Your computer opens no port to the internet. The Worker never downloads videos |
+| Who is served first | You only, signed in. Published pages are public |
+| AXI (rules for commands that agents run) | The project's own commands, helper included, follow the [command rules](../04_execute/steps/reference.md#script-commands). The web app and outside programs are not covered |
 | Command exit codes | 0 success, 1 failure, 2 wrong usage |
-| Failure behavior | A refusal stores nothing new and keeps what you typed. Missing video support falls back to a still |
+| Failure behavior | Your typed words are kept. A blocked page asks you to paste. A failed job says why and can be retried |
 | Builder and Guild | Builder builds it here. The [Guild](../../../../../../aiq/master/03_guild/CONTEXT.md) may use it once it works |
 
 ## 4. References
 
 - [Contract](../02_contract/mytake-contract.md): inputs, outputs, guardrails and what counts as done.
-- [Build reference](../04_execute/steps/reference.md): routes, data tables, limits, command rules and the receipt.
-- [Plan](../03_resolve/mytake-plan.md): step order, folders, tests, risks and rollback.
+- [Plan](../03_resolve/mytake-plan.md): step order, what you see, what is reused.
+- [Build reference](../04_execute/steps/reference.md): rules, routes and tables of the code built so far.
 - [Step sheets](../04_execute/steps/CONTEXT.md): one small slice each.
-- [Decisions](../decisions.md): every choice made, with its date.
-- [Approved scope](../archive/01_init/mytake-scope-v7.md): the source of this spec, kept with its approval.
+- [Decisions](../decisions.md): every choice, with its date.
+- [Previous spec](../archive/01_init/mytake-tool-spec-2026-12-29.md), replaced.
 - [Third-party list](../04_execute/mytake/THIRD-PARTY.md) and [license guide](../../../../../../LICENSE-GUIDE.md): the app is AGPL version 3 only; original art is CC BY-SA 4.0.
 
-What has been built so far: the project skeleton with a health check (step 00) and the owner's sign-in (step 01). Both were written before this contract was approved. Step 01 has small known faults, listed in the [bug list](../07_debug/bugs.md) and fixed first in step 02.
+Built so far: the project skeleton with a health check (step 00) and your sign-in (step 01). Step 01 has small known faults in the [bug list](../07_debug/bugs.md), fixed first in step 02.
 
 ## 5. Open questions
 
@@ -68,6 +66,9 @@ What has been built so far: the project skeleton with a health check (step 00) a
 |---|---|
 | Do you approve the blueprint, this spec, the contract and the plan? | Before step 02 |
 | Do you approve step 01? | Before step 02 |
-| Public code includes some screens for paid levels from step 06 on. Published code cannot be taken back. Is that all right? | Before step 06 |
-| May the code for milestones 2 and 3 be public? If it is, what does private code access mean for the membership with setup help? | Before milestone 2 |
-| Should the build use extra media tools kept outside this repository? The contract does not. | Not set |
+| May the app go on a free `workers.dev` address for the phone test? | Step 02 |
+| Is "My style" what you meant by "my process"? | Step 04 |
+| Which page should the promo button open? | Step 06 |
+| Which AI subscription first, and do its terms allow this use? | Step 08 |
+| May the code of milestones 2 and 3 be public? | Before step 08 |
+| How long are downloaded originals kept? | Before step 09 |

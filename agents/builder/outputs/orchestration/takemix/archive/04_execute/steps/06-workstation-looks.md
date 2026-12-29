@@ -1,6 +1,6 @@
 # Step 06 · Workstation looks
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Make richer looks on the computer with Blender, and give Lobster a short trial.
 
@@ -8,14 +8,14 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `public/looks.js`, `public/app.js`, `public/sw.js`, `src/plus.ts`, `src/access.ts`, `test/server/plus.test.js` and `THIRD-PARTY.md`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `public/looks.js`, `public/app.js`, `public/sw.js`, `src/plus.ts`, `src/access.ts`, `test/server/plus.test.js` and `THIRD-PARTY.md`.
 
 ## Steps
 
 1. LUISFE: show the output of `blender --version` and `ffmpeg -encoders`. Expected: Blender 5.2 and a line with `libx264`. If `libx264` is missing, STOP.
 2. Write the tests first. The `/plus/` level check already exists from step 01. `scripts/looks.test.mjs` reads the pack files with `node:fs`.
 3. `workstation/blender/LICENSE-NOTICE.md` says: these scripts use Blender's Python interface, are separate tools, and are offered under GPL-3.0-or-later. They are not part of the app.
-4. `render_look.py` builds a scene in code (no downloaded models or textures) and takes `--look ID --out DIR --width --height --frames --force` after `--`. It follows [Script commands](reference.md#script-commands): `--help`, `--version`, a home view with no argument, a named unknown argument with exit 2, and no overwrite of frames without `--force`. Check first that Blender passes the exit code on: run it with `-- --bogus`, then `echo $?`. If it does not print 2, write that in the receipt. The loop is 90 frames at 30 frames a second, and the last frame leads back to the first. Render with `blender -b --factory-startup --python workstation/blender/render_look.py -- --look clock --out out/blender/clock --width 270 --height 480 --frames 3` as a small test first, then at 1080 by 1920.
+4. `render_look.py` builds a scene in code (no downloaded models or textures) and takes `--look ID --out DIR --width --height --frames --force` after `--`. It follows [Script commands](reference-2026-12-29.md#script-commands): `--help`, `--version`, a home view with no argument, a named unknown argument with exit 2, and no overwrite of frames without `--force`. Check first that Blender passes the exit code on: run it with `-- --bogus`, then `echo $?`. If it does not print 2, write that in the receipt. The loop is 90 frames at 30 frames a second, and the last frame leads back to the first. Render with `blender -b --factory-startup --python workstation/blender/render_look.py -- --look clock --out out/blender/clock --width 270 --height 480 --frames 3` as a small test first, then at 1080 by 1920.
 5. Render stills at 1080 by 1350, 1080 by 1920 and 1200 by 630 as JPEG, each under 1 MiB (preview under 600,000 bytes).
 6. Make the loop: `ffmpeg -y -framerate 30 -i out/blender/clock/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -an -movflags +faststart public/plus/looks/clock-3d/loop.mp4`. Keep it under 4 MiB.
 7. `look.json` is the manifest: `{"id","label":{"en","es"},"kind":"rendered","stills":{"post","still","preview"},"loop","seconds"}`. `rights.json`: `{"look","made_by","made_on","tools","outside_assets": [],"note"}`. `outside_assets` must be empty.
@@ -32,7 +32,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-06.md` in the [receipt format](reference.md#receipt-format). Add: Blender version, render times, Lobster result with its real output, and file sizes.
+- `D/04_execute/receipts/step-06.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: Blender version, render times, Lobster result with its real output, and file sizes.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 06: rendered looks and Lobster trial`
 
@@ -66,4 +66,4 @@ Only Luisfe does these:
 - For Lobster: download it from its GitHub project (`aardappel/lobster`) and build or unpack it. No version is fixed, so write down the commit or release used. Check first.
 - Rendering runs on this computer only. A rented machine needs Luisfe's yes first.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

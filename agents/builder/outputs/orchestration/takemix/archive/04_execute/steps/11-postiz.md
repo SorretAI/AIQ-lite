@@ -1,8 +1,8 @@
 # Step 11 · Postiz
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
-**Milestone 2. Do not start until the [status page](../../STATUS.md) records Luisfe's decision that this code may be public.**
+**Milestone 2. Do not start until the [status page](../../../STATUS.md) records Luisfe's decision that this code may be public.**
 
 **Goal.** Send approved posts to Postiz as drafts, never publish or schedule them.
 
@@ -10,7 +10,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `src/bindings.d.ts`, `src/access.ts`, `src/limits.ts`, `src/media.ts`, `migrations/0001_sign_in.sql`, `vitest.config.ts`, `public/app.js` and `RUNBOOK.md`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `src/index.ts`, `src/bindings.d.ts`, `src/access.ts`, `src/limits.ts`, `src/media.ts`, `migrations/0001_sign_in.sql`, `vitest.config.ts`, `public/app.js` and `RUNBOOK.md`.
 
 ## Steps
 
@@ -52,7 +52,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-11.md` in the [receipt format](reference.md#receipt-format). Add: which platforms accepted a draft, which were not tried, and no address or key.
+- `D/04_execute/receipts/step-11.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: which platforms accepted a draft, which were not tried, and no address or key.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 11: send drafts to Postiz`
 
@@ -87,4 +87,4 @@ Only Luisfe does these:
 - Connect channels inside Postiz. Each platform needs your own developer app when self-hosted.
 - Add `SETTINGS_KEY` to `.dev.vars`, and online with `npx wrangler secret put SETTINGS_KEY --config wrangler.online.jsonc`. Make a value with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

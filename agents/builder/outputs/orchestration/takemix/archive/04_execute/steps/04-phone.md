@@ -1,6 +1,6 @@
 # Step 04 · Phone
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Install the app on the phone, share a link into it, keep it working offline and reach the computer over Tailscale.
 
@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `public/intake.js`, `public/app.js`, `public/index.html`, `public/_headers` and the list of files under `public/`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `src/index.ts`, `public/intake.js`, `public/app.js`, `public/index.html`, `public/_headers` and the list of files under `public/`.
 
 ## Steps
 
@@ -33,7 +33,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-04.md` in the [receipt format](reference.md#receipt-format). Add: what Chrome on the phone offered (install or shortcut), and whether the share menu lists MyTake. Do not write the device or tailnet name.
+- `D/04_execute/receipts/step-04.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: what Chrome on the phone offered (install or shortcut), and whether the share menu lists MyTake. Do not write the device or tailnet name.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 04: installable app, share target and offline`
 
@@ -76,4 +76,4 @@ At the end, on the computer and phone, both signed in to the same Tailscale acco
 
 Whether Android fully installs an app from this address is not confirmed. Write down what Chrome shows.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

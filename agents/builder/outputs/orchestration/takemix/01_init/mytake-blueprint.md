@@ -5,73 +5,80 @@ decision: pending
 ---
 # MyTake · Blueprint
 
-Written from the [approved scope](../archive/01_init/mytake-scope-v7.md) of 28 December 2026. It waits for your yes together with the contract.
+Rewritten on 29 December 2026 from your description of what you want. It waits for your answer with the contract.
 
 ## What it is
 
-MyTake is a phone app for making your own version of a news story or article. You bring a link and your opinion. You leave with something worth sharing that still points to the original. It is more than a share button, because someone who sees your page can start their own take from it.
+MyTake is a remix machine. You see a story or a reel, tap Share, and MyTake turns it into your version: your angle, a new picture or video, and your own short web page that brings people to MyTake and AIQ-Lite. The source is always credited and linked.
 
-It is not a social network, a scheduler or a writer of opinions.
+It does not post for you and does not invent your opinion.
 
 ## Who it is for
 
-1. You, Luisfe, as the only alpha user, with everything switched on.
-2. A customer who pays to have their own copy set up.
-3. Invited alpha users, after the bugs are fixed. Free use comes from the same public code.
+You, Luisfe, as the only user at first. Later, customers and invited users, each with their own logins or keys.
 
-## What the person does and sees
+## Flow 1: an article
 
-1. Shares an article into MyTake, or pastes its link.
-2. Sees its title, site name and small preview picture, with credit.
-3. Writes a hook, their take and a question. Optionally adds their own picture.
-4. Reads the exact message and approves it.
-5. Makes a picture post, a set of swipe cards, a still or a short silent video.
-6. Writes a short summary in their own words (or pastes one from their own AI), previews the page and says yes to publish. Each take gets its own page.
-7. Shares it from the phone's share menu, or saves the files.
-8. Whoever opens the page reads the take, follows the link to the source, and can tap **Make your own take** or report the page. The maker can delete it from the same phone.
+1. You swipe to your news feed and tap Share on a story.
+2. MyTake is in the share list, like WhatsApp or Facebook. You tap it.
+3. You see the link, title, site and the publisher's photo as reference. An AI description of what it shows may feed the new picture's prompt. The photo itself is not published or altered.
+4. MyTake reads the page and writes the gist in a few lines. If the site blocks it or asks for payment, you paste the text.
+5. You give your angle: what you like, what you dislike, what you would change, any comment. Type it or use the phone's voice typing.
+6. An AI drafts the page text from the gist, your angle and "My style": a short saved text (tone, look, what you always or never do) added to every AI request. This is our reading of "my process", for you to confirm. You edit the draft.
+7. A new picture is made from words about the story and your angle. Change the words, try again, or use your own picture. Without Cloudflare, "Copy picture prompt" for ChatGPT or another app and bring the result back as your own picture.
+8. You preview the page and say yes. It goes online on AIQueue.net.
+9. You tap Share. The caption and page link go to the app you pick. You press send there.
+10. Visitors read the gist and your take, can open the source, and see a short section about MyTake and AIQ-Lite, "Powered by AIQ". There are at least two versions of that section, and a simple counts screen only you see shows which gets more taps. Its button opens the public AIQ-Lite repository page until you pick another.
 
-A person can stop at any point. Sharing never needs an account.
+## Flow 2: a reel
 
-## Levels
+1. In TikTok or Instagram you tap Share and pick MyTake.
+2. The phone hands over a link. MyTake makes a job.
+3. Your computer picks it up, downloads the video with yt-dlp (a command-line downloader) and turns the speech into text.
+4. You see the concept: the hook (opening line), the points and how it is built.
+5. You add your angle. An AI writes a new script and scenes. You edit them.
+6. Your computer makes a new vertical video from new pictures, with words on screen.
+7. You can edit the script, scenes and cover picture and remake it.
+8. You preview, publish the page and share.
 
-| Level | What the person gets |
-|---|---|
-| Free | Their own take and picture, a starter set of looks, sharing |
-| Paid pass ($1, seven days) | More looks, the page editor and a writing guide for each platform. It ends by itself |
-| Continuing membership | The same, after the week |
-| Membership with setup help | Also help running their own posting tool. Offered only once that set-up works |
-| Owner | Everything, plus taking pages down |
+Your computer must be on for a reel. No original footage in your new video. It uses only the idea, with credit.
 
-Pages stay online when a pass ends; editing locks. Price and renewal are shown before paying. Payment will go through Whop, a service that sells digital access, tried first with no real money.
+## Which AI writes
 
-## Pictures
-
-The publisher's photo is never changed. It appears only as a credited preview, and only if you choose to. New art is the project's own or the person's. There are three starter looks drawn by the app, and richer ones made ahead on a workstation with Blender (a 3D graphics program) and possibly Lobster (a motion language). Moving images last 2 to 3 seconds; the reel is about 11 seconds. There is no sound at first. If the phone cannot make video, you get a still picture.
-
-## Platforms
-
-X, Instagram, Facebook, YouTube, TikTok, LinkedIn and Threads. You pick the ones you use. Each gets its own size, length and tone. MyTake never posts for you. Later, it can send drafts to Postiz, a separate scheduling program that you run or rent yourself. Many platforms do not make links tappable, so the page address is also printed on the picture and the last video frame.
+- A text model on Cloudflare, by default.
+- Or you copy a prompt into your AI app and paste the answer back.
+- From step 08, your own paid subscription (Claude, ChatGPT, Grok or another) connects directly, through that company's own program on your computer, for your own use.
 
 ## Milestones
 
-| Milestone | What you have |
-|---|---|
-| 1 | MyTake working on your phone, served from your computer |
-| 2 | MyTake online for you, with drafts sent to Postiz |
-| 3 | Copies for customers, paid levels, more alpha users, live payment |
+| Milestone | What you have | Steps |
+|---|---|---|
+| 1 | An article becomes a live page, shared from your phone, with promo counts (architect's choice for milestone 1, waits with the contract) | 02 to 07 |
+| 2 | A reel becomes your own new video and page | 08 to 11 |
+| 3 | Grow and sell: platform versions, page editor, looks, scheduling, levels, payment, other people | Later |
 
-Only milestone 1 is under contract now. It is built in this public repository.
+The first new step is a test: what your phone really sends when you tap Share. Nobody has checked that yet.
+
+## Levels, for later
+
+A free level, a $1 seven-day pass and higher levels stay planned. Offer terms are kept privately and need your approval. Pages stay online when a pass ends; editing locks.
 
 ## What is out
 
-- Accounts to share, and syncing between devices.
-- Reader tracking and reader profiles.
-- A social feed or comments.
-- AI run by MyTake. You may use your own.
-- Sound in reels.
-- The campaign and waiting list: the campaign is paused and the waiting list dropped.
-- For later: the custom drawing tools (a C player, a Rust file checker, Goose), an add-on market, and automatic comparison of post results.
+- Posting by itself.
+- Sharing your AI login with anyone.
+- Getting past paywalls or website blocks.
+- Reader profiles, a social feed or comments.
+- Paid AI use without your yes.
+- An iPhone share list entry. A Shortcut (a small iPhone automation) comes later.
+
+## Known risk
+
+The terms of TikTok and Instagram likely forbid such downloads. Luisfe chose yt-dlp or similar for fetching (29 December). Whether platforms allow it is not verified. The reel flow is not offered to customers until decided.
 
 ## Still open
 
-Whether the code for milestones 2 and 3, and for paid features, may be public. It is decided before milestone 2.
+- Is "My style" what you meant by "my process"?
+- Which page should the promo button open?
+- How many days are downloaded originals kept? TBD.
+- May the code of milestones 2 and 3 be public? Decided before step 08.

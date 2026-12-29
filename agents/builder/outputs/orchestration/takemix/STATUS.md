@@ -4,7 +4,9 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 02_contract | none, nothing is building | You (Luisfe) | Waiting for Luisfe's answer on [02_contract](02_contract/mytake-contract.md), with the [01_init spec](01_init/mytake-tool-spec.md), the [03_resolve plan](03_resolve/mytake-plan.md) and [step 01](04_execute/receipts/step-01.md) |
+| 02_contract | none, nothing is building | You (Luisfe) | Rewritten contract waiting for Luisfe's answer on [02_contract](02_contract/mytake-contract.md), with the [01_init spec](01_init/mytake-tool-spec.md), the [03_resolve plan](03_resolve/mytake-plan.md) and [step 01](04_execute/receipts/step-01.md) |
+
+Luisfe's "Only the idea" (no original footage) is in as [row 99](decisions.md#the-remix-flow). Two readings still to confirm: "My style" and the promo button's page.
 
 One answer may cover all four: `approve`, `revise` or `hold`. Each is recorded as its own line under Decisions. Merging the tidy-up pull request only keeps the files.
 
@@ -12,8 +14,8 @@ One answer may cover all four: `approve`, `revise` or `hold`. Each is recorded a
 
 | Stage | State |
 |---|---|
-| 01_init | scope approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) rewritten from it, waiting with the contract |
-| 02_contract | waiting for you: [contract](02_contract/mytake-contract.md) |
+| 01_init | scope approved earlier; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) rewritten around the remix flow, waiting with the contract |
+| 02_contract | sent back once; rewritten [contract](02_contract/mytake-contract.md) waiting for you |
 | 03_resolve | waiting for the contract: [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md) |
 | 04_execute | paused after step 01; code written before the contract was approved |
 | 05_test, 06_run, 07_debug | not started |
@@ -32,6 +34,7 @@ Merges approve single steps inside 04_execute: yes
 | 28 December 2026 | Contract, plan and sheets in the earlier private place | `8d5fa0a` there | approve (merge) | Luisfe | The earlier place only. The moved version needs a new answer |
 | 28 December 2026 | Step 00, in the earlier private place | `2e154b4` there | approve (merge) | Luisfe | That step only |
 | 28 December 2026 | Move MyTake back into AIQ-Lite | none, given in chat | approve | Luisfe | The move and public milestone 1 only |
+| 29 December 2026 | 02_contract | `f8b7aaa` | revise | Luisfe | Simplified too far; describe the remix flow and use the Builder blueprint structure |
 
 ## Steps
 
@@ -41,29 +44,26 @@ Merges approve single steps inside 04_execute: yes
 |---|---|---|---|
 | [00](04_execute/steps/00-workspace.md) | built | 28 Dec, DeepSeek | Approved in the earlier place. [Receipt](04_execute/receipts/step-00.md) |
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Needs your approval after the contract. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
-| [02](04_execute/steps/02-capture.md) | todo | | Fixes B002 to B007 first |
-| [03](04_execute/steps/03-take.md) | todo | | |
-| [04](04_execute/steps/04-phone.md) | todo | | |
-| [05](04_execute/steps/05-pictures.md) | todo | | |
-| [06](04_execute/steps/06-workstation-looks.md) | todo | | Publishes paid-level screens |
-| [07](04_execute/steps/07-motion.md) | todo | | |
-| [08](04_execute/steps/08-page-editor.md) | todo | | |
-| [09](04_execute/steps/09-platforms.md) | todo | | |
-| [10](04_execute/steps/10-online.md) | todo | | Milestone 2, needs `approve` |
-| [11](04_execute/steps/11-postiz.md) | todo | | Milestone 2, needs `approve` |
+| 02 | todo | | Share in and small fixes. Fixes B002 to B007 first. Sheet not written yet |
+| 03 | todo | | Read the article. Sheet not written yet |
+| 04 | todo | | Your angle and the draft. Sheet not written yet |
+| 05 | todo | | New picture. Sheet not written yet |
+| 06 | todo | | Landing page online with promo and counts screen. Sheet not written yet |
+| 07 | todo | | Share out. Sheet not written yet |
+| 08 | todo | | Home helper. Milestone 2. Sheet not written yet |
+| 09 | todo | | Fetch and transcript. Milestone 2. Sheet not written yet |
+| 10 | todo | | Script and scenes. Milestone 2. Sheet not written yet |
+| 11 | todo | | New video, page and share. Milestone 2. Sheet not written yet |
 
 ## Code check, 29 December
 
-| Code | Against the contract | What happens |
-|---|---|---|
-| Step 00 | matches | All files stay |
-| Step 01 | matches, apart from small changes | All files stay. [Step 02](04_execute/steps/02-capture.md) fixes the try count, the made-up address header, control sizes, focus after sign in and out, errors as JSON and the key command. Nothing goes except one unused branch |
+| Code | What happens under the rewritten contract |
+|---|---|
+| Step 00 | All files stay |
+| Step 01 | All files stay. Step 02 fixes the try count, the made-up address header, control sizes, focus after sign in and out, errors as JSON and the key command. One unused branch goes. The caller address is checked after going online |
 
-- Checked by Claude: the contract, the step sheets and the code of steps 00 and 01. This is not an approval.
-- Contract: each guardrail now names a test, a check by eye or Claude's review.
-- Sheets 02, 04, 05, 07, 08 and 09 gained tests for promises that had none.
-- Now declared: the DNS lookup, “Install” may only add a shortcut, and two sign-in gaps until step 02.
-- Not done: no phone check. Guardrail 17 gets its test in milestone 3.
+- Checked by Claude: the code of steps 00 and 01. This is not an approval.
+- Not done: no phone check, nothing online, no AI, image or download call.
 
 ## Try it
 

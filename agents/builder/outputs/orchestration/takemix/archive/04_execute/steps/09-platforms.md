@@ -1,6 +1,6 @@
 # Step 09 · Seven platforms
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Fit each take to X, Instagram, Facebook, YouTube, TikTok, LinkedIn and Threads, each with its own size and voice.
 
@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `config/site.json`, `src/index.ts`, `src/sources.ts`, `src/access.ts`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `config/site.json`, `src/index.ts`, `src/sources.ts`, `src/access.ts`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
 
 ## Steps
 
@@ -53,7 +53,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-09.md` in the [receipt format](reference.md#receipt-format). Add: a table of platform, `check first` or `checked`, and what the share menu delivered.
+- `D/04_execute/receipts/step-09.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: a table of platform, `check first` or `checked`, and what the share menu delivered.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 09: seven platforms and voices`
 
@@ -92,4 +92,4 @@ Only Luisfe does these:
 
 At the end: open each source address in `public/platforms.json`, correct wrong limits, and write today's date and `checked` for each one.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

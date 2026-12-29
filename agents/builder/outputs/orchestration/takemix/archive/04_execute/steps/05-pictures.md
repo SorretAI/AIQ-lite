@@ -1,6 +1,6 @@
 # Step 05 · Pictures
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Turn a take into striking pictures and share them.
 
@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `public/drafts.js`, `public/message.js`, `public/share.js`, `public/app.js`, `public/sw.js` and `test/free/offline.test.js`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `public/drafts.js`, `public/message.js`, `public/share.js`, `public/app.js`, `public/sw.js` and `test/free/offline.test.js`.
 
 ## Steps
 
@@ -34,7 +34,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-05.md` in the [receipt format](reference.md#receipt-format). Add: which checks ran on a phone and which only on a desktop.
+- `D/04_execute/receipts/step-05.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: which checks ran on a phone and which only on a desktop.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 05: looks, pictures and sharing`
 
@@ -68,4 +68,4 @@ Only Luisfe does these:
 
 At the end: try sharing on the phone and say which looks are good.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

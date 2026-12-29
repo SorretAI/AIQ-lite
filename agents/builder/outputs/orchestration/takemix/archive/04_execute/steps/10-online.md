@@ -1,8 +1,8 @@
 # Step 10 · Online for Luisfe only
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
-**Milestone 2. Do not start until the [status page](../../STATUS.md) records Luisfe's decision that this code may be public.**
+**Milestone 2. Do not start until the [status page](../../../STATUS.md) records Luisfe's decision that this code may be public.**
 
 **Goal.** Put the same code on Cloudflare, usable from anywhere, with only the owner able to publish.
 
@@ -10,7 +10,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `wrangler.jsonc`, `config/site.json`, `migrations/`, `scripts/owner-key.mjs`, its test and `scripts/lib/axi.mjs`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `wrangler.jsonc`, `config/site.json`, `migrations/`, `scripts/owner-key.mjs`, its test and `scripts/lib/axi.mjs`.
 
 ## Steps
 
@@ -39,7 +39,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-10.md` in the [receipt format](reference.md#receipt-format). Add: smoke output, drill results, and "spending: zero" only if Luisfe confirmed it. No account ids or keys.
+- `D/04_execute/receipts/step-10.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: smoke output, drill results, and "spending: zero" only if Luisfe confirmed it. No account ids or keys.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 10: owner-only online setup and runbook`
 
@@ -72,4 +72,4 @@ Only Luisfe does these:
 
 All of these are LUISFE steps: a Cloudflare account, `npx wrangler login`, creating the database and bucket, typing secrets, the domain, deploying and the drills. Cloudflare may ask for a payment card to turn on R2 (file storage), even on the free plan. Check first. Adding a card is Luisfe's decision. Spending stays zero, else STOP.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

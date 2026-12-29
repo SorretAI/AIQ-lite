@@ -10,7 +10,7 @@ Source: [scope v7](mytake-scope-v7.md), approved on 28 December 2026. It also se
 
 ## 1. Runtime and tools
 
-[Architecture](../02_contract/mytake-contract-long-2026-12-28.md#architecture). Versions are fixed in [step 00](../../04_execute/steps/00-workspace.md) and [step 07](../../04_execute/steps/07-motion.md).
+[Architecture](../02_contract/mytake-contract-long-2026-12-28.md#architecture). Versions are fixed in [step 00](../../04_execute/steps/00-workspace.md) and [step 07](../04_execute/steps/07-motion.md).
 
 ## 2. One responsibility
 
@@ -18,7 +18,7 @@ Turn one article link and a person's own take into something they can share, wit
 
 ## 3. Deployment and integrations
 
-First on the owner's computer, reached from the phone over a private network ([step 04](../../04_execute/steps/04-phone.md)), then online ([step 10](../../04_execute/steps/10-online.md)) with Postiz drafts ([step 11](../../04_execute/steps/11-postiz.md)). Customer installations, levels and payment are milestone 3. MyTake is one tool of this workspace: Builder builds it and the [Guild](../../../../../../../aiq/master/03_guild/CONTEXT.md) may use it once it works.
+First on the owner's computer, reached from the phone over a private network ([step 04](../04_execute/steps/04-phone.md)), then online ([step 10](../04_execute/steps/10-online.md)) with Postiz drafts ([step 11](../04_execute/steps/11-postiz.md)). Customer installations, levels and payment are milestone 3. MyTake is one tool of this workspace: Builder builds it and the [Guild](../../../../../../../aiq/master/03_guild/CONTEXT.md) may use it once it works.
 
 ## 4. References and owners
 

@@ -9,22 +9,22 @@ It follows the [contract](../02_contract/mytake-contract-long-2026-12-28.md). Th
 
 ## Order and dependencies
 
-The first open slice is [step 02](../../04_execute/steps/02-capture.md), which fixes two bugs from the step 01 review first. Steps 00 and 01 are built.
+The first open slice is [step 02](../04_execute/steps/02-capture.md), which fixes two bugs from the step 01 review first. Steps 00 and 01 are built.
 
 | Step | What Luisfe can do after it | Needs Luisfe for | Depends on |
 |---|---|---|---|
 | [00 Workspace](../../04_execute/steps/00-workspace.md) | Run tests and see a health page | Node 24 or 26 | nothing |
 | [01 Sign-in](../../04_execute/steps/01-sign-in.md) | Sign in as owner | Running the key command | 00 |
-| [02 Capture](../../04_execute/steps/02-capture.md) | Paste a link and see title and picture | A real link to try | 01 |
-| [03 Take](../../04_execute/steps/03-take.md) | Write, save and copy a message | Check by hand | 02 |
-| [04 Phone](../../04_execute/steps/04-phone.md) | Use it on the phone and share into it | Private network set-up | 03 |
-| [05 Pictures](../../04_execute/steps/05-pictures.md) | Make and share post, carousel and still | Phone check | 04 |
-| [06 Workstation looks](../../04_execute/steps/06-workstation-looks.md) | Add rendered looks | Blender, maybe Lobster | 05 |
-| [07 Motion](../../04_execute/steps/07-motion.md) | Make a loop and a reel | Phone check | 05 |
-| [08 Page and editor](../../04_execute/steps/08-page-editor.md) | Publish a page on the computer and take it down | Check by hand | 07 |
-| [09 Seven platforms](../../04_execute/steps/09-platforms.md) | Fit and share for each platform | Checking the limits | 08 |
-| [10 Online](../../04_execute/steps/10-online.md) | Use it from anywhere, alone | Milestone 2 decision, hosting account, domain | 09 |
-| [11 Postiz](../../04_execute/steps/11-postiz.md) | Send drafts to Postiz | Milestone 2 decision, Postiz install or plan | 10 |
+| [02 Capture](../04_execute/steps/02-capture.md) | Paste a link and see title and picture | A real link to try | 01 |
+| [03 Take](../04_execute/steps/03-take.md) | Write, save and copy a message | Check by hand | 02 |
+| [04 Phone](../04_execute/steps/04-phone.md) | Use it on the phone and share into it | Private network set-up | 03 |
+| [05 Pictures](../04_execute/steps/05-pictures.md) | Make and share post, carousel and still | Phone check | 04 |
+| [06 Workstation looks](../04_execute/steps/06-workstation-looks.md) | Add rendered looks | Blender, maybe Lobster | 05 |
+| [07 Motion](../04_execute/steps/07-motion.md) | Make a loop and a reel | Phone check | 05 |
+| [08 Page and editor](../04_execute/steps/08-page-editor.md) | Publish a page on the computer and take it down | Check by hand | 07 |
+| [09 Seven platforms](../04_execute/steps/09-platforms.md) | Fit and share for each platform | Checking the limits | 08 |
+| [10 Online](../04_execute/steps/10-online.md) | Use it from anywhere, alone | Milestone 2 decision, hosting account, domain | 09 |
+| [11 Postiz](../04_execute/steps/11-postiz.md) | Send drafts to Postiz | Milestone 2 decision, Postiz install or plan | 10 |
 | 12 Second installation | Set up a copy for a customer (private sheet) | Terms | 10 |
 | 13 Levels and payment test | Try the levels with no real money (private sheet) | Test account | 12 |
 | 14 Alpha | Use the whole app daily and fix what breaks (private sheet) | Real use | 13 |

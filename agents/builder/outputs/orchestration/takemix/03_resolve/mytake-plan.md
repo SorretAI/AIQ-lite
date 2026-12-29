@@ -9,28 +9,65 @@ How the [contract](../02_contract/mytake-contract.md) gets built. It needs your 
 
 ## Order and dependencies
 
-Steps 00 and 01 are written but not approved. The next new work is [step 02](../04_execute/steps/02-capture.md), which first makes small fixes to step 01.
+Steps 00 (project and health page) and 01 (your sign-in) are built and kept: [00](../04_execute/steps/00-workspace.md), [01](../04_execute/steps/01-sign-in.md). Step 01 is not approved yet. Each step needs the one before it. New sheets are written one at a time after the contract is approved.
 
-| Step | What you can do after it | You are needed for | After |
+### Milestone 1: article to live page
+
+| Step | Goal | What you see | Reused parts |
 |---|---|---|---|
-| [00 Workspace](../04_execute/steps/00-workspace.md) | Run tests, see a health page | Node 24 or 26 | |
-| [01 Sign-in](../04_execute/steps/01-sign-in.md) | Sign in as owner | Running the key command | 00 |
-| [02 Capture](../04_execute/steps/02-capture.md) | Paste a link, see title and picture | A real link | 01 |
-| [03 Take](../04_execute/steps/03-take.md) | Write, save and copy a message | Check by hand | 02 |
-| [04 Phone](../04_execute/steps/04-phone.md) | Use it on the phone, share into it | Private network set-up | 03 |
-| [05 Pictures](../04_execute/steps/05-pictures.md) | Make post, carousel and still | Phone check | 04 |
-| [06 Workstation looks](../04_execute/steps/06-workstation-looks.md) | Use rendered looks (may be skipped) | Blender, maybe Lobster | 05 |
-| [07 Motion](../04_execute/steps/07-motion.md) | Make a loop and a reel | Phone check | 05 |
-| [08 Page and editor](../04_execute/steps/08-page-editor.md) | Publish a page on your computer, take it down | Check by hand | 07 |
-| [09 Seven platforms](../04_execute/steps/09-platforms.md) | Fit and share for each platform | Checking limits | 08 |
-| [10 Online](../04_execute/steps/10-online.md) | Use it from anywhere | Milestone 2 decision, hosting account, domain | 09 |
-| [11 Postiz](../04_execute/steps/11-postiz.md) | Send drafts to Postiz (may be skipped) | Milestone 2 decision, Postiz install or plan | 10 |
-| 12 Second installation | Set up a customer's copy | Terms | 10 |
-| 13 Levels and payment test | Try levels with no real money | Test account | 12 |
-| 14 Alpha | Use it daily and fix what breaks | Real use | 13 |
-| 15 Live payments | Turn real payments on and off | A written yes | 14 |
+| 02 Share in and small fixes | Fix B002 to B007, then install the app and record what the phone sends | MyTake in your share list; the raw title, text and link from the news feed, Chrome, TikTok and Instagram | Old sheets [02](../archive/04_execute/steps/02-capture.md) (the fixes) and [04](../archive/04_execute/steps/04-phone.md) (install, share, help) |
+| 03 Read the article | Safe reading, gist source text, paste fallback | Title, site, publisher's picture for reference; paste box on a blocked page | Old sheet [02](../archive/04_execute/steps/02-capture.md): address checks and page reading |
+| 04 Your angle and the draft | Gist, your take, "My style", one writing interface | Four angle boxes, your saved style and an editable draft from the Cloudflare model or a copied prompt | Old sheet [03](../archive/04_execute/steps/03-take.md): drafts, save, approval |
+| 05 New picture | One image interface, daily cap | A new picture you can redo or replace, or "Copy picture prompt" and bring the result back | Request form of your image tool (outside this repository); old sheet [05](../archive/04_execute/steps/05-pictures.md): own picture, limits |
+| 06 Landing page online with promo | Preview, publish, at least two promo versions, counts screen, take down | Your page on AIQueue.net and counts only you see | Old sheets [08](../archive/04_execute/steps/08-page-editor.md) and [10](../archive/04_execute/steps/10-online.md) |
+| 07 Share out | Caption with page link to the share list | Share from the app; you press send | Old sheets [04](../archive/04_execute/steps/04-phone.md) and [09](../archive/04_execute/steps/09-platforms.md): share rules, link advice |
 
-Milestone 1 is steps 00 to 09, 2 is 10 and 11, 3 is 12 to 15. Sheets 12 to 15 are private. MyTake is usable on your phone after step 05.
+Connecting your own AI subscription directly needs the home helper, so it arrives in step 08 (architect's choice). Until then you use the Cloudflare model, or copy the writing or picture prompt into your AI app and bring the result back.
+
+Also architect's choices, waiting with the contract: an article becomes a live page in milestone 1, and the new video has words on screen with a voice optional later (TBD).
+
+### Milestone 2: reel to your own video
+
+| Step | Goal | What you see | Reused parts |
+|---|---|---|---|
+| 08 Home helper | Your computer collects jobs, no open port; your own AI subscription writes drafts | A test job goes from phone to computer and back; a draft written by your subscription | [Command helper](../04_execute/mytake/scripts/lib/axi.mjs), sign-in and limits code |
+| 09 Fetch and transcript | yt-dlp, speech to text, concept | Transcript, hook, points and structure of a shared reel | Your reel tool, outside this repository: inspected, it finds and downloads permitted videos, with TikTok and Instagram switched off, and has no transcript or video making |
+| 10 Script and scenes | New script from concept and your angle | An editable script, scene by scene, and an editable cover picture | Writing interface of step 04 |
+| 11 New video, page and share | New pictures, words on screen, ffmpeg | Your new vertical video on your page, with no original footage; edit script, scenes or cover and remake it | Steps 05 to 07; old sheet [07](../archive/04_execute/steps/07-motion.md) |
+
+### Milestone 3: grow and sell
+
+Platform versions, page editor, looks, scheduling, levels, payment, other people. Not numbered yet. Payment and customer sheets stay private.
+
+## What you are needed for
+
+| Step | From you |
+|---|---|
+| 02 | Approve step 01 first; yes to a free `workers.dev` address; run the sign-in key command and deploy; share four things from your phone |
+| 03 | One real link |
+| 04 | Cloudflare account for the AI model; confirm "My style" is what you meant by "my process" |
+| 05 | The daily cap |
+| 06 | Yes to deploy on AIQueue.net; the promo button's page, or keep the public AIQ-Lite repository page |
+| 08 | Choose a subscription; install yt-dlp, ffmpeg and your AI program; answer whether milestone 2 code may be public |
+
+**Address for the phone test (architect's choice, waits for your yes):** share only works from an installed app on a secure (HTTPS) address. Step 02 uses a free `workers.dev` address on your Cloudflare account, deployed by you. A private network between phone and computer is the fallback. Step 02 fixes the sign-in faults, goes online first and then checks how the caller's address is read. Until that check passes online, all callers share one count, so a stranger can lock sign-in for 15 minutes.
+
+The Cloudflare AI models run on Cloudflare even while you develop on your computer, so steps 04 and 05 need your account. Tests use fakes.
+
+## What the next sheets must settle
+
+Step 02:
+
+- Share by GET or POST, against the Origin check.
+- How the shared item survives sign-in.
+- Where the raw fields show and whether they are stored.
+- Web app manifest, icons and cache.
+- Database id and storage at deploy.
+- Fixes B002 to B007, with tests.
+
+Step 03:
+
+- The content security policy (which outside content a page may load) against showing the publisher's picture.
 
 ## Folder map and where code goes
 
@@ -38,12 +75,12 @@ All paths are under `agents/builder/outputs/orchestration/takemix/`.
 
 | Path | Holds |
 |---|---|
-| `04_execute/mytake/` | **All code while building.** `src/` server, `public/` screens, `public/plus/` paid and owner screens, `config/`, `migrations/`, `test/`, `scripts/`, `workstation/` |
+| `04_execute/mytake/` | **All code while building**, including the home helper |
 | `04_execute/steps/` | One sheet per step, and the [build reference](../04_execute/steps/reference.md) |
 | `04_execute/receipts/` | What each step did and showed |
 | `05_test/`, `06_run/`, `07_debug/` | Test report, live report, bugs |
 
-**After 07_debug** and your written `approve`, the code moves to `aiq/master/02_workbench/tools/mytake/` at the repository root. A short pointer stays behind. There is one copy only, and Guild uses it from there.
+After testing and your written `approve`, the code moves to `aiq/master/02_workbench/tools/mytake/` at the repository root. A short pointer stays behind. There is one copy only.
 
 ## Who does what
 
@@ -51,46 +88,29 @@ All paths are under `agents/builder/outputs/orchestration/takemix/`.
 |---|---|
 | Write one step, on its own branch, with the [prompt](opencode-prompt.md) | OpenCode, one writer per step |
 | Review it | Claude, never the writer |
-| Approve, type secrets, spend, host, go live, promote | Luisfe |
+| Approve, type secrets, spend, deploy, promote | Luisfe |
 
 ## Tests
 
-Tests are written before code, with fake outside services and fictional data. Each sheet names its test IDs, including refusals. Each step runs `npm test` and `npm run check`, and a GitHub check repeats them when the app changes. Phone, online and payment checks are separate and recorded as such. After the milestone, a separate reviewer tests the whole app in 05_test.
+Tests are written before code, with fake outside services and fictional data. Each sheet names its test IDs, including refusals. Each step runs `npm test` and `npm run check`. Phone, online and real-reel checks are done by you and recorded separately.
 
 ## Risks
 
 | Risk | Handling |
 |---|---|
-| Something private is published | No prices beyond $1, sales text, customer details or local paths. Review before every merge |
-| A fetched address reaches a private network | Checks on every redirect. The guard cannot see the final address |
-| A secret is printed or committed | You type secrets; ignore rules; review |
-| A free plan limit or payment card is required | Stop and report before spending |
-| Phone cannot install, share or make video | Fallbacks in steps 04, 05 and 07 |
-| An agent skips a rule | Independent review and your merge |
-| Code exists before approval (steps 00 and 01) | Step 01 gets its own answer after the contract. A `revise` becomes a fix before step 02 |
-| Paid-level screens in public code cannot be taken back | Decide before step 06 |
+| An app sends something else than a link | Step 02 finds out first; copy and paste stays |
+| TikTok or Instagram terms likely forbid downloads (not verified) | Not offered to customers until decided |
+| Download stops working | Job fails with a reason; no evasion |
+| Fetched text tries to command the AI on your computer | Empty folder, tools off; otherwise that program is not used |
+| Unexpected cost | Daily cap; no paid use without a yes |
+| AI company terms do not allow this use | Check before wiring it in; copied prompt still works |
+| A secret or private detail is published | Review before every merge |
+| A fetched address reaches a private network | Checks on every redirect |
 
 ## Rollback
 
-Before a merge: leave the branch unmerged. After a merge: revert the commits named in the receipt. Online: roll back the deploy and restore the database as in `RUNBOOK.md` (step 10). Media files are not in the database backup.
+Before a merge: leave the branch unmerged. After a merge: revert the commits named in the receipt. Online: roll back the deploy. Database restore steps are written with step 06. Media files are not in a database backup.
 
 ## Later
 
-Approved earlier, not in any step. Choose which to add after milestone 1.
-
-| Item | Note |
-|---|---|
-| Finished example first | A fictional finished take before anything else, optional tutorial |
-| Install offer after value | Offer installation after the first useful result |
-| Angles | Starting angles, with typing your own as the way past |
-| Two drafts | Two editable suggestions from one thought, keeping the earlier draft |
-| Style memory | Ask before remembering a choice, offer it on the next reel |
-| Caption file for reels | A caption file beside the video |
-| Friend remix | A friend's version keeps the language |
-| OpenReel | Editing on a workstation |
-| Scene package | The earlier [scene package](../archive/02_contract/mytake-scene-package-v6.md) |
-| Campaign | Resumes after the share loop works |
-| First experiment | To be redefined around page visits and new takes |
-| Post results | A helper (MoA) and automatic comparison (MAB) |
-| Add-on market | Own design |
-| Story flow files | Master's `review.json`, `media.md` and `page.md` |
+Approved earlier, not in any step: finished example first, install offer after value, starting angles, two drafts, style memory, caption file, friend remix, OpenReel editing, the campaign, result comparison, an add-on market, story flow files. Details are in the [previous plan](../archive/03_resolve/mytake-plan-2026-12-29.md#later).

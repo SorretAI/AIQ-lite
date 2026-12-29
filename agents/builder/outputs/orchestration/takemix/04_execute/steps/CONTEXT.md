@@ -6,8 +6,9 @@ Every sheet has the same six parts: **Reads**, **Steps**, **Writes**, **Code goe
 
 | Milestone | Sheets |
 |---|---|
-| 1 | [00](00-workspace.md), [01](01-sign-in.md), [02](02-capture.md), [03](03-take.md), [04](04-phone.md), [05](05-pictures.md), [06](06-workstation-looks.md), [07](07-motion.md), [08](08-page-editor.md), [09](09-platforms.md) |
-| 2 | [10](10-online.md), [11](11-postiz.md) |
-| 3 | Steps 12 to 15, private sheets, not in this repository |
+| Built | [00](00-workspace.md), [01](01-sign-in.md) |
+| 1 (steps 02 to 07), 2 (steps 08 to 11) | Not written yet |
+
+New sheets are written one at a time, after the contract is approved. The earlier sheets 02 to 11 no longer match and are [archived](../../archive/CONTEXT.md). Parts of them are worth reusing; the [plan](../../03_resolve/mytake-plan.md#order-and-dependencies) says which.
 
 **Builder folders.** A step is work of 04_execute. Its tests and checks feed 05_test, the online and live parts 06_run, and fixes 07_debug.

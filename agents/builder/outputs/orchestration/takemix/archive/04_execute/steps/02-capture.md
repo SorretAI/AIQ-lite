@@ -1,6 +1,6 @@
 # Step 02 · Article capture
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Paste a link and let the server safely read the title, site name, description and thumbnail (small preview picture).
 
@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/limits.ts`, `src/bindings.d.ts`, `vitest.config.ts`, `config/site.json`, the pages in `public/` (step 01), `test/fixtures/`, `src/auth.ts`, `scripts/owner-key.mjs` and its test.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/limits.ts`, `src/bindings.d.ts`, `vitest.config.ts`, `config/site.json`, the pages in `public/` (step 01), `test/fixtures/`, `src/auth.ts`, `scripts/owner-key.mjs` and its test.
 
 ## Steps
 
@@ -62,7 +62,7 @@ CREATE TABLE sources (
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-02.md` in the [receipt format](reference.md#receipt-format). Add: the refusal shown, and the sentence "The address guard cannot see which address the Worker connects to."
+- `D/04_execute/receipts/step-02.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: the refusal shown, and the sentence "The address guard cannot see which address the Worker connects to."
 - `D/07_debug/bugs.md`: the rows of B002 to B007.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 02: safe article capture`
@@ -107,4 +107,4 @@ Only Luisfe does these:
 
 At the end: one real link to try. To try the local fixtures, Luisfe adds the line `FIXTURE_ORIGIN=http://127.0.0.1:8788` to their own `.dev.vars` file.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

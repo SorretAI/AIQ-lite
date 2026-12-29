@@ -1,6 +1,6 @@
 # Step 07 · Motion
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Make a 2 to 3 second loop and a 6 to 15 second reel as silent MP4 video in the browser.
 
@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `package.json`, `public/looks.js`, `public/cards.js`, `public/share.js`, `public/sw.js`, `scripts/lib/axi.mjs`, `THIRD-PARTY.md` and, if step 06 is built, `public/plus/looks/`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `package.json`, `public/looks.js`, `public/cards.js`, `public/share.js`, `public/sw.js`, `scripts/lib/axi.mjs`, `THIRD-PARTY.md` and, if step 06 is built, `public/plus/looks/`.
 
 ## Steps
 
@@ -30,7 +30,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-07.md` in the [receipt format](reference.md#receipt-format). Add: phone result as works, fails or not tried. Never call desktop success a phone success.
+- `D/04_execute/receipts/step-07.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: phone result as works, fails or not tried. Never call desktop success a phone success.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 07: loops, reels and still fallback`
 
@@ -67,4 +67,4 @@ Only Luisfe does these:
 
 At the end: try it on the Android phone. Making video there is untested.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

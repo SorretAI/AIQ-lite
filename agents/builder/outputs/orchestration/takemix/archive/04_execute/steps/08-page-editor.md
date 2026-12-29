@@ -1,6 +1,6 @@
 # Step 08 · Page and editor
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Publish a take as a web page with the original link, and let the owner steer its layout.
 
@@ -8,7 +8,7 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/auth.ts`, `src/limits.ts`, `src/sources.ts`, `src/fetch-page.ts`, `public/intake.js`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `src/index.ts`, `src/http.ts`, `src/access.ts`, `src/auth.ts`, `src/limits.ts`, `src/sources.ts`, `src/fetch-page.ts`, `public/intake.js`, `public/drafts.js`, `public/app.js` and `public/sw.js`.
 
 ## Steps
 
@@ -52,7 +52,7 @@ CREATE TABLE reports (
 
 2. Write tests first. `public/summary.js`: `copiedRun(summary, description, size)` returns the first run of `size` words in a row found in both, or null. Ignore case and punctuation. Use 12. The person types the summary. Warn, and let them change it.
 3. `POST /api/media?kind=picture|preview|loop` takes the raw file. Check type by first bytes: PNG, JPEG, WebP for pictures (5 MiB), JPEG under 600,000 bytes for preview, MP4 for loop (20 MiB). Store in `BUCKET` under the media id. Return `{id, url}`. `GET /media/:id` serves it with its type and `X-Content-Type-Options: nosniff`, only if its page is live or the caller is owner. Support one byte range with 206.
-4. `POST /api/pages` takes `{source_id, language, source_title, summary, hook, take, question, alt, media, confirm}`. `confirm` must be true. Check all [limits](reference.md#limits) again on the server. `media` is a list of media ids that are not yet on a page. Set their `page_slug`. `user_id` is the signed-in buyer, else null. The slug is 10 characters from `abcdefghjkmnpqrstuvwxyz23456789`. Return `{slug, url, delete_key}`. Store only the key's hash. The page script keeps the key with the draft in IndexedDB.
+4. `POST /api/pages` takes `{source_id, language, source_title, summary, hook, take, question, alt, media, confirm}`. `confirm` must be true. Check all [limits](reference-2026-12-29.md#limits) again on the server. `media` is a list of media ids that are not yet on a page. Set their `page_slug`. `user_id` is the signed-in buyer, else null. The slug is 10 characters from `abcdefghjkmnpqrstuvwxyz23456789`. Return `{slug, url, delete_key}`. Store only the key's hash. The page script keeps the key with the draft in IndexedDB.
 5. `blocks` is a JSON list of `{id, hidden}` with ids `media`, `summary`, `source`, `take`, `question`. Default order as written. `source` can never be hidden or removed.
 6. `PUT /api/pages/:slug` (`page_edit`) changes summary, hook, take, question, alt, `source_title` and `blocks`. The owner may edit any page. Anyone else only a page with their own `user_id`. The original link never changes.
 7. `GET /p/:slug`: `renderPage(page, media, source, site)` in `src/page-html.ts`, escaping every value with `escapeHtml`. It shows the summary, the original title, site name and link, the take, the picture or loop (`controls muted playsinline loop`), the thumbnail only when `show_thumbnail` is 1 with "Picture: SITE", a "Make your own take" link to `/?from=SLUG`, a report form and preview tags `og:title`, `og:description`, `og:url`, `og:image` (the preview media), `twitter:card`.
@@ -74,7 +74,7 @@ CREATE TABLE reports (
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-08.md` in the [receipt format](reference.md#receipt-format). Add: one refusal and the page headers from `curl -I`.
+- `D/04_execute/receipts/step-08.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: one refusal and the page headers from `curl -I`.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 08: pages, reports and editor`
 
@@ -117,4 +117,4 @@ Only Luisfe does these:
 
 At the end: check by hand. Nothing is public yet. The page lives on this computer and the tailnet.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).

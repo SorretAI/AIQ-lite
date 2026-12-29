@@ -28,9 +28,9 @@ MyTake is a phone app. A person pastes or shares an article link, sees its origi
 
 It is not a social network, a scheduler or a writer of takes.
 
-The app gives short install and troubleshooting help in English and Spanish ([step 04](../../04_execute/steps/04-phone.md)). Before publishing, the person previews the page ([step 08](../../04_execute/steps/08-page-editor.md)). Post history by destination shows drafted, shared or not known, and stays off until the person turns it on ([step 09](../../04_execute/steps/09-platforms.md)).
+The app gives short install and troubleshooting help in English and Spanish ([step 04](../04_execute/steps/04-phone.md)). Before publishing, the person previews the page ([step 08](../04_execute/steps/08-page-editor.md)). Post history by destination shows drafted, shared or not known, and stays off until the person turns it on ([step 09](../04_execute/steps/09-platforms.md)).
 
-**Page address.** The owner's domain is AIQueue.net, set in `config/site.json` as `public_origin` when the app goes online ([step 10](../../04_execute/steps/10-online.md)). After a page exists, the picture and the reel are rendered again with the short page address on the image and on the last reel frame, and the address can be copied in one tap ([step 08](../../04_execute/steps/08-page-editor.md)).
+**Page address.** The owner's domain is AIQueue.net, set in `config/site.json` as `public_origin` when the app goes online ([step 10](../04_execute/steps/10-online.md)). After a page exists, the picture and the reel are rendered again with the short page address on the image and on the last reel frame, and the address can be copied in one tap ([step 08](../04_execute/steps/08-page-editor.md)).
 
 ## Inputs and outputs
 
@@ -77,7 +77,7 @@ POST /api/pages     {"source_id":"src1","language":"en","source_title":"Library 
 - **Readers.** No reader tracking or reader profiles. Unknown is shown as unknown, never as zero.
 - **After a pass ends**, pages stay online and editing locks.
 - **Money.** Price and renewal are shown before paying. No screen shows more than two paid options. Canceling is online. Help with setup is sold only after the Postiz set-up works.
-- **Links that earn money** are labeled beside the link (the setup guide of [step 11](../../04_execute/steps/11-postiz.md)).
+- **Links that earn money** are labeled beside the link (the setup guide of [step 11](../04_execute/steps/11-postiz.md)).
 - **A customer copy** is handed over after the alpha, unless Luisfe decides earlier.
 
 ## Local server

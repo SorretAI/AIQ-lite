@@ -1,6 +1,6 @@
 # Step 03 · Take, drafts and message
 
-*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
+*`D` is `agents/builder/outputs/orchestration/takemix`. Commands and short file names on this sheet are relative to the app folder, [`D/04_execute/mytake/`](../../../04_execute/mytake/AGENTS.md). Test IDs keep their earlier `S` prefix.*
 
 **Goal.** Write your take, keep drafts on the device and copy a reviewed message.
 
@@ -8,12 +8,12 @@
 
 ## Reads
 
-[the contract](../../02_contract/mytake-contract.md), [the build reference](reference.md), this sheet, `public/intake.js`, `public/app.js`, `public/index.html`, `public/strings.js` and `public/style.css`.
+[the contract](../../02_contract/mytake-contract-2026-12-29.md), [the build reference](reference-2026-12-29.md), this sheet, `public/intake.js`, `public/app.js`, `public/index.html`, `public/strings.js` and `public/style.css`.
 
 ## Steps
 
 1. Write the tests first.
-2. A draft has: `id`, `revision`, `source_id` (string or null), `url`, `title`, `summary`, `hook`, `take`, `card_text`, `question`, `language` (`en` or `es`), `look`, `palette`, `picture` (null), `alt`, `updated_at`. Limits are in the [build reference](reference.md#limits). `summary`, `look`, `palette`, `picture` and `alt` may stay empty until later steps.
+2. A draft has: `id`, `revision`, `source_id` (string or null), `url`, `title`, `summary`, `hook`, `take`, `card_text`, `question`, `language` (`en` or `es`), `look`, `palette`, `picture` (null), `alt`, `updated_at`. Limits are in the [build reference](reference-2026-12-29.md#limits). `summary`, `look`, `palette`, `picture` and `alt` may stay empty until later steps.
 3. `public/drafts.js`: `newDraft(language)`, `editDraft(draft, changes)` which raises `revision`, `validateDraft(draft)` returning a list of `{field, code}`, `createStore(adapter)` with `save`, `load`, `list`, `remove`, `saveRecovery`, `loadRecovery`, `clearRecovery`, plus `indexedDbAdapter()` and `memoryAdapter()`, which both offer the recovery functions. IndexedDB does not exist in tests, so keep it behind the adapter.
 4. Saving rules: Save draft makes a saved draft. The app also keeps one recovery copy of unsaved text, updated as you type, separate from saved drafts. It comes back after a restart and is cleared by save or discard. A new link asks before replacing unsaved text. Delete asks first. A failed save keeps the text on screen and says so. A draft may be saved while incomplete.
 5. Counting: use `[...value].length`, never `.length`. Turn line ends into LF. Refuse other control characters.
@@ -29,7 +29,7 @@
 ## Writes
 
 - The code under [Code goes here](#code-goes-here).
-- `D/04_execute/receipts/step-03.md` in the [receipt format](reference.md#receipt-format). Add: the example message from the test, with fictional text.
+- `D/04_execute/receipts/step-03.md` in the [receipt format](reference-2026-12-29.md#receipt-format). Add: the example message from the test, with fictional text.
 - `D/STATUS.md`: this step's row and the Now table. Never a line under Decisions.
 - Commit message: `MyTake step 03: take, drafts and message`
 
@@ -63,4 +63,4 @@ Only Luisfe does these:
 
 Nothing during the run.
 
-Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../STATUS.md).
+Then, after the pull request and its independent review, Luisfe answers `approve`, `revise` or `hold`. Merging approves this one step only. It moves no Builder stage. The answer is recorded under Decisions on the [status page](../../../STATUS.md).
