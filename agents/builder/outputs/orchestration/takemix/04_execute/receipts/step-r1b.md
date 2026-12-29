@@ -17,7 +17,7 @@ By hand, in a temporary home folder: `serve` answers; a second `serve` says `alr
 
 ## First real download, 29 December
 
-Luisfe said yes to `setup --programs-only` and to starting the helper, then pressed "Use this" on one public TikTok, 82 seconds, in Spanish. Result: `done`, with title, author, hook, 5 points and the whole transcript. No sign-in and no cookies. The original stays on this computer, folder 0700 and file 0600. No icon and no daily clean-up were added.
+Luisfe said yes to `setup --programs-only` and to starting the helper. The helper then took in one public TikTok, 82 seconds, in Spanish. Nothing logs which page or session sent the link, so the button press itself is not proven here. Result: `done`, with title, author, hook, 5 points and the whole transcript. No sign-in and no cookies. The original stays on this computer, folder 0700 and file 0600. No icon and no daily clean-up were added.
 
 One video only. Instagram, short links and a refused video were not tried for real.
 
