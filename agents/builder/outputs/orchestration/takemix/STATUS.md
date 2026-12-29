@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | R1c, build | Architect | [Change 03](02_contract/mytake-contract-change-03.md), any link in, is approved. By the [R1c sheet](04_execute/steps/r1c-any-link.md): part A, reading any link, is built and tested with fakes, at `2c82dae1` in the private repository. Next: part B, the app route, then part C, the page. Then the real tries from the phone |
+| 04_execute | R1c, build | Architect | [Change 03](02_contract/mytake-contract-change-03.md), any link in, is approved. By the [R1c sheet](04_execute/steps/r1c-any-link.md): part A, reading any link, is built and tested with fakes, at `107d1fda` in the private repository. Next: part B, the app route, then part C, the page. Then the real tries from the phone |
 | 04_execute | Full `setup`, your decision | Owner | The icon and the daily clean-up still need your own yes |
 
 ## Stages
@@ -56,6 +56,13 @@ The author address on 10 commits was replaced before the first push, as Luisfe a
 | `29c7cf18` | `92e24827` | Approvals of blueprint, contract, plan and step 01 |
 | `cf9bba12` | `9d22160e` | Review of step 02 |
 
+Before the first push of the private repository's MyTake branch, the author address was replaced there too, because GitHub refuses a private one. Every file stayed the same.
+
+| Old ID | New ID | Used for |
+|---|---|---|
+| `fa45b4ad` | `4f7fbdd6` | Approval of R1 |
+| `a61a4f12` | `f2578c1b` | Approval of R1b |
+
 ## Steps
 
 `built` means the code exists, not that it is approved.
@@ -66,8 +73,8 @@ The author address on 10 commits was replaced before the first push, as Luisfe a
 | [01](04_execute/steps/01-sign-in.md) | built | 28 Dec, DeepSeek | Approved 29 December. [Receipt](04_execute/receipts/step-01.md), [review](04_execute/receipts/step-01-review.md), [bugs](07_debug/bugs.md) B002 to B007 |
 | [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). [Review](04_execute/receipts/step-02-review.md) passed. Approved 29 December. Tried on a phone by cable, not online. [Bugs](07_debug/bugs.md) B008 to B010, minor |
 | [R1](04_execute/steps/r1-take-in.md) | built | 29 Dec, Claude Sonnet 5.6 | Take in: link to transcript. Sheet approved 29 December. [Receipt](04_execute/receipts/step-r1.md) with the review. Approved 29 December, no real download yet. The code is in a private repository, commit `fa45b4ad` there |
-| [R1b](04_execute/steps/r1b-use-this.md) | built | 29 Dec, Claude Sonnet 5.6 | "Use this" starts R1. [Receipt](04_execute/receipts/step-r1b.md) with the review. One real TikTok worked. Not approved yet |
-| [R1c](04_execute/steps/r1c-any-link.md) | todo | | Any link in: news, blog, reel, video or post. Sheet written, waits for change 03 |
+| [R1b](04_execute/steps/r1b-use-this.md) | built | 29 Dec, Claude Sonnet 5.6 | "Use this" starts R1. [Receipt](04_execute/receipts/step-r1b.md) with the review. One real TikTok worked. Approved 29 December |
+| [R1c](04_execute/steps/r1c-any-link.md) | working | 29 Dec, Claude Sonnet 5.6 | Any link in: news, blog, reel, video or post. Part A built and reviewed, 270 tests with fakes pass. Parts B and C and the real tries are open |
 | R2 | todo | | Your take. Sheet not written yet |
 | R3 | todo | | New video. Sheet not written yet |
 | R4 | todo | | TikTok, through Postiz. Sheet not written yet |
