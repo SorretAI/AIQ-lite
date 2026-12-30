@@ -175,6 +175,48 @@ describe("/api/reel", () => {
     expect(calls).toHaveLength(0);
   });
 
+  it("R1c-B1 counts all incoming bytes, including whitespace, before forwarding", async () => {
+    for (const [fields, limit] of [
+      [{ text: "á😀" }, 32768],
+      [{ text: "á😀", pasted: "ñ" }, 152768]
+    ]) {
+      const json = JSON.stringify(fields).replace("á", "\\u00e1");
+      const exact = json + " ".repeat(limit - new TextEncoder().encode(json).length);
+      calls.length = 0;
+      expect((await ask("POST", { body: exact })).status).toBe(200);
+      expect(JSON.parse(calls[0].init.body)).toEqual(fields);
+
+      // Chunked input with a misleading length. The final byte alone puts it over.
+      const body = new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode(exact));
+          controller.enqueue(new Uint8Array([10]));
+          controller.close();
+        }
+      });
+      expect(await ask("POST", { body, headers: { "Content-Length": "1" } }))
+        .toEqual({ status: 400, data: { error: "bad_text" } });
+      expect(calls).toHaveLength(1);
+    }
+  });
+
+  it("R1c-B1 validates both code point limits independently of JSON encoding", async () => {
+    for (const char of ["a", "ñ", "😀", "\u0001"]) {
+      const text = char.repeat(4096);
+      const pasted = char.repeat(20000);
+      calls.length = 0;
+      for (const fields of [{ text: char, pasted: char }, { text }, { text, pasted }]) {
+        expect((await ask("POST", { body: JSON.stringify(fields) })).status).toBe(200);
+        expect(JSON.parse(calls.at(-1).init.body)).toEqual(fields);
+      }
+      for (const fields of [{ text: text + char, pasted }, { text, pasted: pasted + char }]) {
+        expect(await ask("POST", { body: JSON.stringify(fields) }))
+          .toEqual({ status: 400, data: { error: "bad_text" } });
+      }
+      expect(calls).toHaveLength(3);
+    }
+  });
+
   it("R1c-B2 the codes of any link pass through as the helper gave them", async () => {
     helperSays({ status: "no_link" });
     expect(await send("words")).toEqual({ status: 200, data: { status: "no_link" } });

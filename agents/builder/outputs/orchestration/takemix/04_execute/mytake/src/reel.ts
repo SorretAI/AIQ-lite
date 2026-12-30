@@ -1,13 +1,13 @@
 import { currentUser } from "./auth";
-import { error, json, readJson } from "./http";
+import { error, json } from "./http";
 
 // The helper on this computer (`mytake-reel serve`). Online the route does not exist.
 const HELPER = "http://127.0.0.1:8791/reel";
 const HELPER_MS = 10000;
 const MAX_TEXT = 4096;
 const MAX_PASTED = 20000;
-// One character can take 6 bytes in JSON, so a full `pasted` needs more than readJson's usual limit.
-const MAX_BODY = 32768 + 6 * MAX_PASTED;
+const MAX_BODY = 32768;
+const MAX_PASTED_BODY = MAX_BODY + 6 * MAX_PASTED;
 
 export async function reel(request: Request, env: Env): Promise<Response> {
   const host = new URL(request.url).hostname;
@@ -16,14 +16,24 @@ export async function reel(request: Request, env: Env): Promise<Response> {
   if (user.level !== "owner") return error("forbidden", 403);
 
   if (request.method !== "POST") return ask({ method: "GET" });
+  // Only the parsed fields tell us which limit applies. Count the original bytes,
+  // including whitespace and escapes, and stop at the larger limit while reading.
+  let size = 0;
   let body: unknown;
   try {
-    body = await readJson(request, MAX_BODY);
+    const decoder = new TextDecoder("utf-8", { fatal: true });
+    let raw = "";
+    for await (const chunk of request.body ?? []) {
+      size += chunk.byteLength;
+      if (size > MAX_PASTED_BODY) return error("bad_text", 400);
+      raw += decoder.decode(chunk, { stream: true });
+    }
+    body = JSON.parse(raw + decoder.decode());
   } catch {
     return error("bad_text", 400);
   }
   const { text, pasted } = (body ?? {}) as { text?: unknown; pasted?: unknown };
-  if (!fits(text, MAX_TEXT) || (pasted !== undefined && !fits(pasted, MAX_PASTED))) {
+  if (!fits(text, MAX_TEXT) || (pasted === undefined ? size > MAX_BODY : !fits(pasted, MAX_PASTED))) {
     return error("bad_text", 400);
   }
   // Without `pasted`, JSON.stringify leaves the key out.
