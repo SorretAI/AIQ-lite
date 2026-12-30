@@ -1570,3 +1570,189 @@ test("R1c-C4 Save text has its own line under it, and Clear empties both lines",
   assert.equal(line(app), "");
   assert.equal(saveLine(app), "");
 });
+
+const PRIVATE = { status: "failed", reason_code: "private" };
+const first = "https://first.example/a_(b)";
+const second = "https://second.example/post";
+
+test("R1c a shared link is visible during the request, polling and refusal, and the helper has the last word", async () => {
+  const late = gate();
+  const share = { title: "", text: '¡Mira! (' + first + '). <img src=x onerror="alert(1)">', url: second };
+  const api = route({
+    post: async () => (await late.promise, WORKING),
+    get: [{ status: "none" }, WORKING, { status: "failed", reason_code: "address_refused" }]
+  });
+  const app = await startShared(share, api);
+  await useShared(app);
+  assert.deepEqual(bodies(api), [{ text: share.text + "\n" + second }]);
+  const selected = () => {
+    assert.equal(el(app, "reel-target").hidden, false);
+    assert.equal(textOf(app, "reel-selected"), first);
+  };
+  selected();
+  late.release();
+  await app.flush();
+  selected();
+  await app.poll();
+  selected();
+  await app.poll();
+  selected();
+  assert.equal(line(app), loadStrings().en.reel_address_refused);
+  await el(app, "clear-shared").dispatch("click");
+  assert.equal(textOf(app, "reel-selected"), "");
+
+  const immediate = await start(route({ post: { ...WORKING, link: second }, get: [{ status: "none" }, WALL] }));
+  await use(immediate, first + " " + second);
+  assert.equal(textOf(immediate, "reel-selected"), second);
+  await immediate.poll();
+  assert.equal(textOf(immediate, "reel-selected"), WALL_REEL.link);
+});
+
+test("R1c the helper can reject a preview or identify a link with a URL in its query", async () => {
+  const rejected = await start(route({ post: { status: "no_link" } }));
+  await use(rejected, first);
+  assert.equal(el(rejected, "reel-target").hidden, true);
+
+  const link = first + "?next=" + second;
+  const api = route({ get: [{ ...WALL, reel: { ...WALL_REEL, link } }] });
+  const app = await start(api);
+  assert.equal(textOf(app, "reel-selected"), link);
+  await save(app, "my draft");
+  assert.deepEqual(bodies(api), [{ text: link, pasted: "my draft" }]);
+});
+
+test("R1c a private refusal without metadata retains the original single-link submission", async () => {
+  const api = route({ get: [{ status: "none" }, PRIVATE] });
+  const app = await start(api);
+  const message = "See (" + first + "!)";
+  await use(app, message);
+  await app.poll();
+  assert.equal(textOf(app, "reel-selected"), first);
+  assert.equal(el(app, "reel-confirm-label").hidden, true);
+  await save(app, "new text");
+  assert.deepEqual(bodies(api)[1], { text: message, pasted: "new text" });
+});
+
+test("R1c a private post keeps its metadata, exact destination and draft through failed saves", async () => {
+  const title = "<script>not a script</script>";
+  const pasted = "  ¡Hola! <img src=x>\n";
+  const reel = { ...WALL_REEL, title };
+  const api = route({
+    post: inTurn(WORKING, { http: 503, body: { error: "helper_off" } }, WORKING, WORKING),
+    get: [{ status: "none" }, { ...PRIVATE, reel }, { status: "failed", reason_code: "paste_refused" },
+      reelDone({ ...reel, text: pasted })]
+  });
+  const app = await start(api);
+  await use(app, first + " " + second);
+  await app.poll();
+  assert.equal(el(app, "reel-paste").hidden, false);
+  assert.equal(textOf(app, "reel-selected"), reel.link);
+  assert.equal(textOf(app, "reel-title"), title);
+  assert.equal(el(app, "reel-recover").hidden, true);
+  assert.equal(el(app, "reel-confirm-label").hidden, true);
+  await save(app, pasted);
+  assert.equal(el(app, "reel-paste-text").value, pasted);
+  await save(app);
+  await app.poll();
+  assert.equal(el(app, "reel-paste-text").value, pasted);
+  assert.equal(textOf(app, "reel-title"), title);
+  assert.equal(textOf(app, "reel-selected"), reel.link);
+  assert.equal(saveLine(app), loadStrings().en.reel_paste_refused);
+  assert.doesNotMatch(app.sessionStorage.getItem("mytake-shared"), /Hola/);
+  await save(app);
+  await app.poll();
+  assert.deepEqual(bodies(api).slice(1), Array(3).fill({ text: reel.link, pasted }));
+  assert.equal(el(app, "reel-paste-text").value, "");
+  assert.equal(textOf(app, "reel-text"), pasted);
+  assert.equal(textOf(app, "reel-selected"), "");
+  assert.doesNotMatch(reelSource, /(?:localStorage|sessionStorage|indexedDB)/);
+});
+
+test("R1c a linkless refusal on reload never borrows a stored or pending share", async () => {
+  for (const failure of [PRIVATE, BARE_WALL]) {
+    for (const used of [true, false]) {
+      const api = route({ get: [failure, reelDone(NEWS)] });
+      const app = createHarness({ signedIn: true, reel: api.handler });
+      app.sessionStorage.setItem("mytake-shared", JSON.stringify({ title: "", text: second, url: "" }));
+      if (used) app.sessionStorage.setItem("mytake-used", "1");
+      app.run();
+      await app.flush();
+      assert.equal(el(app, "reel-paste").hidden, false);
+      assert.equal(el(app, "reel-recover").hidden, false);
+      const original = el(app, "reel-original");
+      assert.equal(original.value, "");
+      for (const invalid of ["", "javascript:alert(1)", first + " " + second, first + "," + second, first + " extra"]) {
+        original.value = invalid;
+        await save(app, "my draft");
+        assert.equal(saveLine(app), loadStrings().en.reelNeedLink);
+        assert.equal(posts(api).length, 0);
+        assert.equal(el(app, "reel-paste-text").value, "my draft");
+      }
+      original.value = NEWS.link;
+      original.focus();
+      await save(app);
+      assert.deepEqual(bodies(api), [{ text: NEWS.link, pasted: "my draft" }]);
+      await app.poll();
+      assert.equal(original.value, "");
+      assert.equal(app.document.activeElement, el(app, "reel-heading"));
+    }
+  }
+});
+
+test("R1c multiple links without helper metadata require confirmation of the displayed destination", async () => {
+  for (const failure of [PRIVATE, BARE_WALL]) {
+    const api = route({ post: inTurn(failure, WORKING) });
+    const app = await start(api);
+    const message = "“" + first + "”, then " + second;
+    await use(app, message);
+    assert.equal(textOf(app, "reel-selected"), first);
+    assert.equal(el(app, "reel-confirm-label").hidden, false);
+    await save(app, "my draft");
+    assert.equal(saveLine(app), loadStrings().en.reelNeedConfirmation);
+    assert.equal(posts(api).length, 1);
+    el(app, "reel-confirm").checked = true;
+    await save(app);
+    assert.deepEqual(bodies(api), [{ text: message }, { text: first, pasted: "my draft" }]);
+    await el(app, "clear-shared").dispatch("click");
+    assert.equal(el(app, "reel-confirm").checked, false);
+    assert.equal(el(app, "reel-paste-text").value, "");
+  }
+});
+
+test("R1c sign-out and Clear erase manual recovery fields and ignore a late reply", async () => {
+  for (const id of ["clear-shared", "sign-out"]) {
+    const late = gate();
+    const app = await start(route({ get: [PRIVATE], post: async () => (await late.promise, WALL) }));
+    el(app, "reel-original").value = first;
+    await save(app, "private draft");
+    await el(app, id).dispatch("click");
+    late.release();
+    await app.flush();
+    assert.equal(el(app, "reel-original").value, "");
+    assert.equal(el(app, "reel-paste-text").value, "");
+    assert.equal(textOf(app, "reel-selected"), "");
+    assert.equal(el(app, "reel-paste").hidden, true);
+  }
+});
+
+test("R1c English and Spanish distinguish duration, extracts and the full transcript with its own count", async () => {
+  for (const [language, labels, count] of [
+    ["en", ["Video duration", "Opening excerpt", "Selected highlights", "Full transcript"], "4 words"],
+    ["es", ["Duración del video", "Gancho inicial", "Fragmentos destacados", "Transcripción completa"], "4 palabras"]
+  ]) {
+    const strings = loadStrings()[language];
+    const keys = ["reelLength", "reelHook", "reelPoints", "reelTranscript"];
+    assert.deepEqual(keys.map((key) => strings[key]), labels);
+    for (const key of keys) assert.ok(indexHtml.includes('data-string="' + key + '"'));
+    const transcript = "¿Qué tal?\nDos más. 🎤";
+    const old = await restored({ ...REEL, seconds: 65, transcript }, { language });
+    assert.equal(textOf(old, "reel-length"), "1:05");
+    assert.equal(textOf(old, "reel-word-count"), count);
+    assert.equal(textOf(old, "reel-transcript"), transcript);
+    assert.equal(textOf(old, "reel-hook"), REEL.hook);
+    const long = await restored({ kind: "video", seconds: 800, note: "too_long_for_transcript" }, { language });
+    assert.equal(textOf(long, "reel-word-count"), "");
+    assert.match(textOf(long, "reel-transcript"), language === "en" ? /only.*details/i : /solo.*datos/i);
+    assert.equal(el(long, "reel-picked").hidden, true);
+  }
+});

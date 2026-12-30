@@ -53,6 +53,7 @@
     useShared.hidden = !signedIn || !(shared && shared.ok === true) || reel.missing();
   }
 
+  copyShared.setAttribute("aria-label", strings.copyArrived);
   document.documentElement.lang = lang;
   for (const element of document.querySelectorAll("[data-string]")) {
     const key = element.getAttribute("data-string");

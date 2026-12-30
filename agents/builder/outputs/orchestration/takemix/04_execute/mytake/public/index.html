@@ -42,7 +42,7 @@
       <p id="copy-status" role="status"></p>
       <p>
         <button id="use-shared" type="button" aria-describedby="signed-in-heading" data-string="useThis">Use this</button>
-        <button id="copy-shared" type="button" data-string="copyArrived">Copy what arrived</button>
+        <button id="copy-shared" type="button" data-string="copyShort">Copy</button>
         <button id="clear-shared" type="button" data-string="clear">Clear</button>
       </p>
       <div id="reel-by-shared"></div>
@@ -52,9 +52,21 @@
       <div id="reel-by-paste">
         <div id="reel-box">
           <p id="reel-status" role="status"></p>
+          <p id="reel-target" aria-live="polite" hidden>
+            <strong data-string="reelSelected">Selected link</strong>
+            <bdi id="reel-selected" dir="ltr"></bdi>
+          </p>
           <section id="reel-paste" hidden>
+            <div id="reel-recover" hidden>
+              <label for="reel-original" data-string="reelOriginal">Paste the original link for this post</label>
+              <input id="reel-original" type="url" autocomplete="off" spellcheck="false" dir="ltr">
+            </div>
             <label for="reel-paste-text" data-string="reelPasteLabel">Open the link yourself, copy its text and paste it here</label>
-            <textarea id="reel-paste-text" name="reel-paste-text"></textarea>
+            <textarea id="reel-paste-text" autocomplete="off" spellcheck="false"></textarea>
+            <label id="reel-confirm-label" hidden>
+              <input id="reel-confirm" type="checkbox" autocomplete="off" aria-describedby="reel-selected">
+              <span data-string="reelConfirm">Save my text for the selected link above</span>
+            </label>
             <p><button id="save-text" type="button" data-string="saveText">Save text</button></p>
             <p id="save-status" role="status"></p>
           </section>
@@ -77,19 +89,24 @@
               <dd id="reel-text" class="raw"></dd>
             </dl>
             <div id="reel-video">
+              <dl>
+                <dt data-string="reelLength">Video duration</dt>
+                <dd id="reel-length" class="raw"></dd>
+              </dl>
               <div id="reel-picked">
                 <p data-string="reelPicked">Picked from the transcript</p>
                 <dl>
-                  <dt data-string="reelHook">Hook</dt>
+                  <dt data-string="reelHook">Opening excerpt</dt>
                   <dd id="reel-hook" class="raw"></dd>
-                  <dt data-string="reelPoints">Main points</dt>
+                  <dt data-string="reelPoints">Selected highlights</dt>
                   <dd><ul id="reel-points" class="raw"></ul></dd>
                 </dl>
               </div>
               <dl>
-                <dt data-string="reelLength">Length</dt>
-                <dd id="reel-length" class="raw"></dd>
-                <dt data-string="reelTranscript">Transcript</dt>
+                <dt>
+                  <span data-string="reelTranscript">Full transcript</span>
+                  <span id="reel-word-count"></span>
+                </dt>
                 <dd id="reel-transcript" class="raw"></dd>
               </dl>
             </div>

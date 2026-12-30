@@ -1,7 +1,7 @@
 import { readShare } from "./intake.js";
 import { SHELL, routeFor } from "./sw-route.js";
 
-const CACHE_VERSION = 5;
+const CACHE_VERSION = 6;
 const CACHE_NAME = `mytake-${CACHE_VERSION}`;
 const pendingShares = [];
 let nextShareSequence = 0;

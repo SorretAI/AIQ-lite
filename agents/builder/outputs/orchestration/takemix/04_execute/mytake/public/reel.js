@@ -6,11 +6,43 @@
   // These kinds show a page's picture and text, not the video's fields.
   const PAGE_KINDS = ["news", "blog", "page", "post"];
 
+  // This is only the address shown while waiting. The helper receives the whole
+  // share, decides what to read and can replace this preview with its own link.
+  function preview(text) {
+    for (const [token] of text.matchAll(/https?:\/\/[^\s<>"]+/gi)) {
+      // Keep balanced brackets in paths and drop surrounding punctuation.
+      const excess = {};
+      for (const [open, close] of ["()", "[]", "{}"]) {
+        excess[close] = token.split(close).length - token.split(open).length;
+      }
+      let end = token.length;
+      while (end) {
+        const last = token[end - 1];
+        if (excess[last] > 0) excess[last]--;
+        else if (!/[.,;:!?*'`‘’“”«»…]/u.test(last)) break;
+        end--;
+      }
+      const address = token.slice(0, end);
+      if (URL.canParse(address)) return address;
+    }
+    return "";
+  }
+
+  const webLink = (value) => typeof value === "string" && /^https?:\/\/[^\s<>"]+$/i.test(value) && URL.canParse(value);
+  const multiple = (value) => (value.match(/https?:\/\//gi) || []).length > 1;
+
   function create({ strings, buttons, changed }) {
     const byId = (id) => document.getElementById(id);
     const box = byId("reel-box");
     const status = byId("reel-status");
     const saveStatus = byId("save-status");
+    const target = byId("reel-target");
+    const selected = byId("reel-selected");
+    const recover = byId("reel-recover");
+    const original = byId("reel-original");
+    const confirmLabel = byId("reel-confirm-label");
+    const confirm = byId("reel-confirm");
+    const wordCount = byId("reel-word-count");
     const paste = byId("reel-paste");
     const pasteText = byId("reel-paste-text");
     const saveText = byId("save-text");
@@ -25,15 +57,14 @@
     const picture = byId("reel-picture");
     const points = byId("reel-points");
     const allButtons = [...buttons, saveText];
-    // What Save text goes with: the reel's own link, else the text sent last.
-    let link = "";
+    // A save belongs only to this submission. A restore never reads a pending share.
+    let source = "";
     // The line that is spoken to: under Save text from a press of it until the save has worked.
     let line = status;
     // Every new link, restore and hide gets a number; answers for an older number are dropped.
     let turn = 0;
     let timer;
     let working = false;
-    let sending = false;
     // True once this address answered that it has no reel route.
     let missing = false;
     let lost = 0;
@@ -43,6 +74,8 @@
 
     function setWorking(value) {
       working = value;
+      original.readOnly = pasteText.readOnly = value;
+      confirm.disabled = value;
       for (const button of allButtons) {
         if (value) button.setAttribute("aria-disabled", "true");
         else button.removeAttribute("aria-disabled");
@@ -52,7 +85,7 @@
     function clearResult() {
       result.hidden = true;
       heading.textContent = strings.reelHeading;
-      for (const field of [title, author, date, text, hook, length, transcript, anchor, picture]) field.textContent = "";
+      for (const field of [title, author, date, text, hook, length, transcript, wordCount, anchor, picture]) field.textContent = "";
       anchor.removeAttribute("href");
       picture.removeAttribute("href");
       points.replaceChildren();
@@ -61,7 +94,22 @@
       picked.hidden = false;
     }
 
+    function select(value, fromHelper = false) {
+      const address = fromHelper ? (webLink(value) ? value : "") : preview(value);
+      const needsConfirmation = Boolean(address) && !fromHelper && multiple(value);
+      selected.textContent = address;
+      target.hidden = !address;
+      // Only an explicitly confirmed preview can replace a multi-link share.
+      source = needsConfirmation ? address : value;
+      if (!address) source = "";
+      recover.hidden = Boolean(source);
+      confirmLabel.hidden = !needsConfirmation;
+      confirm.checked = false;
+    }
+
     function clearPaste() {
+      select("");
+      original.value = "";
       saveStatus.textContent = "";
       line = status;
       paste.hidden = true;
@@ -71,11 +119,9 @@
     function reset() {
       turn += 1;
       clearTimeout(timer);
-      sending = false;
       lost = 0;
       setWorking(false);
       status.textContent = "";
-      link = "";
       clearPaste();
       clearResult();
       changed();
@@ -121,6 +167,8 @@
         : strings.notGiven;
       transcript.textContent = reel.transcript
         || (tooLong ? say("too_long_for_transcript") : unheard ? strings.notGiven : strings.reel_no_speech);
+      const count = reel.transcript?.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}’']*/gu)?.length;
+      wordCount.textContent = count ? `${count} ${count === 1 ? strings.reelWord : strings.reelWords}` : "";
       const isPage = PAGE_KINDS.includes(reel.kind);
       page.hidden = !isPage && !reel.text && !reel.picture;
       video.hidden = isPage || Boolean(failed && !reel.kind);
@@ -130,7 +178,7 @@
 
     function done(reel) {
       // The paste part is about to be hidden: do not leave the focus inside it.
-      const held = [pasteText, saveText].includes(document.activeElement);
+      const held = [original, pasteText, confirm, saveText].includes(document.activeElement);
       clearPaste();
       show(reel);
       if (held) heading.focus();
@@ -139,10 +187,10 @@
 
     // A failed answer to POST, poll or restore.
     function failed(data) {
-      if (data.reel) show(data.reel, true);
-      if (data.reason_code === "sign_in_needed") {
-        link = (data.reel && data.reel.link) || link;
-        paste.hidden = !link;
+      // A failed save must leave both the draft and its destination intact.
+      if (line === status) {
+        if (data.reel) show(data.reel, true);
+        if (["sign_in_needed", "private"].includes(data.reason_code)) paste.hidden = false;
       }
       finish(say(data.reason_code));
     }
@@ -155,11 +203,17 @@
     }
 
     async function ask(init) {
+      const mine = turn;
       try {
         const response = await fetch("/api/reel", init);
-        if (response.status === 404) missing = true;
-        else if (response.status === 200) missing = false;
         const data = await response.json();
+        if (mine === turn) {
+          if (response.status === 404) missing = true;
+          else if (response.status === 200) missing = false;
+          const address = data?.reel?.link || data?.link;
+          if (line === status && (data?.status === "no_link" || data?.reason_code === "no_link")) select("");
+          else if (line === status && address) select(address, true);
+        }
         return { code: response.status, data: data || {} };
       } catch {
         return { code: 0, data: {} };
@@ -204,48 +258,53 @@
     // For a link and for pasted text. True only when the answer was "working".
     async function post(body) {
       const mine = turn;
-      sending = true;
+      setWorking(true);
+      line.textContent = strings.reelWorking;
+      changed();
+      reveal();
       const { code, data } = await ask({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
       if (mine !== turn) return false;
-      sending = false;
       // No such route here (MyTake opened online): the button only does what it did before.
       if (code === 404) {
-        changed();
+        if (line === status) select("");
+        finish("");
         return false;
       }
       const taken = code === 200 && data.status === "working";
       if (taken) wait(mine);
       else if (data.status === "failed") failed(data);
       else finish(say(data.error || data.status));
-      reveal();
       return taken;
     }
 
     async function send(value, place) {
-      if (working || sending) return false;
+      if (working) return false;
       reset();
       stand(place);
-      link = value;
+      select(value);
       return post({ text: value });
     }
 
     // The pasted text stays until the save has worked (done) or the reel is left (reset).
     saveText.addEventListener("click", () => {
-      if (working || sending) return;
+      if (working || paste.hidden) return;
       const pasted = pasteText.value;
+      const text = source || original.value.trim();
       line = saveStatus;
       if (pasted.trim() === "") refuse(strings.pasteFirst);
       else if (Array.from(pasted).length > MAX_PASTED) refuse(say("pasted_too_long"));
-      else post({ text: link, pasted });
+      else if (!source && (!webLink(text) || multiple(text))) refuse(strings.reelNeedLink);
+      else if (!confirmLabel.hidden && !confirm.checked) refuse(strings.reelNeedConfirmation);
+      else post({ text, pasted });
     });
 
     // After a reload or a sign-in. Says nothing unless there is a reel to speak of.
     async function restore(place) {
-      if (working || sending) return;
+      if (working) return;
       reset();
       stand(place);
       const mine = turn;
@@ -262,8 +321,7 @@
       send,
       restore,
       hide: reset,
-      // Also while a press waits for its first answer, so that the shared item cannot change under it.
-      working: () => working || sending,
+      working: () => working,
       missing: () => missing,
       showing: () => status.textContent !== "" || saveStatus.textContent !== ""
     };
