@@ -17,6 +17,7 @@
   const sharedText = byId("shared-text");
   const sharedUrl = byId("shared-url");
   const sharedRefused = byId("shared-refused");
+  const useShared = byId("use-shared");
   const copyShared = byId("copy-shared");
   const clearShared = byId("clear-shared");
   const copyStatus = byId("copy-status");
@@ -26,13 +27,33 @@
   const checkCaller = byId("check-caller");
   const checkerStatus = byId("checker-status");
   const STORAGE_KEY = "mytake-shared";
+  // Set when the helper took the stored item's link after Use this.
+  const USED_KEY = "mytake-used";
   const SHARE_TIMEOUT = 3000;
 
   let signedIn = false;
   let offline = false;
   let shared = null;
   let lost = false;
+  const reel = window.MYTAKE_REEL.create({
+    strings,
+    buttons: [usePaste, useShared],
+    changed: () => {
+      showClear();
+      showUseShared();
+    }
+  });
 
+  function showClear() {
+    clearShared.hidden = !signedIn || !(shared || lost || reel.showing());
+  }
+
+  // Hidden without a reel route: the item is already on the page, so a click would show nothing.
+  function showUseShared() {
+    useShared.hidden = !signedIn || !(shared && shared.ok === true) || reel.missing();
+  }
+
+  copyShared.setAttribute("aria-label", strings.copyArrived);
   document.documentElement.lang = lang;
   for (const element of document.querySelectorAll("[data-string]")) {
     const key = element.getAttribute("data-string");
@@ -80,6 +101,7 @@
 
   function saveStored(result) {
     try {
+      sessionStorage.removeItem(USED_KEY);
       if (!result) {
         sessionStorage.removeItem(STORAGE_KEY);
       } else if (result.ok === true) {
@@ -89,6 +111,26 @@
       }
     } catch {
       // Storage can be unavailable; the page still works for this visit.
+    }
+  }
+
+  function markUsed() {
+    try {
+      sessionStorage.setItem(USED_KEY, "1");
+    } catch {
+      // Without storage a reload puts the result under the paste box.
+    }
+  }
+
+  const usedIfTaken = (taken) => {
+    if (taken) markUsed();
+  };
+
+  function wasUsed() {
+    try {
+      return sessionStorage.getItem(USED_KEY) !== null;
+    } catch {
+      return false;
     }
   }
 
@@ -176,6 +218,7 @@
       sharedTitle.textContent = "";
       sharedText.textContent = "";
       sharedUrl.textContent = "";
+      useShared.hidden = true;
       copyShared.hidden = true;
       clearShared.hidden = true;
       copyStatus.textContent = "";
@@ -190,15 +233,18 @@
     if (hasItem) {
       sharedTitle.textContent = displayField(shared.item.title);
       sharedText.textContent = displayField(shared.item.text);
-      sharedUrl.textContent = displayField(shared.item.url);
+      // Preview a link embedded in the text without changing the original share.
+      const { url, text } = shared.item;
+      sharedUrl.textContent = displayField(url.trim() ? url : window.MYTAKE_REEL.preview(text));
     } else {
       sharedTitle.textContent = "";
       sharedText.textContent = "";
       sharedUrl.textContent = "";
     }
     sharedRefused.textContent = isRefused ? refusedMessage(shared.code) : "";
+    showUseShared();
     copyShared.hidden = !hasItem;
-    clearShared.hidden = !(shared || lost);
+    showClear();
     pasteText.hidden = false;
     usePaste.hidden = false;
   }
@@ -230,6 +276,10 @@
       status.textContent = strings.connectFailed || "";
     }
     renderShareView();
+    // Until the helper took the shared item's link, an earlier result is about another link.
+    const used = Boolean(shared && shared.ok === true) && wasUsed();
+    if (signedIn) reel.restore(byId(used ? "reel-by-shared" : "reel-by-paste"));
+    else reel.hide();
     if (focusTarget === "heading" && signedIn) {
       if (signedInHeading) signedInHeading.focus();
     } else if (focusTarget === "key" && !signedIn && !offline) {
@@ -301,6 +351,7 @@
   });
 
   signOut.addEventListener("click", async () => {
+    reel.hide();
     try {
       await fetch("/api/logout", { method: "POST" });
     } catch {
@@ -339,11 +390,13 @@
     saveStored(null);
     pasteText.value = "";
     copyStatus.textContent = "";
+    reel.hide();
     renderShareView();
     pasteText.focus();
   });
 
   usePaste.addEventListener("click", () => {
+    if (reel.working()) return;
     const text = pasteText.value;
     if (text.trim() === "") {
       copyStatus.textContent = strings.pasteFirst || "";
@@ -357,6 +410,21 @@
     saveStored(shared);
     copyStatus.textContent = strings.textAdded || "";
     renderShareView();
+    reel.send(text, byId("reel-by-paste")).then(usedIfTaken).catch(() => {});
+  });
+
+  useShared.addEventListener("click", () => {
+    if (reel.working() || !shared || shared.ok !== true) return;
+    const { title, text, url } = shared.item;
+    const parts = text.trim() === "" ? [] : [text];
+    if (url.trim() !== "" && !text.includes(url.trim())) parts.push(url);
+    const send = parts.join("\n") || (title.trim() === "" ? "" : title);
+    if (send === "") {
+      copyStatus.textContent = strings.pasteFirst || "";
+      return;
+    }
+    copyStatus.textContent = "";
+    reel.send(send, byId("reel-by-shared")).then(usedIfTaken).catch(() => {});
   });
 
   tryAgain.addEventListener("click", () => {

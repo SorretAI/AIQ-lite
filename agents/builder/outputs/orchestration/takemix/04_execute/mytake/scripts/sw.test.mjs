@@ -12,6 +12,12 @@ assert.ok(versionMatch, "public/sw.js must define CACHE_VERSION");
 const CACHE_VERSION = Number(versionMatch[1]);
 const CACHE_NAME = `mytake-${CACHE_VERSION}`;
 
+test("R1b-C5 the cache version went up with the new file", async () => {
+  const { SHELL } = await import("../public/sw-route.js");
+  assert.ok(SHELL.includes("/reel.js"));
+  assert.ok(CACHE_VERSION >= 4);
+});
+
 function createEnv(options = {}) {
   const cacheStores = new Map();
   for (const [name, entries] of Object.entries(options.cachesSeed || {})) {

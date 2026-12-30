@@ -2,6 +2,7 @@ import { siteFor } from "./access";
 import { currentUser, login, logout } from "./auth";
 import { HttpError, error, json, sameOrigin } from "./http";
 import { serveStatic } from "./plus";
+import { reel } from "./reel";
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -40,6 +41,9 @@ export default {
           present: header !== null,
           made_up_accepted: header === "203.0.113.7"
         });
+      }
+      if ((request.method === "GET" || request.method === "POST") && url.pathname === "/api/reel") {
+        return await reel(request, env);
       }
       if (request.method === "GET" && url.pathname.startsWith("/plus/")) {
         const user = await currentUser(request, env);

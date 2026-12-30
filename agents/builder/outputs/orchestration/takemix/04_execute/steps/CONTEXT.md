@@ -6,9 +6,10 @@ Every sheet has the same six parts: **Reads**, **Steps**, **Writes**, **Code goe
 
 | Milestone | Sheets |
 |---|---|
-| Built | [00](00-workspace.md), [01](01-sign-in.md) |
-| 1, article to page | [02](02-share-in.md). Steps 03 to 08 not written yet |
-| 2, reel (steps 09 to 12) | Not written yet |
+| Built | [00](00-workspace.md), [01](01-sign-in.md), [02](02-share-in.md) |
+| Reels first, [change 01](../../02_contract/mytake-contract-change-01.md) | [R1](r1-take-in.md), [R1b](r1b-use-this.md), [R1c](r1c-any-link.md). R2 to R5 not written yet |
+| 1, article to page | Steps 03 to 08 not written yet |
+| 2, picture to video (step 12) | Not written yet |
 
 New sheets are written one at a time, after the contract is approved. The earlier sheets 02 to 11 no longer match and are [archived](../../archive/CONTEXT.md). Parts of them are worth reusing; the [plan](../../03_resolve/mytake-plan.md#order-and-dependencies) says which.
 
