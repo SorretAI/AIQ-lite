@@ -327,5 +327,5 @@
     };
   }
 
-  window.MYTAKE_REEL = { create };
+  window.MYTAKE_REEL = { create, preview };
 })();

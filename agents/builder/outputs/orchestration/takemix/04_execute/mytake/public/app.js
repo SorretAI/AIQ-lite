@@ -233,7 +233,9 @@
     if (hasItem) {
       sharedTitle.textContent = displayField(shared.item.title);
       sharedText.textContent = displayField(shared.item.text);
-      sharedUrl.textContent = displayField(shared.item.url);
+      // Preview a link embedded in the text without changing the original share.
+      const { url, text } = shared.item;
+      sharedUrl.textContent = displayField(url.trim() ? url : window.MYTAKE_REEL.preview(text));
     } else {
       sharedTitle.textContent = "";
       sharedText.textContent = "";

@@ -1575,6 +1575,21 @@ const PRIVATE = { status: "failed", reason_code: "private" };
 const first = "https://first.example/a_(b)";
 const second = "https://second.example/post";
 
+test("R1c an empty link row previews the first address without changing the share or starting intake", async () => {
+  for (const [language, label] of [["en", "Paste a web link"], ["es", "Pega un enlace web"]]) {
+    const item = { title: "", text: "Look (" + first + "). Then " + second, url: " " };
+    const api = route();
+    const app = await startShared(item, api, { language });
+    assert.equal(textOf(app, "shared-url"), first);
+    assert.equal(loadStrings()[language].pasteLabel, label);
+    await el(app, "copy-shared").dispatch("click");
+    assert.deepEqual(app.clipboardTexts, [JSON.stringify(item)]);
+    assert.equal(posts(api).length, 0);
+    const separate = await startShared({ ...item, url: second });
+    assert.equal(textOf(separate, "shared-url"), second);
+  }
+});
+
 test("R1c a shared link is visible during the request, polling and refusal, and the helper has the last word", async () => {
   const late = gate();
   const share = { title: "", text: '¡Mira! (' + first + '). <img src=x onerror="alert(1)">', url: second };
