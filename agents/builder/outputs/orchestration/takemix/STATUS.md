@@ -4,7 +4,7 @@
 
 | Stage | Step | Whose turn | Next action |
 |---|---|---|---|
-| 04_execute | R1c, your decision | Owner | Any link in is built: see the [receipt](04_execute/receipts/step-r1c.md). Luisfe tries it from the phone with the test script, then answers `approve`, `revise` or `hold`. Merging pull request 16 approves this step only |
+| 04_execute | R1c, your decision | Owner | Try the [corrected candidate](04_execute/receipts/step-r1c.md) at `b23ebc19` on the phone. Then answer `approve`, `revise` or `hold`. Merging pull request 16 approves this step only |
 | 04_execute | Full `setup`, your decision | Owner | The icon and the daily clean-up still need your own yes |
 
 ## Stages
@@ -14,7 +14,7 @@
 | 01_init | approved; [blueprint](01_init/mytake-blueprint.md) and [spec](01_init/mytake-tool-spec.md) |
 | 02_contract | approved; the [contract](02_contract/mytake-contract.md) covers rows 86 to 119. [Change 01](02_contract/mytake-contract-change-01.md), reels first, and [change 02](02_contract/mytake-contract-change-02.md), "Use this" starts R1, and [change 03](02_contract/mytake-contract-change-03.md), any link in, are approved and win where they differ. [Change 04](02_contract/mytake-contract-change-04.md), the rest, is a later draft |
 | 03_resolve | approved; [plan](03_resolve/mytake-plan.md) and [prompt](03_resolve/opencode-prompt.md). New order: R1 to R5 first |
-| 04_execute | working; steps 00, 01 and 02 approved. R1 and R1b built and approved. R1c is built and waits for the tries from the phone |
+| 04_execute | working; steps 00, 01 and 02 approved. R1 and R1b built and approved. The [R1c corrections](04_execute/receipts/step-r1c.md) passed offline checks and await phone trials and a decision |
 | 05_test, 06_run, 07_debug | not started |
 
 ## Decisions
@@ -74,7 +74,7 @@ Before the first push of the private repository's MyTake branch, the author addr
 | [02](04_execute/steps/02-share-in.md) | built | 29 Dec, DeepSeek V4.1 Flash | Share in and small fixes, B002 to B007 fixed. [Receipt](04_execute/receipts/step-02.md). [Review](04_execute/receipts/step-02-review.md) passed. Approved 29 December. Tried on a phone by cable, not online. [Bugs](07_debug/bugs.md) B008 to B010, minor |
 | [R1](04_execute/steps/r1-take-in.md) | built | 29 Dec, Claude Sonnet 5.6 | Take in: link to transcript. Sheet approved 29 December. [Receipt](04_execute/receipts/step-r1.md) with the review. Approved 29 December, no real download yet. The code is in a private repository, commit `fa45b4ad` there |
 | [R1b](04_execute/steps/r1b-use-this.md) | built | 29 Dec, Claude Sonnet 5.6 | "Use this" starts R1. [Receipt](04_execute/receipts/step-r1b.md) with the review. One real TikTok worked. Approved 29 December |
-| [R1c](04_execute/steps/r1c-any-link.md) | built | 29 Dec, Claude Sonnet 5.6 | Any link in: news, blog, reel, video or post. [Receipt](04_execute/receipts/step-r1c.md) with the reviews. Tool: 270 tests with fakes pass. App: 37 and 83 tests pass on GitHub. No real link from the phone yet. Not approved |
+| [R1c](04_execute/steps/r1c-any-link.md) | built | 29 Dec, Claude Sonnet 5.6 and Codex | MyTake takes links to news, blogs, reels, videos and posts. [Receipt](04_execute/receipts/step-r1c.md) with the reviews. The tool passed 270 tests with fakes. The earlier app passed 37 and 83 tests on GitHub. The corrected app at `b23ebc19` passed 39 worker tests, 92 script tests and independent review. Phone trials and approval for this revision are pending |
 | R2 | todo | | Your take. Sheet not written yet |
 | R3 | todo | | New video. Sheet not written yet |
 | R4 | todo | | TikTok, through Postiz. Sheet not written yet |
